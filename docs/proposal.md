@@ -3,8 +3,9 @@
 **Tên đề tài:** RoutePick – Học cách chọn thuật toán tìm đường theo từng truy vấn trên bản đồ Việt Nam
 
 **Sinh viên:** Nguyễn Tùng Lâm – 23IT138
-**Nhóm:** 2 sinh viên (Nguyễn Tùng Lâm + [Tên bạn cùng nhóm])
-**GVHD:** [Tên giảng viên hướng dẫn]
+**Nhóm:** Nguyễn Tùng Lâm (23IT138) + Đàm Thanh Phượng (23IT219)
+**Lớp:** 23JIT
+**GVHD:** TS. Đặng Đại Thọ
 **Ngày:** 29/10/2026
 
 ---
