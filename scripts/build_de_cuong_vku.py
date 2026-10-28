@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "DE_CUONG_RoutePick.docx"
 
 
-def set_run(run, bold=False, italic=False, size=13, color=None):
+def set_run(run, bold=False, italic=False, size=12, color=None):
     run.font.name = "Times New Roman"
     run._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), "Times New Roman")
     run.font.size = Pt(size)
@@ -39,14 +39,14 @@ def set_run(run, bold=False, italic=False, size=13, color=None):
         run.font.color.rgb = RGBColor(*color)
 
 
-def add_text(p, text, bold=False, italic=False, size=13):
+def add_text(p, text, bold=False, italic=False, size=12):
     r = p.add_run(text)
     set_run(r, bold=bold, italic=italic, size=size)
     return r
 
 
-def para(doc, text="", bold=False, italic=False, size=13, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
-         first_indent=1.0, space_before=0, space_after=6, line=1.3):
+def para(doc, text="", bold=False, italic=False, size=12, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+         first_indent=1.27, space_before=0, space_after=6, line=1.0):
     p = doc.add_paragraph()
     p.alignment = align
     p.paragraph_format.first_line_indent = Cm(first_indent)
@@ -58,22 +58,23 @@ def para(doc, text="", bold=False, italic=False, size=13, align=WD_ALIGN_PARAGRA
     return p
 
 
-def heading(doc, text, size=13, space_before=8, space_after=3):
+def heading(doc, text, size=12, space_before=12, space_after=0):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p.paragraph_format.first_line_indent = Cm(0)
-    p.paragraph_format.line_spacing = 1.2
+    p.paragraph_format.left_indent = Cm(1.26)
+    p.paragraph_format.first_line_indent = Cm(-0.63)
+    p.paragraph_format.line_spacing = 1.0
     p.paragraph_format.space_before = Pt(space_before)
     p.paragraph_format.space_after = Pt(space_after)
     add_text(p, text, bold=True, size=size)
     return p
 
 
-def subheading(doc, text, size=13, space_before=5, space_after=2):
+def subheading(doc, text, size=12, space_before=6, space_after=0):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.paragraph_format.first_line_indent = Cm(0)
-    p.paragraph_format.line_spacing = 1.2
+    p.paragraph_format.line_spacing = 1.0
     p.paragraph_format.space_before = Pt(space_before)
     p.paragraph_format.space_after = Pt(space_after)
     add_text(p, text, bold=True, size=size)
@@ -83,12 +84,12 @@ def subheading(doc, text, size=13, space_before=5, space_after=2):
 def bullet(doc, text, level=0):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p.paragraph_format.line_spacing = 1.3
+    p.paragraph_format.line_spacing = 1.0
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(2)
-    p.paragraph_format.left_indent = Cm(1.1 + 0.6 * level)
+    p.paragraph_format.left_indent = Cm(1.27 + 0.6 * level)
     p.paragraph_format.first_line_indent = Cm(-0.5)
-    add_text(p, "-\t" + text, size=13)
+    add_text(p, "-\t" + text, size=12)
     return p
 
 
@@ -136,7 +137,7 @@ def set_cell_margins(cell, top=40, bottom=40, left=80, right=80):
     tcPr.append(tcMar)
 
 
-def cell_text(cell, text, bold=False, size=13, align=WD_ALIGN_PARAGRAPH.LEFT):
+def cell_text(cell, text, bold=False, size=12, align=WD_ALIGN_PARAGRAPH.LEFT):
     cell.text = ""
     p = cell.paragraphs[0]
     p.alignment = align
@@ -170,42 +171,51 @@ def build():
 
     style = doc.styles["Normal"]
     style.font.name = "Times New Roman"
-    style.font.size = Pt(13)
+    style.font.size = Pt(12)
     style._element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
     pf = style.paragraph_format
-    pf.line_spacing = 1.3
+    pf.line_spacing = 1.0
     pf.space_after = Pt(6)
     pf.space_before = Pt(0)
-    pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     # ------------------------------------------------------------------
     # Header: school / faculty and national motto
     # ------------------------------------------------------------------
-    header = doc.add_table(rows=2, cols=3)
+    header = doc.add_table(rows=1, cols=2)
     header.alignment = WD_TABLE_ALIGNMENT.CENTER
     header.autofit = False
     no_borders(header)
-    header.columns[0].width = Cm(9.2)
-    header.columns[1].width = Cm(0.4)
-    header.columns[2].width = Cm(6.4)
+    header.columns[0].width = Cm(9.3)
+    header.columns[1].width = Cm(6.7)
+    header.rows[0].height = Cm(2.0)
 
     left = header.cell(0, 0)
-    left.merge(header.cell(1, 0))
-    left.width = Cm(9.2)
-    cell_text(left, "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\nVÀ TRUYỀN THÔNG VIỆT- HÀN\nKHOA KHOA HỌC MÁY TÍNH",
-              bold=True, size=11.0, align=WD_ALIGN_PARAGRAPH.CENTER)
+    left.width = Cm(9.3)
     left.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
 
-    spacer = header.cell(0, 1)
-    spacer.merge(header.cell(1, 1))
-    spacer.width = Cm(0.4)
+    def header_para(cell, text, first=False, bold=False, italic=False,
+                    align=WD_ALIGN_PARAGRAPH.CENTER, space_after=0, size=12):
+        p = cell.paragraphs[0] if first else cell.add_paragraph()
+        p.alignment = align
+        p.paragraph_format.first_line_indent = Cm(0)
+        p.paragraph_format.line_spacing = 1.0
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(space_after)
+        add_text(p, text, bold=bold, italic=italic, size=size)
 
-    right = header.cell(0, 2)
-    right.merge(header.cell(1, 2))
-    right.width = Cm(6.4)
-    cell_text(right, "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc",
-              bold=True, size=11.0, align=WD_ALIGN_PARAGRAPH.CENTER)
+    header_para(left, "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN", first=True)
+    header_para(left, "VÀ TRUYỀN THÔNG VIỆT- HÀN")
+    header_para(left, "KHOA KHOA HỌC MÁY TÍNH", bold=True)
+
+    right = header.cell(0, 1)
+    right.width = Cm(6.7)
     right.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    header_para(right, "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM", first=True, bold=True)
+    header_para(right, "Độc lập - Tự do - Hạnh phúc", bold=True)
+    header_para(right, "")
+    header_para(right, "Đà Nẵng, ngày 29 tháng 10 năm 2026", italic=True,
+                align=WD_ALIGN_PARAGRAPH.RIGHT, space_after=4, size=11)
 
     line = doc.add_paragraph()
     line.paragraph_format.first_line_indent = Cm(0)
@@ -213,38 +223,31 @@ def build():
     line.paragraph_format.space_after = Pt(4)
     add_bottom_border(line)
 
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    p.paragraph_format.first_line_indent = Cm(0)
-    p.paragraph_format.space_before = Pt(4)
-    p.paragraph_format.space_after = Pt(6)
-    add_text(p, "Đà Nẵng, ngày 29 tháng 10 năm 2026", italic=True, size=12)
-
     t = doc.add_paragraph()
     t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     t.paragraph_format.first_line_indent = Cm(0)
     t.paragraph_format.space_before = Pt(2)
     t.paragraph_format.space_after = Pt(8)
-    add_text(t, "ĐỀ CƯƠNG ĐỒ ÁN CHUYÊN NGÀNH 2", bold=True, size=16)
+    add_text(t, "ĐỀ CƯƠNG ĐỒ ÁN CHUYÊN NGÀNH 2", bold=True, size=18)
 
     # ------------------------------------------------------------------
     # I. Thông tin người thực hiện
     # ------------------------------------------------------------------
-    heading(doc, "I. THÔNG TIN NGƯỜI THỰC HIỆN:", space_before=2)
+    heading(doc, "I. THÔNG TIN NGƯỜI THỰC HIỆN:", space_before=12)
 
     info = doc.add_table(rows=3, cols=2)
     info.style = "Table Grid"
     info.alignment = WD_TABLE_ALIGNMENT.CENTER
     info.autofit = False
-    info.columns[0].width = Cm(9.5)
-    info.columns[1].width = Cm(6.5)
+    info.columns[0].width = Cm(9.7)
+    info.columns[1].width = Cm(6.3)
 
     def fill_info_row(row_idx, left_text, right_text):
         cells = info.rows[row_idx].cells
         for i, text_val in enumerate((left_text, right_text)):
-            cells[i].width = Cm(9.5) if i == 0 else Cm(6.5)
+            cells[i].width = Cm(9.7) if i == 0 else Cm(6.3)
             set_cell_margins(cells[i], top=60, bottom=60, left=100, right=100)
-            cell_text(cells[i], text_val, size=12.5)
+            cell_text(cells[i], text_val, size=12)
             cells[i].vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
 
     fill_info_row(0,
@@ -253,29 +256,39 @@ def build():
     fill_info_row(1,
                   "Họ và tên sinh viên: ĐÀM THANH PHƯỢNG\nNgành: Công nghệ thông tin (kỹ sư)\nĐiện thoại: 0377510719",
                   "MSSV: 23IT219\nLớp: 23JIT\nEmail: phuongdt.23it@vku.udn.vn")
-    gv = info.cell(2, 0).merge(info.cell(2, 1))
-    gv.width = Cm(16.0)
+    gv = info.cell(2, 0)
+    gv.width = Cm(9.7)
     set_cell_margins(gv, top=60, bottom=60, left=100, right=100)
-    cell_text(gv, "Giảng viên hướng dẫn: TS. Đặng Đại Thọ", size=12.5)
+    gv.text = ""
+    p = gv.paragraphs[0]
+    p.paragraph_format.first_line_indent = Cm(0)
+    p.paragraph_format.line_spacing = 1.0
+    p.paragraph_format.space_after = Pt(0)
+    add_text(p, "Giảng viên hướng dẫn: ", size=12)
+    add_text(p, "TS. Đặng Đại Thọ", bold=True, size=12)
     gv.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    gv_right = info.cell(2, 1)
+    gv_right.width = Cm(6.3)
+    gv_right.text = ""
 
     # ------------------------------------------------------------------
     # II. Tên đồ án
     # ------------------------------------------------------------------
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p.paragraph_format.first_line_indent = Cm(0)
-    p.paragraph_format.line_spacing = 1.3
+    p.paragraph_format.left_indent = Cm(1.26)
+    p.paragraph_format.first_line_indent = Cm(-0.63)
+    p.paragraph_format.line_spacing = 1.0
     p.paragraph_format.space_before = Pt(6)
     p.paragraph_format.space_after = Pt(6)
-    add_text(p, "II. TÊN ĐỒ ÁN: ", bold=True, size=13)
+    add_text(p, "II. TÊN ĐỒ ÁN: ", bold=True, size=12)
     add_text(p, "XÂY DỰNG NỀN TẢNG ROUTEPICK: CHỌN THUẬT TOÁN TÌM ĐƯỜNG "
-                "THEO TỪNG TRUY VẤN TRÊN BẢN ĐỒ VIỆT NAM", bold=True, size=13)
+                "THEO TỪNG TRUY VẤN TRÊN BẢN ĐỒ VIỆT NAM", bold=True, size=12)
 
     # ------------------------------------------------------------------
     # III. Mô tả đồ án
     # ------------------------------------------------------------------
-    heading(doc, "III. MÔ TẢ ĐỒ ÁN:", space_before=6)
+    heading(doc, "III. MÔ TẢ ĐỒ ÁN:", space_before=12)
 
     subheading(doc, "3.1. Tổng quan")
     para(doc, "Trong các hệ thống định tuyến, cùng một mạng đường nhưng không có thuật toán nào "
@@ -323,7 +336,7 @@ def build():
     # ------------------------------------------------------------------
     # IV. Nội dung thực hiện
     # ------------------------------------------------------------------
-    heading(doc, "IV. NỘI DUNG THỰC HIỆN ĐỒ ÁN:", space_before=6)
+    heading(doc, "IV. NỘI DUNG THỰC HIỆN ĐỒ ÁN:", space_before=12)
 
     subheading(doc, "4.1. Nghiên cứu lý thuyết, khảo sát và phân tích")
     subheading(doc, "4.1.1. Nghiên cứu công nghệ", space_before=2)
@@ -392,59 +405,45 @@ def build():
     # ------------------------------------------------------------------
     # V. Kế hoạch thực hiện
     # ------------------------------------------------------------------
-    heading(doc, "V. KẾ HOẠCH THỰC HIỆN:", space_before=6)
+    doc.add_page_break()
+    heading(doc, "V. KẾ HOẠCH THỰC HIỆN:", space_before=12)
     plan = doc.add_table(rows=1, cols=3)
     plan.style = "Table Grid"
     plan.alignment = WD_TABLE_ALIGNMENT.CENTER
     plan.autofit = False
-    widths = [Cm(4.2), Cm(8.0), Cm(3.8)]
-    headers = ["Thời gian", "Nội dung công việc", "Người phụ trách"]
+    widths = [Cm(3.45), Cm(8.75), Cm(5.25)]
+    headers = ["Thời gian", "Nội dung thực hiện", "Người thực hiện"]
     for i, h in enumerate(headers):
         c = plan.rows[0].cells[i]
         c.width = widths[i]
+        c.height = Cm(1.0)
         set_cell_margins(c, top=60, bottom=60, left=80, right=80)
-        cell_text(c, h, bold=True, size=12.5, align=WD_ALIGN_PARAGRAPH.CENTER)
+        cell_text(c, h, bold=True, size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
 
     plan_rows = [
-        ("Tuần 1\n(29/10–02/11)", [
-            ("Chốt đề tài; khảo sát tài liệu; tải graph Đà Nẵng.", "Nguyễn Tùng Lâm"),
-            ("Cài đặt, kiểm chứng ba thuật toán; chuẩn bị pipeline dữ liệu.", "Đàm Thanh Phượng"),
-        ]),
-        ("Tuần 2\n(03/11–09/11)", [
-            ("Sinh 1.000 truy vấn; chạy benchmark; kiểm tra chất lượng dữ liệu.", "Nguyễn Tùng Lâm"),
-            ("Trích xuất đặc trưng; chuẩn bị bảng dữ liệu huấn luyện.", "Đàm Thanh Phượng"),
-        ]),
-        ("Tuần 3\n(10/11–16/11)", [
-            ("Huấn luyện mô hình; đánh giá 5-fold; selective prediction.", "Nguyễn Tùng Lâm"),
-            ("Đánh giá cross-city; phân tích lỗi; viết bảng metric.", "Đàm Thanh Phượng"),
-        ]),
-        ("Tuần 4\n(17/11–23/11)", [
-            ("Xây dựng API, SQLite; tích hợp mô hình.", "Nguyễn Tùng Lâm"),
-            ("Xây dựng web demo; kiểm thử end-to-end; bản thảo báo cáo.", "Đàm Thanh Phượng"),
-        ]),
-        ("Tuần 5\n(24/11–30/11)", [
-            ("Hoàn thiện báo cáo, slide tiếng Anh, video demo.", "Nguyễn Tùng Lâm"),
-            ("Kiểm thử cuối, đóng gói repo và nộp sản phẩm.", "Đàm Thanh Phượng"),
-        ]),
+        ("Tuần 1\n(29/10–02/11)",
+         "Chốt đề tài; khảo sát tài liệu; tải graph Đà Nẵng; cài đặt và kiểm chứng ba thuật toán.",
+         "Nguyễn Tùng Lâm\nĐàm Thanh Phượng"),
+        ("Tuần 2\n(03/11–09/11)",
+         "Sinh 1.000 truy vấn; chạy benchmark; trích xuất đặc trưng; kiểm tra chất lượng dữ liệu.",
+         "Nguyễn Tùng Lâm\nĐàm Thanh Phượng"),
+        ("Tuần 3\n(10/11–16/11)",
+         "Huấn luyện mô hình; đánh giá 5-fold; cross-city Đà Nẵng sang Hà Nội; selective prediction.",
+         "Nguyễn Tùng Lâm\nĐàm Thanh Phượng"),
+        ("Tuần 4\n(17/11–23/11)",
+         "Xây dựng API, SQLite và web demo; tích hợp mô hình; kiểm thử end-to-end; bản thảo báo cáo.",
+         "Nguyễn Tùng Lâm\nĐàm Thanh Phượng"),
+        ("Tuần 5\n(24/11–30/11)",
+         "Hoàn thiện báo cáo, slide tiếng Anh, video demo; kiểm thử cuối và nộp sản phẩm.",
+         "Nguyễn Tùng Lâm\nĐàm Thanh Phượng"),
     ]
-
-    for week, tasks in plan_rows:
-        start = len(plan.rows)
-        for task, person in tasks:
-            cells = plan.add_row().cells
-            for i, val in enumerate(("", task, person)):
-                cells[i].width = widths[i]
-                set_cell_margins(cells[i], top=60, bottom=60, left=80, right=80)
-                if i == 1:
-                    cell_text(cells[i], val, size=12.5, align=WD_ALIGN_PARAGRAPH.LEFT)
-                elif i == 2:
-                    cell_text(cells[i], val, size=12.5, align=WD_ALIGN_PARAGRAPH.LEFT)
-        merged = plan.cell(start, 0)
-        if len(tasks) > 1:
-            merged = merged.merge(plan.cell(start + len(tasks) - 1, 0))
-        merged.width = widths[0]
-        cell_text(merged, week, bold=True, size=12.5, align=WD_ALIGN_PARAGRAPH.CENTER)
-        merged.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    for week, mid, right in plan_rows:
+        cells = plan.add_row().cells
+        plan.rows[-1].height = Cm(1.24)
+        for i, val in enumerate((week, mid, right)):
+            cells[i].width = widths[i]
+            set_cell_margins(cells[i], top=60, bottom=60, left=80, right=80)
+            cell_text(cells[i], val, size=12, align=WD_ALIGN_PARAGRAPH.LEFT)
 
     for row in plan.rows:
         trPr = row._tr.get_or_add_trPr()
