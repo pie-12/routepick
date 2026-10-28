@@ -119,6 +119,10 @@ npm run dev
 - `DE_TAI_RoutePick.md` – đề tài chi tiết + Q&A bảo vệ.
 - `KE_HOACH_RoutePick.md` – kế hoạch triển khai 4,5 tuần.
 - `docs/proposal.md` – đề cương 1 trang gửi GVHD.
+- `docs/de_cuong_VKU.md` – nguồn Markdown của đề cương VKU.
+- `docs/DE_CUONG_RoutePick.docx` – đề cương VKU (bản Word).
+- `docs/DE_CUONG_RoutePick.pdf` – đề cương VKU (bản PDF).
+- `docs/cover_de_cuong.json` – thông tin trang bìa.
 - `docs/experiments.md` – nhật ký thí nghiệm.
 
 ## Ghi chú dữ liệu
