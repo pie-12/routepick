@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Data / models (generated, large)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+data/benchmarks/*
+!data/benchmarks/.gitkeep
+*.graphml
+*.osm.pbf
+*.parquet
+*.joblib
+*.pkl
+ml/models/*
+!ml/models/.gitkeep
+
+# Web
+web/node_modules/
+web/dist/
+npm-debug.log*
+yarn-error.log*
+
+# C++ build
+benchmark/build/
+build/
+*.exe
+*.obj
+*.o
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local reference / personal notes (not part of RoutePick)
+AWAD_group_posts/
+README-AWAD.md
+TOM_TAT_HOP_CHAT_DO_AN.md
+tools/
+output/

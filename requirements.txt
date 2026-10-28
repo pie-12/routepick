@@ -1,0 +1,25 @@
+# RoutePick – Python dependencies
+# Python 3.11+
+
+osmnx>=2.0
+networkx>=3.4
+pandas>=2.2
+numpy>=2.0
+scikit-learn>=1.5
+shap>=0.46
+joblib>=1.4
+pyarrow>=17.0
+
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
+python-dotenv>=1.0
+
+matplotlib>=3.9
+seaborn>=0.13
+jupyterlab>=4.2
+tqdm>=4.66
+pytest>=8.3
+
+# Optional (chỉ cài nếu dùng Geofabrik .osm.pbf):
+# pyrosm>=0.6
