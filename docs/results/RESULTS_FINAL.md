@@ -53,7 +53,7 @@ $\rho = c \cdot \text{coverage}/\bar{T}_{\text{base}}$, $c = 51$ µs. Net > 1 kh
 | Bắc Bộ 297k | 10,86% | 0,60 | 0,31% | +6,2% | 1,066 | 0,38 | 8,08 |
 
 Ngưỡng = $c \cdot \text{coverage}/(\varphi h)$: chỉ cài bộ chọn khi thời gian truy vấn trung bình
-vượt ngưỡng. Với ALT ($h = 0,41\%$) ngưỡng là ~12 ms, lớn hơn thực tế 0,52 ms hơn 20 lần → không thể hoà vốn.
+vượt ngưỡng. Với ALT ($h = 0,41\%$) ngưỡng là 12,4 ms (không cổng) hoặc 3,7 ms (có cổng 10 km), so với thực tế 0,52 ms → không thể hoà vốn.
 
 ## 4. Bốn kết luận
 

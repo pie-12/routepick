@@ -16,8 +16,8 @@ Báo cáo nghiên cứu việc chọn thuật toán tìm đường theo từng t
 của Việt Nam (24.576 đến 297.114 đỉnh). Nhóm cài đặt Dijkstra, A* và Bidirectional Dijkstra trên
 cùng một biểu diễn CSR, đo 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout cho mỗi đồ thị với
 11 lần lặp, và huấn luyện một MLP 64–32 trên 38 đặc trưng hình học, cấu trúc và landmark. Kết quả
-chính, **trong portfolio ba thuật toán cơ bản**: mô hình đạt net speedup **1,089×** ở 116.073 đỉnh
-và **1,066×** ở 297.114 đỉnh trên tập holdout độc lập (giảm 8,2% và 6,2% tổng thời gian, cải thiện p95 12,3% và 9,2%), nhưng chỉ hoà ở
+chính, **trong portfolio ba thuật toán cơ bản** và với **cơ cấu truy vấn 30/40/30 do nhóm thiết kế**:
+mô hình đạt net speedup **1,089×** ở 116.073 đỉnh và **1,066×** ở 297.114 đỉnh trên tập holdout độc lập (giảm 8,2% và 6,2% tổng thời gian, cải thiện p95 12,3% và 9,2%), nhưng chỉ hoà ở
 hai đồ thị nhỏ: lỗ nhỏ 0,9% ở 24k và hoà ở 51k. Nhóm xác định nguyên nhân: lợi ích phụ thuộc *headroom* của
 portfolio và độ đắt của truy vấn, không phải riêng số đỉnh; chi phí quyết định 51 µs là hằng số nên
 ăn hết phần lợi ở truy vấn ~1 ms. Một cổng 10 km giữ median gần như không đổi trong khi vẫn giữ
@@ -349,6 +349,12 @@ Coverage (tỉ lệ truy vấn thực sự gọi mô hình) là 30% ở ba đồ
 | Hà Nội mở rộng | **1,110** | **+9,9%** | −0,7% |
 | Bắc Bộ | **1,073** | **+6,8%** | −0,7% |
 
+**Ba con số "khai thác headroom" và cách phân biệt.** Trong báo cáo chỉ dùng một định nghĩa cho tuyên bố
+chính: *khoảng cách tới oracle đã lấp* $= (\text{net}-1)/(\text{oracle}-1)$, bằng **42%** ở 116k và
+**54%** ở 297k. Con số $\varphi$ trong Bảng 4.5 là **trước khi trừ chi phí** (50,6% và 59,9%), cao hơn
+vì chưa trừ 51 µs; sau khi trừ, phần headroom còn lại là 46,8% và 57,1%. Ba số khác nhau vì khác
+mẫu số và khác việc đã trừ chi phí hay chưa — không dùng lẫn.
+
 **Đối chiếu với cross-validation.** Cùng pipeline, chấm trên tập huấn luyện 3.000 truy vấn: 0,975 / 1,003 / 1,099 / 1,056. Lệch so với holdout lần lượt +0,016 / +0,002 / −0,010 / +0,010 – **mọi lệch đều dưới ngưỡng 0,02 đặt trước**, nên không có dấu hiệu chọn mô hình trên chính dữ liệu đánh giá.
 
 ### 4.5. Quy mô, headroom và vì sao không đơn điệu
@@ -366,21 +372,30 @@ là chi phí quyết định tính theo tỉ lệ thời gian trung bình. Khi �
 
 $$\text{net} = \frac{1}{1 - \varphi h + \rho}, \qquad \text{net} > 1 \iff \varphi h > \rho.$$
 
-**Bảng 4.5.** Phân rã trên tập holdout ($c = 51$ µs).
+**Bảng 4.5.** Phân rã trên tập holdout ($c = 51$ µs). $\varphi$ là tỉ lệ headroom **trước khi trừ chi phí**;
+cột cuối là phần headroom còn lại **sau khi trừ chi phí**, đúng bằng $\varphi - \rho/h$.
 
-| Đồ thị | $h$ | $\varphi$ | $\rho$ | $\varphi h - \rho$ | net |
-|---|---:|---:|---:|---:|---:|
-| Đà Nẵng (24k) | 9,44% | 0,10 | 1,80% | −0,86% | 0,991 |
-| Hà Nội (51k) | 9,46% | 0,18 | 1,24% | +0,46% | 1,005 |
-| Hà Nội mở rộng (116k) | 17,43% | 0,51 | 0,67% | +8,2% | 1,089 |
-| Bắc Bộ (297k) | 10,86% | 0,60 | 0,31% | +6,2% | 1,066 |
+| Đồ thị | $h$ | Phần $h$ nằm trong vùng cổng | Khai thác trong vùng cổng | $\varphi$ | $\rho$ | net |
+|---|---:|---:|---:|---:|---:|---:|
+| Đà Nẵng (24k) | 9,44% | 58,4% | 17,1% | 0,10 | 1,80% | 0,991 |
+| Hà Nội (51k) | 9,46% | 66,6% | 27,5% | 0,18 | 1,24% | 1,005 |
+| Hà Nội mở rộng (116k) | 17,43% | 80,3% | 63,0% | 0,51 | 0,67% | 1,089 |
+| Bắc Bộ (297k) | 10,86% | 95,0% | 63,1% | 0,60 | 0,31% | 1,066 |
 
-Từ đây suy ra ngưỡng thực dụng: chỉ nên cài bộ chọn khi thời gian truy vấn trung bình
-$\bar{T}_{\text{base}} > \dfrac{c \cdot \text{coverage}}{\varphi h}$. Với $c = 51$ µs và
+Việc tách hai cột giữa cho thấy cổng **không** phải nút thắt ở đồ thị nhỏ: 58–67% headroom vẫn nằm
+trong vùng cổng, nhưng ở đó mô hình chỉ lấy được 17–27%. Vậy nguyên nhân chính ở 24k–51k là **chất
+lượng mô hình**, không phải cổng. Ở 116k–297k, mô hình lấy được 63% headroom trong vùng cổng, và
+phần lớn headroom (80–95%) nằm trong vùng đó, nên kết quả tốt.
+
+Từ đây suy ra một ngưỡng **cho từng đồ thị**: chỉ nên cài bộ chọn khi thời gian truy vấn trung bình
+$\bar{T}_{\text{base}} > \dfrac{c \cdot \text{coverage}}{\varphi h}$. Đây là cách phát biểu lại điều kiện
+$\varphi h > \rho$ bằng mili giây, **không phải quy tắc chung cho đồ thị chưa biết**, vì $\varphi$ và $h$
+phải đo trước. Với $c = 51$ µs và
 $\varphi \approx 0{,}1$–$0{,}6$ đo được, ngưỡng lần lượt là **1,62 ms** (Đà Nẵng, thực tế 0,85 ms →
 lỗ), **0,90 ms** (Hà Nội, thực tế 1,23 ms → lãi nhẹ), **0,17 ms** (116k, thực tế 2,28 ms → lãi rõ) và
-**0,38 ms** (297k, thực tế 8,08 ms → lãi). Với ALT, $h = 0{,}41\%$ nên ngưỡng là ~12 ms mỗi truy vấn
-— lớn hơn thời gian ALT thực tế (0,52 ms) hơn 20 lần, tức không thể hoà vốn.
+**0,38 ms** (297k, coverage 49%, thực tế 8,08 ms → lãi). Với ALT, $h = 0{,}41\%$ nên ngưỡng là **12,4 ms** nếu gọi model mọi truy vấn
+(gấp 24 lần thời gian ALT thực tế 0,52 ms) và **3,7 ms** nếu dùng cổng 10 km (vẫn gấp 7 lần) —
+không thể hoà vốn ở cả hai chế độ.
 
 Cách đọc: $\varphi$ tăng theo quy mô (0,10 → 0,18 → 0,51 → 0,60) vì mô hình dự đoán tốt hơn khi
 truy vấn đắt và tín hiệu landmark rõ hơn; $\rho$ giảm vì chi phí 51 µs chia cho thời gian truy vấn
@@ -543,7 +558,7 @@ Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phươ
 **Kết quả chính.**
 
 1. **Bộ benchmark tái lập** cho ba thuật toán trên bốn đồ thị OSM Việt Nam, 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout mỗi đồ thị, 11 lần đo, 0 sai lệch khoảng cách trên 20.000 truy vấn.
-2. **Mô hình chọn thuật toán** (MLP 64–32, 38 đặc trưng) đạt net speedup **1,089×** ở 116k và **1,066×** ở 297k trên tập holdout độc lập, tương ứng giảm **8,2%** và **6,2%** tổng thời gian, cải thiện p95 **12,3%** và **9,2%**, khai thác **42%** và **54%** headroom oracle.
+2. **Mô hình chọn thuật toán** (MLP 64–32, 38 đặc trưng) đạt net speedup **1,089×** ở 116k và **1,066×** ở 297k trên tập holdout độc lập, tương ứng giảm **8,2%** và **6,2%** tổng thời gian, cải thiện p95 **12,3%** và **9,2%**, khai thác **42%** và **54%** headroom oracle. Lợi ích này gắn với cơ cấu truy vấn do nhóm thiết kế (30/40/30) và tập trung ở tầng xa: riêng tầng > 10 km đạt **1,110×** ở 116k.
 3. **Ở quy mô nhỏ, bộ chọn không có lãi**: lỗ nhỏ 0,9% ở 24k (CI 95% [0,984; 0,999] không chứa 1,0,
 nên đây là lỗ thật chứ không phải hoà) và hoà ở 51k ([0,996; 1,014]). Báo cáo nói thẳng điều đó.
 4. **Cổng quyết định 10 km** là cơ chế then chốt: nó giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn giữ phần lớn lợi ích ở đuôi.
