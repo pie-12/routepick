@@ -23,6 +23,12 @@ PathResult astar(const Graph& g, int source, int target, bool want_path = false)
 
 PathResult bidirectional_dijkstra(const Graph& g, int source, int target, bool want_path = false);
 
+// A* with landmark lower bounds (ALT). The heuristic is
+//   h(v) = max(0, max_k { d(L_k,t) - d(L_k,v), d(v,L_k) - d(t,L_k) })
+// which is admissible on a directed graph; the search reopens nodes because a
+// max of one-sided bounds is not guaranteed to be consistent.
+PathResult alt(const Graph& g, int source, int target, const Landmarks& lm, bool want_path = false);
+
 // Full single-source shortest paths, used offline to build landmark features.
 std::vector<double> sssp(const Graph& g, int source);
 

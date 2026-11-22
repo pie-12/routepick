@@ -257,5 +257,63 @@ std::vector<double> sssp_reverse(const Graph& g, int target) {
     return dist;
 }
 
-}  // namespace routepick
 
+PathResult alt(const Graph& g, int source, int target, const Landmarks& lm, bool want_path) {
+    PathResult res;
+    if (source < 0 || target < 0 || source >= g.n || target >= g.n) return res;
+    if (source == target) {
+        res.distance = 0.0;
+        if (want_path) res.path = {source};
+        return res;
+    }
+    if (lm.k == 0) return dijkstra(g, source, target, want_path);
+
+    // Per-query constants: d(L_k, t) and d(t, L_k).
+    std::vector<double> out_t(lm.k), in_t(lm.k);
+    for (int k = 0; k < lm.k; ++k) {
+        out_t[k] = lm.out[k][target];
+        in_t[k] = lm.in[k][target];
+    }
+    auto heuristic = [&](int v) {
+        double best = 0.0;
+        for (int k = 0; k < lm.k; ++k) {
+            const double a = out_t[k] - lm.out[k][v];
+            const double b = lm.in[k][v] - in_t[k];
+            if (a > best) best = a;
+            if (b > best) best = b;
+        }
+        return best < 0.0 ? 0.0 : best;
+    };
+
+    std::vector<double> gscore(g.n, kInf);
+    std::vector<int> parent(want_path ? g.n : 0, -1);
+    MinHeap heap;
+    gscore[source] = 0.0;
+    heap.push({heuristic(source), source});
+
+    while (!heap.empty()) {
+        const auto [f, u] = heap.top();
+        heap.pop();
+        const double hu = heuristic(u);
+        if (f > gscore[u] + hu + 1e-9) continue;  // stale entry
+        ++res.nodes_expanded;
+        if (u == target) {
+            res.distance = gscore[u];
+            break;
+        }
+        for (int i = g.offset[u]; i < g.offset[u + 1]; ++i) {
+            const Edge& e = g.edges[i];
+            const double ng = gscore[u] + e.w;
+            if (ng < gscore[e.to]) {
+                gscore[e.to] = ng;
+                if (want_path) parent[e.to] = u;
+                heap.push({ng + heuristic(e.to), e.to});
+            }
+        }
+    }
+
+    if (want_path && res.distance >= 0.0) build_path(parent, source, target, res.path);
+    return res;
+}
+
+}  // namespace routepick

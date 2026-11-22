@@ -143,4 +143,40 @@ int nearest_node(const Graph& g, double lat_q, double lon_q) {
     return best;
 }
 
+
+Landmarks load_landmarks(const std::string& path, int n) {
+    Landmarks lm;
+    std::ifstream f(std::filesystem::u8path(path));
+    if (!f) throw std::runtime_error("cannot open " + path);
+
+    std::string line;
+    std::getline(f, line);  // header
+    std::stringstream hs(line);
+    std::string col;
+    int n_out = 0, n_in = 0;
+    while (std::getline(hs, col, ',')) {
+        if (col.size() > 4 && col.compare(col.size() - 4, 4, "_out") == 0) ++n_out;
+        if (col.size() > 3 && col.compare(col.size() - 3, 3, "_in") == 0) ++n_in;
+    }
+    if (n_out == 0 || n_out != n_in) throw std::runtime_error("bad landmark header in " + path);
+    lm.k = n_out;
+    lm.out.assign(lm.k, std::vector<double>(n, -1.0));
+    lm.in.assign(lm.k, std::vector<double>(n, -1.0));
+
+    while (std::getline(f, line)) {
+        if (line.empty()) continue;
+        const auto fields = split_csv(line);
+        if (static_cast<int>(fields.size()) < 1 + 2 * lm.k) throw std::runtime_error("bad landmark row");
+        const int v = std::stoi(fields[0]);
+        if (v < 0 || v >= n) continue;
+        for (int k = 0; k < lm.k; ++k) {
+            const std::string& a = fields[1 + k];
+            const std::string& b = fields[1 + lm.k + k];
+            lm.out[k][v] = a.empty() ? -1.0 : std::stod(a);
+            lm.in[k][v] = b.empty() ? -1.0 : std::stod(b);
+        }
+    }
+    return lm;
+}
+
 }  // namespace routepick

@@ -40,6 +40,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--no-simplify", action="store_true", help="keep every OSM node (bigger graph)")
     p.add_argument("--min-scc", type=int, default=1000, help="abort if largest SCC is smaller")
     p.add_argument("--scc-sample", type=int, default=0, help="0 = keep whole largest SCC")
+    p.add_argument("--networkx-scc-limit", type=int, default=150000,
+                   help="above this node count use scipy for SCC")
     return p.parse_args()
 
 
@@ -70,14 +72,43 @@ def main() -> None:
     print(f"      raw graph: n={G.number_of_nodes():,} m={G.number_of_edges():,} ({time.time() - t0:.1f}s)")
 
     print("[2/4] Largest strongly connected component")
-    comps = list(nx.strongly_connected_components(G))
-    comps.sort(key=len, reverse=True)
-    if not comps or len(comps[0]) < args.min_scc:
-        sys.exit(f"largest SCC has {len(comps[0]) if comps else 0} nodes, below --min-scc={args.min_scc}")
-    keep = set(comps[0])
+    comps = None
+    n_comp = None
+    if G.number_of_nodes() > args.networkx_scc_limit:
+        # networkx SCC is too slow and memory hungry past a few hundred thousand
+        # nodes; scipy does the same Tarjan-style pass in C.
+        try:
+            from scipy.sparse import csr_matrix
+            from scipy.sparse.csgraph import connected_components
+
+            nodes_list = list(G.nodes)
+            index = {n: i for i, n in enumerate(nodes_list)}
+            rows = np.fromiter((index[u] for u, v in G.edges()), dtype=np.int32, count=G.number_of_edges())
+            cols = np.fromiter((index[v] for u, v in G.edges()), dtype=np.int32, count=G.number_of_edges())
+            mat = csr_matrix((np.ones(len(rows), dtype=np.int8), (rows, cols)),
+                             shape=(len(nodes_list), len(nodes_list)))
+            n_comp, labels = connected_components(mat, directed=True, connection="strong")
+            sizes = np.bincount(labels)
+            biggest = int(sizes.argmax())
+            keep = {nodes_list[i] for i in np.flatnonzero(labels == biggest)}
+            print(f"      scipy SCC: {n_comp:,} components, largest={len(keep):,}")
+        except Exception as exc:  # fall back to networkx
+            print(f"      scipy SCC unavailable ({exc}); falling back to networkx")
+            comps = sorted(nx.strongly_connected_components(G), key=len, reverse=True)
+    else:
+        comps = sorted(nx.strongly_connected_components(G), key=len, reverse=True)
+
+    if comps is not None:
+        if not comps or len(comps[0]) < args.min_scc:
+            sys.exit(f"largest SCC has {len(comps[0]) if comps else 0} nodes, below --min-scc={args.min_scc}")
+        keep = set(comps[0])
+    if len(keep) < args.min_scc:
+        sys.exit(f"largest SCC has {len(keep)} nodes, below --min-scc={args.min_scc}")
     H = G.subgraph(keep).copy()
+    n_scc = len(comps) if comps is not None else n_comp
+    largest = len(comps[0]) if comps is not None else len(keep)
     print(f"      kept n={H.number_of_nodes():,} m={H.number_of_edges():,} "
-          f"({len(comps):,} SCCs total, largest={len(comps[0]):,})")
+          f"({n_scc:,} SCCs total, largest={largest:,})")
 
     print("[3/4] Remap to dense ids and export CSV")
     nodes = list(H.nodes)
@@ -131,8 +162,8 @@ def main() -> None:
         "weight": "length_m",
         "nodes": int(len(nodes_df)),
         "edges_directed": int(len(edges_df)),
-        "sccs_total": int(len(comps)),
-        "largest_scc": int(len(comps[0])),
+        "sccs_total": int(len(comps)) if comps is not None else int(n_comp),
+        "largest_scc": int(len(comps[0])) if comps is not None else int(len(keep)),
         "reciprocal_edge_pairs": int(reciprocal),
         "avg_out_degree": float(deg_out.mean()),
         "max_out_degree": int(deg_out.max()),

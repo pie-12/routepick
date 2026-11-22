@@ -37,6 +37,16 @@ struct Graph {
 // nodes.csv: id,osm_id,lat,lon   edges.csv: u,v,length_m
 Graph load_graph(const std::string& dir, const std::string& city);
 
+// Precomputed distances to/from K landmarks, used by the ALT heuristic.
+// out[k][v] = d(L_k, v)   in[k][v] = d(v, L_k)
+struct Landmarks {
+    int k = 0;
+    std::vector<std::vector<double>> out;
+    std::vector<std::vector<double>> in;
+};
+
+Landmarks load_landmarks(const std::string& path, int n);
+
 // Great-circle distance in metres between two coordinate pairs.
 double haversine_m(double lat1, double lon1, double lat2, double lon2);
 
