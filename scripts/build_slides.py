@@ -180,7 +180,7 @@ SLIDES = [
     ),
     # 8 -------------------------------------------------------------------
     dict(
-        title="Holdout: the selector pays on large graphs only",
+        title="Holdout: in the three-algorithm portfolio, the selector pays on large graphs",
         html="""
         <table class="tbl">
           <tr><th>Graph</th><th>Best fixed</th><th>Net speedup</th><th>95% CI</th><th>Total time</th><th>Median</th><th>p95</th><th>Oracle</th></tr>
@@ -293,12 +293,12 @@ SLIDES = [
           <div class="fig">{img("alt_portfolio.png", "ALT portfolio")}</div>
           <div>
             <ul>
-              <li>ALT (A* + 16 two-sided landmark bounds) is <b>5.1&times;</b> faster than A* and wins <b>97.6%</b> of queries.</li>
-              <li>Oracle of the 4-algorithm portfolio / always-ALT = <b>1.004</b>.</li>
+              <li>ALT is <b>5.1&times;</b> faster than A* and wins <b>97.6%</b> of queries.</li>
               <li>Headroom collapses from <b>19.3%</b> to <b>0.4%</b>.</li>
+              <li>Even a perfect oracle over the 4 algorithms, plus 51 &micro;s, gives 1,566 / (1,560 + 0.051) = <b>0.972</b> &mdash; a loss.</li>
             </ul>
-            <p class="muted">The value of algorithm selection scales with the <i>diversity</i> of the portfolio.
-            One dominant algorithm makes the question trivial &mdash; that is a finding, not a failure.</p>
+            <p class="muted">So the result is stronger than &ldquo;headroom shrinks&rdquo;: on a portfolio that contains ALT,
+            selection <i>cannot</i> pay. Its value is bounded by portfolio headroom and is zero once one algorithm dominates.</p>
           </div>
         </div>
         """,
@@ -323,7 +323,7 @@ SLIDES = [
           <div>
             <h3>Limitations</h3>
             <ul>
-              <li>Portfolio is three textbook algorithms; ALT beats it by 5.1&times; but removes the selection problem</li>
+              <li>Portfolio is three textbook algorithms; ALT beats it by 5.1&times;, and with ALT even an oracle loses (0.972)</li>
               <li>Weights are distance, not travel time &mdash; no rush hour, no road classes</li>
               <li>Single machine, single thread; absolute numbers are machine-specific</li>
               <li>Query mix is our design (30/40/30) and moves the aggregate result</li>

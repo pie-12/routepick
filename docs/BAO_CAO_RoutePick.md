@@ -16,13 +16,14 @@ Báo cáo nghiên cứu việc chọn thuật toán tìm đường theo từng t
 của Việt Nam (24.576 đến 297.114 đỉnh). Nhóm cài đặt Dijkstra, A* và Bidirectional Dijkstra trên
 cùng một biểu diễn CSR, đo 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout cho mỗi đồ thị với
 11 lần lặp, và huấn luyện một MLP 64–32 trên 38 đặc trưng hình học, cấu trúc và landmark. Kết quả
-chính: mô hình đạt net speedup **1,089×** ở 116.073 đỉnh và **1,066×** ở 297.114 đỉnh trên tập
-holdout độc lập (giảm 8,2% và 6,2% tổng thời gian, cải thiện p95 12,3% và 9,2%), nhưng chỉ hoà ở
+chính, **trong portfolio ba thuật toán cơ bản**: mô hình đạt net speedup **1,089×** ở 116.073 đỉnh
+và **1,066×** ở 297.114 đỉnh trên tập holdout độc lập (giảm 8,2% và 6,2% tổng thời gian, cải thiện p95 12,3% và 9,2%), nhưng chỉ hoà ở
 hai đồ thị nhỏ (0,991× và 1,005×). Nhóm xác định nguyên nhân: lợi ích phụ thuộc *headroom* của
 portfolio và độ đắt của truy vấn, không phải riêng số đỉnh; chi phí quyết định 51 µs là hằng số nên
 ăn hết phần lợi ở truy vấn ~1 ms. Một cổng 10 km giữ median gần như không đổi trong khi vẫn giữ
-phần lớn lợi ích ở đuôi. Thêm ALT làm headroom sụp từ 19,3% xuống 0,4%, cho thấy giá trị của việc
-chọn tỉ lệ với độ đa dạng của portfolio. Mô hình không chuyển giao được giữa các thành phố
+phần lớn lợi ích ở đuôi. Thêm ALT làm headroom sụp từ 19,3% xuống 0,4% — đến mức ngay cả một oracle hoàn hảo trên portfolio
+bốn thuật toán cũng lỗ sau khi trừ chi phí quyết định; giá trị của việc chọn bị chặn bởi headroom và
+bằng 0 khi có một thuật toán thống trị. Mô hình không chuyển giao được giữa các thành phố
 (0,82–0,96×).
 
 ---
@@ -423,9 +424,15 @@ Nhóm cài thêm **ALT** (A* với heuristic landmark hai chiều ở Mục 3.5)
 
 ![Hình 4.5. Thêm ALT làm headroom của bài toán chọn sụp từ 19,3% xuống 0,4%](figures/alt_portfolio.png)
 
-Khi thêm ALT, oracle của portfolio 4 thuật toán là 1.560 ms, tức **oracle / luôn-ALT = 1,004**: headroom sụp từ **19,3% xuống 0,4%**. Một thuật toán áp đảo làm bài toán chọn gần như biến mất.
+Khi thêm ALT, oracle của portfolio 4 thuật toán là 1.560 ms, tức **oracle / luôn-ALT = 1,004**: headroom sụp từ **19,3% xuống 0,4%**. Vì oracle lấy giá trị nhỏ nhất trên các lần đo có nhiễu nên nó hơi lạc quan; headroom thật còn thấp hơn 0,4%.
 
-Đây không phải thất bại mà là **kết luận có cơ chế**: giá trị của algorithm selection tỉ lệ với **độ đa dạng** của portfolio. Ba thuật toán giáo trình tuy yếu hơn ALT nhưng tương đối ngang sức, nên chọn đúng giữa chúng có ý nghĩa; thêm một thuật toán vượt trội thì câu hỏi "chọn cái nào" trở nên tầm thường. Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối, hãy cài ALT; nếu mục tiêu là nghiên cứu *khi nào việc chọn có lợi*, portfolio phải được thiết kế để không có thuật toán nào áp đảo.
+Điều này dẫn tới một kết luận mạnh hơn "headroom co lại": **trên portfolio có ALT, bộ chọn không thể có lãi**. Ngay cả một oracle hoàn hảo trên bốn thuật toán, cộng 51 µs chi phí quyết định, cũng chỉ đạt $1.566/(1.560+0,051) = 0{,}972$, tức lỗ 2,8%; bản có cổng 10 km cũng chỉ khoảng 0,994. Không có mô hình nào, dù hoàn hảo, cứu được bài toán.
+
+Bài học có cơ chế: **giá trị của algorithm selection bị chặn bởi headroom của portfolio, và bằng 0 khi có một thuật toán thống trị**. Một portfolio "đa dạng" nhưng có ALT vẫn không có headroom. Ba thuật toán giáo trình tuy yếu hơn ALT nhưng tương đối ngang sức, nên chọn đúng giữa chúng có ý nghĩa.
+
+Kết quả này khớp với ablation ở Mục 4.8: nhóm landmark là nhóm đặc trưng mạnh nhất (speedup 1,033 khi chỉ dùng 6 chiều), đúng thứ thông tin mà ALT khai thác trực tiếp. Bộ chọn học được giá trị của landmark, nhưng ALT biến giá trị đó thành thuật toán tốt hơn là chọn giữa ba thuật toán yếu hơn.
+
+Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối, hãy cài ALT; nếu mục tiêu là nghiên cứu *khi nào việc chọn có lợi*, portfolio phải được thiết kế để không có thuật toán nào áp đảo.
 
 ### 4.10. Chi phí suy luận
 
@@ -479,7 +486,7 @@ Ba nguyên nhân cộng lại:
 
 ### 5.3. Bài học từ ALT: portfolio quyết định giá trị của bộ chọn
 
-Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phương pháp. Một bộ chọn chỉ có ý nghĩa khi các lựa chọn **so kè được với nhau**. Nếu portfolio có một thuật toán áp đảo, câu hỏi "chọn cái nào" trở nên tầm thường và mọi công sức mô hình hoá đều vô nghĩa. Điều này đúng cả với portfolio thương mại: khi một engine đã dùng CH/MLD, việc chọn giữa các biến thể gần như không còn đất.
+Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phương pháp. Một bộ chọn chỉ có ý nghĩa khi các lựa chọn **so kè được với nhau**. Nếu portfolio có một thuật toán áp đảo, headroom về 0 và ngay cả oracle cũng không trả nổi chi phí quyết định — ở đây là 0,972 sau khi trừ 51 µs. Điều này đúng cả với portfolio thương mại: khi một engine đã dùng CH/MLD, việc chọn giữa các biến thể gần như không còn đất.
 
 ### 5.4. Hạn chế
 
@@ -510,7 +517,7 @@ Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phươ
 3. **Ở quy mô nhỏ, bộ chọn hoà** (0,991× và 1,005×), không có lãi – và báo cáo nói thẳng điều đó.
 4. **Cổng quyết định 10 km** là cơ chế then chốt: nó giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn giữ phần lớn lợi ích ở đuôi.
 5. **Chuyển giao thất bại** (0,82–0,96×), nên mô hình phải huấn luyện theo từng đồ thị; đóng góp có thể chuyển giao là quy trình, không phải trọng số.
-6. **ALT nhanh hơn 5,1×** nhưng làm headroom sụp từ 19,3% xuống 0,4% – bằng chứng định lượng rằng giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio.
+6. **ALT nhanh hơn 5,1×** nhưng làm headroom sụp từ 19,3% xuống 0,4%; ngay cả oracle bốn thuật toán cộng 51 µs cũng chỉ đạt 0,972. Giá trị của algorithm selection bị chặn bởi headroom và bằng 0 khi có một thuật toán thống trị.
 
 **Bài học phương pháp.** Ba lỗi đã được sửa trong quá trình làm và đều đáng ghi lại: (i) trung bình tỉ số không phải thước đo chi phí hệ thống; (ii) cận dưới landmark một chiều sai trên đồ thị có hướng; (iii) chọn baseline theo "thắng nhiều truy vấn" khác với chọn theo tổng thời gian, và hai lựa chọn này dẫn tới kết luận khác nhau. Mỗi lỗi đều được phát hiện bằng kiểm chứng độc lập chứ không bằng cảm nhận.
 
