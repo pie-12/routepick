@@ -5,8 +5,10 @@ from pydantic import BaseModel, Field
 
 class QueryRequest(BaseModel):
     city: str = Field(default="da_nang", examples=["da_nang", "ha_noi"])
-    source: str = Field(..., description="OSM node id")
-    target: str = Field(..., description="OSM node id")
+    source: int = Field(..., description="dense node id (0..n-1) in the processed graph")
+    target: int = Field(..., description="dense node id (0..n-1) in the processed graph")
+    tau: float | None = Field(default=None, description="confidence threshold for fallback, default 0.60")
+    repeat: int = Field(default=5, ge=1, le=15, description="timed repetitions per algorithm")
 
 
 class AlgorithmResult(BaseModel):
@@ -14,26 +16,59 @@ class AlgorithmResult(BaseModel):
     runtime_ms: float | None = None
     path_length_m: float | None = None
     nodes_expanded: int | None = None
+    is_model_choice: bool = False
+    is_live_best: bool = False
 
 
 class ModelChoice(BaseModel):
     algorithm: str | None = None
     confidence: float | None = None
+    probabilities: dict[str, float] = {}
+    threshold: float | None = None
     fallback: bool = False
+    applied_algorithm: str | None = None
+
+
+class PointInPath(BaseModel):
+    lat: float
+    lon: float
+    node: int
 
 
 class QueryResponse(BaseModel):
     status: str
     city: str
-    source: str
-    target: str
+    source: int
+    target: int
+    euclidean_m: float | None = None
     results: list[AlgorithmResult] = []
     model: ModelChoice | None = None
-    message: str | None = None
+    path: list[PointInPath] = []
+    speedup_vs_live_best: float | None = None
+    note: str | None = None
+
+
+class CityInfo(BaseModel):
+    city: str
+    label: str
+    nodes: int
+    edges: int
+    bbox: list[float] = []
+    has_model: bool = False
+
+
+class SampleQuery(BaseModel):
+    query_id: int
+    source: int
+    target: int
+    source_lat: float
+    source_lon: float
+    target_lat: float
+    target_lon: float
+    euclidean_m: float
+    bucket: str
 
 
 class BenchmarkSummary(BaseModel):
     status: str
-    cities: list[str] = []
-    models: list[str] = []
-    note: str | None = None
+    cities: list[dict] = []

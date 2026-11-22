@@ -50,3 +50,9 @@ TOM_TAT_HOP_CHAT_DO_AN.md
 tools/
 output/
 New folder/
+
+# Generated artefacts not worth versioning
+data/*.db
+web/public/*.geojson
+web/public/*.meta.json
+*.onnx

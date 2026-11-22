@@ -1,63 +1,152 @@
-"""Build an OSM drive graph for RoutePick.
+"""Build a routable road graph for RoutePick from an OpenStreetMap .osm.pbf extract.
+
+Why PBF instead of OSMnx `graph_from_place`: the campus network blocks the
+Overpass/Nominatim endpoints that OSMnx needs, while Geofabrik mirrors stay
+reachable. pyrosm parses the PBF locally, applies the OSM `oneway` rules and
+simplifies degree-2 chains, so the result is a proper directed routing graph.
+
+Output (per city, in --out-dir):
+    <city>_nodes.csv   id,osm_id,lat,lon        (id is dense 0..n-1)
+    <city>_edges.csv   u,v,length_m             (directed, both ways on 2-way roads)
+    <city>_graph.json  graph statistics + provenance
 
 Usage:
-    python pipeline/build_graph.py --place "Da Nang, Vietnam" --out data/raw/da_nang.graphml
+    python pipeline/build_graph.py --pbf data/raw/vietnam-latest.osm.pbf \
+        --city da_nang --bbox 107.90,15.95,108.35,16.15 --out-dir data/processed
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Download and preprocess an OSM graph.")
-    p.add_argument("--place", required=True, help='e.g. "Da Nang, Vietnam"')
-    p.add_argument("--network-type", default="drive", help="drive / walk / bike")
-    p.add_argument("--out", required=True, help="output .graphml path")
-    p.add_argument("--stats", default=None, help="output stats json path")
-    p.add_argument("--add-travel-time", action="store_true", help="add speed/travel_time edges")
+    p = argparse.ArgumentParser(description="Build a RoutePick graph from an OSM PBF extract.")
+    p.add_argument("--pbf", required=True, help="path to .osm.pbf")
+    p.add_argument("--city", required=True, help="city slug, e.g. da_nang")
+    p.add_argument(
+        "--bbox",
+        required=True,
+        help="lon_min,lat_min,lon_max,lat_max (WGS84); the extract is clipped to this box",
+    )
+    p.add_argument("--out-dir", default="data/processed")
+    p.add_argument("--network-type", default="driving", help="driving / cycling / walking")
+    p.add_argument("--no-simplify", action="store_true", help="keep every OSM node (bigger graph)")
+    p.add_argument("--min-scc", type=int, default=1000, help="abort if largest SCC is smaller")
+    p.add_argument("--scc-sample", type=int, default=0, help="0 = keep whole largest SCC")
     return p.parse_args()
 
 
 def main() -> None:
     args = parse_args()
     try:
-        import osmnx as ox
+        import networkx as nx
+        from pyrosm import OSM
     except ImportError:
-        sys.exit("Missing osmnx. Run: pip install -r requirements.txt")
+        sys.exit("Missing pyrosm/networkx. Run: pip install -r requirements.txt")
 
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
+    bbox = [float(x) for x in args.bbox.split(",")]
+    if len(bbox) != 4:
+        sys.exit("--bbox must be lon_min,lat_min,lon_max,lat_max")
 
-    print(f"[1/4] Download graph: {args.place} ({args.network_type})")
-    G = ox.graph_from_place(args.place, network_type=args.network_type, simplify=True)
-    print(f"      nodes={G.number_of_nodes():,} edges={G.number_of_edges():,}")
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    print("[2/4] Keep largest strongly connected component")
-    G = ox.utils_graph.get_largest_component(G, strongly=True)
-    print(f"      nodes={G.number_of_nodes():,} edges={G.number_of_edges():,}")
+    t0 = time.time()
+    print(f"[1/4] Parse {args.pbf} bbox={bbox} network={args.network_type}")
+    osm = OSM(args.pbf, bounding_box=bbox)
+    G = osm.get_graph(
+        network_type=args.network_type,
+        graph_type="networkx",
+        simplify=not args.no_simplify,
+        osmnx_compatible=True,
+    )
+    print(f"      raw graph: n={G.number_of_nodes():,} m={G.number_of_edges():,} ({time.time() - t0:.1f}s)")
 
-    if args.add_travel_time:
-        print("[3/4] Add edge speeds and travel times")
-        G = ox.routing.add_edge_speeds(G)
-        G = ox.routing.add_edge_travel_times(G)
+    print("[2/4] Largest strongly connected component")
+    comps = list(nx.strongly_connected_components(G))
+    comps.sort(key=len, reverse=True)
+    if not comps or len(comps[0]) < args.min_scc:
+        sys.exit(f"largest SCC has {len(comps[0]) if comps else 0} nodes, below --min-scc={args.min_scc}")
+    keep = set(comps[0])
+    H = G.subgraph(keep).copy()
+    print(f"      kept n={H.number_of_nodes():,} m={H.number_of_edges():,} "
+          f"({len(comps):,} SCCs total, largest={len(comps[0]):,})")
 
-    print("[4/4] Save GraphML")
-    ox.save_graphml(G, out)
+    print("[3/4] Remap to dense ids and export CSV")
+    nodes = list(H.nodes)
+    nodes.sort()
+    idx = {osm_id: i for i, osm_id in enumerate(nodes)}
+    node_rows = [
+        {
+            "id": idx[n],
+            "osm_id": int(n),
+            "lat": float(H.nodes[n]["y"] if "y" in H.nodes[n] else H.nodes[n]["lat"]),
+            "lon": float(H.nodes[n]["x"] if "x" in H.nodes[n] else H.nodes[n]["lon"]),
+        }
+        for n in nodes
+    ]
 
+    # Parallel edges (rare after simplification) collapse to the shortest one.
+    best: dict[tuple[int, int], float] = {}
+    for u, v, data in H.edges(data=True):
+        a, b = idx[u], idx[v]
+        if a == b:
+            continue
+        w = float(data.get("length", 0.0))
+        if w <= 0:
+            continue
+        key = (a, b)
+        if key not in best or w < best[key]:
+            best[key] = w
+    edge_rows = [{"u": a, "v": b, "length_m": w} for (a, b), w in best.items()]
+
+    nodes_df = pd.DataFrame(node_rows)
+    edges_df = pd.DataFrame(edge_rows)
+    nodes_df.to_csv(out_dir / f"{args.city}_nodes.csv", index=False)
+    edges_df.to_csv(out_dir / f"{args.city}_edges.csv", index=False)
+
+    # Sanity: ids dense, no self loops, all endpoints exist.
+    assert nodes_df["id"].tolist() == list(range(len(nodes_df))), "node ids must be 0..n-1"
+    assert edges_df["u"].between(0, len(nodes_df) - 1).all()
+    assert edges_df["v"].between(0, len(nodes_df) - 1).all()
+    assert (edges_df["u"] != edges_df["v"]).all()
+
+    print("[4/4] Stats")
+    deg_out = edges_df.groupby("u").size()
+    reciprocal = len(set(zip(edges_df["u"], edges_df["v"])) & set(zip(edges_df["v"], edges_df["u"])))
     stats = {
-        "place": args.place,
+        "city": args.city,
+        "source_pbf": args.pbf,
+        "bbox_lonlat": bbox,
         "network_type": args.network_type,
-        "nodes": G.number_of_nodes(),
-        "edges": G.number_of_edges(),
-        "output": str(out),
+        "simplify": not args.no_simplify,
+        "crs": "EPSG:4326",
+        "weight": "length_m",
+        "nodes": int(len(nodes_df)),
+        "edges_directed": int(len(edges_df)),
+        "sccs_total": int(len(comps)),
+        "largest_scc": int(len(comps[0])),
+        "reciprocal_edge_pairs": int(reciprocal),
+        "avg_out_degree": float(deg_out.mean()),
+        "max_out_degree": int(deg_out.max()),
+        "length_m": {
+            "mean": float(edges_df["length_m"].mean()),
+            "p50": float(edges_df["length_m"].median()),
+            "p95": float(edges_df["length_m"].quantile(0.95)),
+            "max": float(edges_df["length_m"].max()),
+        },
+        "built_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }
-    stats_path = Path(args.stats) if args.stats else out.with_suffix(".stats.json")
-    stats_path.write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"OK: {out}")
-    print(f"Stats: {stats_path}")
+    (out_dir / f"{args.city}_graph.json").write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(stats, indent=2, ensure_ascii=False))
+    print(f"OK -> {out_dir}/{args.city}_nodes.csv, {out_dir}/{args.city}_edges.csv")
 
 
 if __name__ == "__main__":

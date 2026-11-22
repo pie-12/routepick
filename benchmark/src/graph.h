@@ -5,27 +5,42 @@
 
 namespace routepick {
 
+// Directed weighted edge in CSR layout.
 struct Edge {
     int to = -1;
-    double weight = 0.0;
+    double w = 0.0;
 };
 
+// Static road graph loaded from data/processed/<city>_{nodes,edges}.csv.
+// Nodes are re-indexed 0..n-1 by the Python pipeline, so ids are dense.
 struct Graph {
     int n = 0;
-    std::vector<std::vector<Edge>> adj;
+    std::vector<double> lat;
+    std::vector<double> lon;
+    std::vector<long long> osm_id;
 
-    void resize(int nodes) {
-        n = nodes;
-        adj.assign(n, {});
-    }
+    // Forward CSR: neighbours of v are edges[offset[v] .. offset[v+1]).
+    std::vector<int> offset;
+    std::vector<Edge> edges;
 
-    void add_edge(int u, int v, double w) {
-        adj[u].push_back({v, w});
-    }
+    // Reverse CSR (used by bidirectional Dijkstra).
+    std::vector<int> roffset;
+    std::vector<Edge> redges;
+
+    // Great-circle distance in metres between two nodes.
+    double haversine(int a, int b) const;
+
+    // Undirected node count / edge count are derived in the pipeline, not here.
 };
 
-// TODO: implement CSV loader.
-// Format: u,v,weight (one edge per line)
-Graph load_graph_csv(const std::string& path);
+// Loads <dir>/<city>_nodes.csv and <dir>/<city>_edges.csv.
+// nodes.csv: id,osm_id,lat,lon   edges.csv: u,v,length_m
+Graph load_graph(const std::string& dir, const std::string& city);
+
+// Great-circle distance in metres between two coordinate pairs.
+double haversine_m(double lat1, double lon1, double lat2, double lon2);
+
+// Nearest node to (lat, lon) by great-circle distance. O(n), fine for demo use.
+int nearest_node(const Graph& g, double lat, double lon);
 
 }  // namespace routepick
