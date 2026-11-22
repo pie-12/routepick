@@ -22,8 +22,8 @@ hai đồ thị nhỏ: lỗ nhỏ 0,9% ở 24k và hoà ở 51k. Nhóm xác đ�
 portfolio và độ đắt của truy vấn, không phải riêng số đỉnh; chi phí quyết định 51 µs là hằng số nên
 ăn hết phần lợi ở truy vấn ~1 ms. Một cổng 10 km giữ median gần như không đổi trong khi vẫn giữ
 phần lớn lợi ích ở đuôi. Thêm ALT làm headroom sụp từ 19,3% xuống 0,4% — đến mức ngay cả một oracle hoàn hảo trên portfolio
-bốn thuật toán cũng lỗ sau khi trừ chi phí quyết định; giá trị của việc chọn bị chặn bởi headroom và
-bằng 0 khi có một thuật toán thống trị. Mô hình không chuyển giao được giữa các thành phố
+bốn thuật toán cũng lỗ sau khi trừ chi phí quyết định; giá trị của việc chọn bị chặn bởi headroom: khi có một thuật toán thống trị, headroom sụp về
+0,41% – nhỏ hơn xa chi phí quyết định, nên lợi ích ròng chắc chắn âm. Mô hình không chuyển giao được giữa các thành phố
 (0,82–0,96×).
 
 ---
@@ -338,6 +338,9 @@ Hai điều đáng chú ý. Thứ nhất, **không thuật toán nào thắng m�
 | Hà Nội mở rộng (116k) | A* | **1,089** | [1,063; 1,115] | **+8,2%** | −0,4% | **+12,3%** | 1,211 |
 | Bắc Bộ (297k) | A* | **1,066** | [1,046; 1,087] | **+6,2%** | −0,1% | **+9,2%** | 1,122 |
 
+Quy ước dấu trong bảng: **dương = nhanh hơn** (thời gian giảm), âm = chậm hơn. Vì vậy median −0,4%
+nghĩa là chậm hơn 0,4%, còn p95 +12,3% nghĩa là nhanh hơn 12,3%.
+
 Coverage (tỉ lệ truy vấn thực sự gọi mô hình) là 30% ở ba đồ thị đầu và 49% ở Bắc Bộ; tỉ lệ headroom khai thác lần lượt là âm / 5% / **42%** / **54%**.
 
 **Bảng 4.3.** Cùng cấu hình, tách theo tầng khoảng cách. Tầng gần và trung bình không gọi mô hình nên bằng đúng baseline; toàn bộ lợi ích nằm ở tầng xa.
@@ -433,7 +436,10 @@ Một điểm cần nói rõ: giữa bốn đồ thị không chỉ khác số �
 
 **Kết quả trung thực là: mô hình không chuyển giao được.** Ở mọi hướng, net speedup dưới 1,0; hướng tệ nhất mất 22% tổng thời gian. Nguyên nhân là phân bố nhãn và độ trễ tương đối giữa các thuật toán khác nhau theo thành phố: A* chiếm ưu thế ở Hà Nội mở rộng nhưng chỉ ngang Bidirectional ở Đà Nẵng, nên mô hình học "thiên vị" của thành phố nguồn sẽ chọn sai ở thành phố đích.
 
-Đây là lý do nhóm **không** đưa chuyển giao vào kết quả chính. Bộ chọn phải được huấn luyện lại cho từng đồ thị; cái chuyển giao được là **quy trình**, không phải trọng số mô hình. Chi phí cho mỗi đồ thị mới là một lần chạy benchmark 3.000 truy vấn (khoảng 10 phút ở 116k, 25 phút ở 297k trên máy thử) cộng vài giây huấn luyện — rẻ hơn nhiều so với việc triển khai một mô hình sai.
+Đây là lý do nhóm **không** đưa chuyển giao vào kết quả chính. Bộ chọn phải được huấn luyện lại cho từng đồ thị; cái chuyển giao được là **quy trình**, không phải trọng số mô hình. Chi phí **trọn gói** cho mỗi đồ thị mới gồm ba phần: tính 16 landmark hai chiều (32 lần Dijkstra, vài giây),
+chạy benchmark sinh nhãn 3.000 truy vấn × 11 lần × 3 thuật toán (khoảng 10 phút ở 116k và 25 phút ở 297k
+trên máy thử), và huấn luyện MLP (vài giây) — tổng khoảng 15–30 phút cho một đồ thị mới. Đây là chi phí
+offline, không nằm trên đường phục vụ, và vẫn rẻ hơn nhiều so với triển khai một mô hình sai.
 
 ### 4.8. Ablation đặc trưng
 
@@ -473,11 +479,18 @@ Khi thêm ALT, oracle của portfolio 4 thuật toán là 1.560 ms, tức **orac
 $1.566/(1.560 + 0{,}051\times3.000) = 0{,}914$ khi gọi model mọi truy vấn, và $0{,}973$ khi dùng cổng
 10 km. Không có mô hình nào, dù hoàn hảo, cứu được bài toán.
 
-Bài học có cơ chế: **giá trị của algorithm selection bị chặn bởi headroom của portfolio, và bằng 0 khi có một thuật toán thống trị**. Một portfolio "đa dạng" nhưng có ALT vẫn không có headroom. Ba thuật toán giáo trình tuy yếu hơn ALT nhưng tương đối ngang sức, nên chọn đúng giữa chúng có ý nghĩa.
+Bài học có cơ chế: **giá trị của algorithm selection bị chặn bởi headroom của portfolio**. Khi có một thuật toán thống trị, headroom không bằng 0 tuyệt đối mà sụp về 0,41%, nhỏ hơn xa chi phí quyết định — nên lợi ích ròng chắc chắn âm. Một portfolio "đa dạng" nhưng có ALT vẫn không có headroom. Ba thuật toán giáo trình tuy yếu hơn ALT nhưng tương đối ngang sức, nên chọn đúng giữa chúng có ý nghĩa.
 
 Kết quả này khớp với ablation ở Mục 4.8: nhóm landmark là nhóm đặc trưng mạnh nhất (speedup 1,033 khi chỉ dùng 6 chiều), đúng thứ thông tin mà ALT khai thác trực tiếp. Bộ chọn học được giá trị của landmark, nhưng ALT biến giá trị đó thành thuật toán tốt hơn là chọn giữa ba thuật toán yếu hơn.
 
-Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối, hãy cài ALT; nếu mục tiêu là nghiên cứu *khi nào việc chọn có lợi*, portfolio phải được thiết kế để không có thuật toán nào áp đảo.
+**Vì sao không bỏ ML để dùng thẳng ALT?** Vì ALT chỉ đảm bảo đúng khi cận dưới landmark admissible trên
+**đúng bộ trọng số đang dùng**. Chỉ cần trọng số đổi theo giờ cao điểm, loại đường hoặc lệnh cấm là bảng
+landmark tĩnh mất tính hợp lệ và phải tính lại; trong khi đó đặc trưng landmark vẫn dùng được như tín hiệu
+xấp xỉ cho mô hình học, không cần ràng buộc admissible. Nói cách khác, ALT mạnh hơn khi trọng số tĩnh và
+ổn định; bộ chọn học máy còn chỗ đứng khi trọng số động.
+
+Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối trên trọng số tĩnh, hãy cài ALT; nếu mục tiêu là
+nghiên cứu *khi nào việc chọn có lợi*, portfolio phải được thiết kế để không có thuật toán nào áp đảo.
 
 ### 4.10. Chi phí suy luận
 
@@ -563,7 +576,7 @@ Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phươ
 nên đây là lỗ thật chứ không phải hoà) và hoà ở 51k ([0,996; 1,014]). Báo cáo nói thẳng điều đó.
 4. **Cổng quyết định 10 km** là cơ chế then chốt: nó giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn giữ phần lớn lợi ích ở đuôi.
 5. **Chuyển giao thất bại** (0,82–0,96×), nên mô hình phải huấn luyện theo từng đồ thị; đóng góp có thể chuyển giao là quy trình, không phải trọng số.
-6. **ALT nhanh hơn 5,1×** nhưng làm headroom sụp từ 19,3% xuống 0,4%; ngay cả oracle bốn thuật toán cộng 51 µs cũng chỉ đạt 0,972. Giá trị của algorithm selection bị chặn bởi headroom và bằng 0 khi có một thuật toán thống trị.
+6. **ALT nhanh hơn 5,1×** nhưng làm headroom sụp từ 19,3% xuống 0,4%; ngay cả oracle bốn thuật toán, trả 51 µs mỗi lần gọi, cũng chỉ đạt 0,914 (không cổng) hoặc 0,973 (có cổng). Giá trị của algorithm selection bị chặn bởi headroom: khi có một thuật toán thống trị, headroom sụp về 0,41% và lợi ích ròng chắc chắn âm.
 
 **Bài học phương pháp.** Ba lỗi đã được sửa trong quá trình làm và đều đáng ghi lại: (i) trung bình tỉ số không phải thước đo chi phí hệ thống; (ii) cận dưới landmark một chiều sai trên đồ thị có hướng; (iii) chọn baseline theo "thắng nhiều truy vấn" khác với chọn theo tổng thời gian, và hai lựa chọn này dẫn tới kết luận khác nhau. Mỗi lỗi đều được phát hiện bằng kiểm chứng độc lập chứ không bằng cảm nhận.
 

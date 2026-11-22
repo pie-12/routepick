@@ -10,9 +10,13 @@ Mục đích: tập trả lời miệng, không đọc lại báo cáo. Mỗi c�
 > thắng **97,6%** truy vấn. Khi thêm ALT, headroom của portfolio sụp từ **19,3%** xuống **0,4%**.
 > Và vì mỗi lần quyết định tốn **51 µs**, ngay cả một oracle hoàn hảo trên bốn thuật toán cũng chỉ đạt
 > **0,914** (không cổng) hoặc **0,973** (có cổng) so với luôn-ALT — tức lỗ.
-> Kết luận của bọn em không phải "bộ chọn luôn tốt", mà là **giá trị của bộ chọn bị chặn bởi headroom
-> và bằng 0 khi có một thuật toán thống trị**. Đây là kết quả âm, nhưng nó có cơ chế và nó định lượng
-> được điều mà mọi người chỉ nói miệng.
+> Kết luận của bọn em không phải "bộ chọn luôn tốt", mà là **giá trị của bộ chọn bị chặn bởi headroom**:
+> khi có một thuật toán thống trị, headroom sụp về 0,41%, nhỏ hơn xa 51 µs, nên lợi ích ròng chắc chắn âm.
+>
+> **Nếu hỏi tiếp "sao không bỏ ML, dùng thẳng ALT?"**: ALT chỉ đảm bảo đúng khi cận dưới landmark
+> admissible trên đúng bộ trọng số đang dùng. Trọng số đổi theo giờ cao điểm hay lệnh cấm là bảng tĩnh
+> mất hiệu lực; còn đặc trưng landmark cho ML vẫn dùng được như tín hiệu xấp xỉ, không cần admissible.
+> ALT mạnh khi trọng số tĩnh; bộ chọn còn đất khi trọng số động.
 
 ### 2. "Vậy đóng góp của em là gì khi đồ thị nhỏ thì lỗ?"
 
