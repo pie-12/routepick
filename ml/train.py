@@ -223,6 +223,12 @@ def main() -> None:
     oof_df.insert(0, "query_id", df["query_id"].to_numpy())
     oof_df["label"] = y
     oof_df.to_csv(out_dir / "oof_proba.csv", index=False)
+
+    # Every model's out-of-fold predictions, for cost-aware policy comparison.
+    preds_df = pd.DataFrame({"query_id": df["query_id"].to_numpy(), "label": y})
+    for name, pred in oof_preds.items():
+        preds_df[name] = pred
+    preds_df.to_csv(out_dir / "oof_preds.csv", index=False)
     (out_dir / "features.json").write_text(json.dumps(feats, indent=2), encoding="utf-8")
     (out_dir / "metrics.json").write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     (out_dir / "best_model.txt").write_text(best_name, encoding="utf-8")

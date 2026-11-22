@@ -218,23 +218,32 @@ int cmd_landmarks(const Args& args) {
         if (step + 1 < k) landmarks.push_back(best);
     }
 
-    std::vector<std::vector<double>> cols;
-    for (int lm : landmarks) cols.push_back(sssp(g, lm));
+    // Both directions are needed: on a directed graph only
+    // max(d_out(L,t)-d_out(L,s), d_in(s,L)-d_in(t,L), 0) is a valid lower bound.
+    std::vector<std::vector<double>> out_cols;
+    std::vector<std::vector<double>> in_cols;
+    for (int lm : landmarks) {
+        out_cols.push_back(sssp(g, lm));
+        in_cols.push_back(sssp_reverse(g, lm));
+    }
 
     FILE* out = std::fopen(out_path.c_str(), "w");
     if (!out) throw std::runtime_error("cannot write " + out_path);
     std::fprintf(out, "node");
-    for (int i = 0; i < static_cast<int>(landmarks.size()); ++i) std::fprintf(out, ",l%d", i);
+    for (int i = 0; i < static_cast<int>(landmarks.size()); ++i) std::fprintf(out, ",l%d_out", i);
+    for (int i = 0; i < static_cast<int>(landmarks.size()); ++i) std::fprintf(out, ",l%d_in", i);
     std::fprintf(out, "\n");
     for (int v = 0; v < g.n; ++v) {
         std::fprintf(out, "%d", v);
         for (int i = 0; i < static_cast<int>(landmarks.size()); ++i) {
-            const double d = cols[i][v];
-            if (d >= 1e299) {
-                std::fprintf(out, ",");
-            } else {
-                std::fprintf(out, ",%.3f", d);
-            }
+            const double d = out_cols[i][v];
+            if (d >= 1e299) std::fprintf(out, ",");
+            else std::fprintf(out, ",%.3f", d);
+        }
+        for (int i = 0; i < static_cast<int>(landmarks.size()); ++i) {
+            const double d = in_cols[i][v];
+            if (d >= 1e299) std::fprintf(out, ",");
+            else std::fprintf(out, ",%.3f", d);
         }
         std::fprintf(out, "\n");
     }

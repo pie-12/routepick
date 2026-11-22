@@ -26,4 +26,9 @@ PathResult bidirectional_dijkstra(const Graph& g, int source, int target, bool w
 // Full single-source shortest paths, used offline to build landmark features.
 std::vector<double> sssp(const Graph& g, int source);
 
+// Distances *to* every node from `target`, i.e. SSSP on the reversed graph.
+// Needed because |d(L,s)-d(L,t)| is not a valid lower bound on a directed graph:
+// only max(d(L,t)-d(L,s), d(s,L)-d(t,L), 0) is.
+std::vector<double> sssp_reverse(const Graph& g, int target);
+
 }  // namespace routepick

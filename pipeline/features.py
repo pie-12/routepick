@@ -60,7 +60,7 @@ class CityContext:
         if lm_path.exists():
             lm = pd.read_csv(lm_path).set_index("node")
             self.landmarks = lm
-            self.lb_cols = [c for c in lm.columns if c.startswith("l")]
+            self.lb_cols = [c for c in lm.columns if c.endswith("_out")]
 
         stats_path = self.graph_dir / f"{city}_graph.json"
         self.stats = json.loads(stats_path.read_text(encoding="utf-8")) if stats_path.exists() else {}
@@ -100,15 +100,26 @@ class CityContext:
         df["hops_estimate"] = df["euclidean_m"] / self.mean_edge_len
 
         if self.landmarks is not None and self.lb_cols:
-            for i, col in enumerate(self.lb_cols):
-                d_s = self.landmarks[col].to_numpy()[s]
-                d_t = self.landmarks[col].to_numpy()[t]
-                df[f"lb_{i}"] = np.abs(d_s - d_t)
-            lb_cols = [f"lb_{i}" for i in range(len(self.lb_cols))]
-            vals = df[lb_cols].to_numpy()
-            df["lb_max"] = vals.max(axis=1)
-            df["lb_mean"] = vals.mean(axis=1)
-            df["lb_std"] = vals.std(axis=1)
+            # Valid directed lower bound: max(d(L,t)-d(L,s), d(s,L)-d(t,L), 0).
+            # Using |d(L,s)-d(L,t)| alone is not a bound when one-way streets
+            # exist, and it can even exceed the straight-line distance.
+            k = len(self.lb_cols)
+            lb = np.zeros((len(s), k))
+            for i in range(k):
+                o_s = self.landmarks[f"l{i}_out"].to_numpy()[s]
+                o_t = self.landmarks[f"l{i}_out"].to_numpy()[t]
+                i_s = self.landmarks[f"l{i}_in"].to_numpy()[s]
+                i_t = self.landmarks[f"l{i}_in"].to_numpy()[t]
+                lb[:, i] = np.maximum(np.maximum(o_t - o_s, i_s - i_t), 0.0)
+
+            # Sort per query so the features are invariant to landmark order:
+            # landmark k in city A has nothing to do with landmark k in city B.
+            lb_sorted = np.sort(lb, axis=1)[:, ::-1]
+            for i in range(k):
+                df[f"lm_{i + 1}"] = lb_sorted[:, i]
+            df["lb_max"] = lb_sorted[:, 0]
+            df["lb_mean"] = lb.mean(axis=1)
+            df["lb_std"] = lb.std(axis=1)
             df["lb_over_euclid"] = df["lb_max"] / df["euclidean_m"].replace(0, np.nan)
             df["euclid_over_lb"] = df["euclidean_m"] / df["lb_max"].replace(0, np.nan)
             df["lb_hops"] = df["lb_max"] / self.mean_edge_len

@@ -233,4 +233,29 @@ std::vector<double> sssp(const Graph& g, int source) {
     return dist;
 }
 
+std::vector<double> sssp_reverse(const Graph& g, int target) {
+    std::vector<double> dist(g.n, kInf);
+    if (target < 0 || target >= g.n) return dist;
+    MinHeap heap;
+    std::vector<char> settled(g.n, 0);
+    dist[target] = 0.0;
+    heap.push({0.0, target});
+    while (!heap.empty()) {
+        const auto [d, u] = heap.top();
+        heap.pop();
+        if (settled[u] || d > dist[u]) continue;
+        settled[u] = 1;
+        for (int i = g.roffset[u]; i < g.roffset[u + 1]; ++i) {
+            const Edge& e = g.redges[i];
+            const double nd = d + e.w;
+            if (nd < dist[e.to]) {
+                dist[e.to] = nd;
+                heap.push({nd, e.to});
+            }
+        }
+    }
+    return dist;
+}
+
 }  // namespace routepick
+
