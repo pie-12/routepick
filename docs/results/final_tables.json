@@ -1,0 +1,697 @@
+{
+  "model_overhead_ms": {
+    "mlp": 0.051,
+    "rf": 0.047
+  },
+  "hybrid_km": 0.8,
+  "rows": [
+    {
+      "model_family": "mlp",
+      "dataset": "Da Nang",
+      "nodes": 24576,
+      "best_fixed": "bidir",
+      "model": "mlp+hybrid",
+      "net_speedup": 0.9465561027517577,
+      "ci": [
+        0.9388705346352199,
+        0.9541601012815253
+      ],
+      "time_reduction_pct": -5.646141532749516,
+      "median_ms": 0.4938,
+      "base_median_ms": 0.491,
+      "median_delta_pct": -0.5702647657841191,
+      "p95_ms": 2.155655,
+      "base_p95_ms": 2.086315,
+      "p95_delta_pct": -3.323563316181879,
+      "oracle": 1.0947799986964992,
+      "gap_captured_pct": -56.387315871757096,
+      "saved_ms": -116.5599000000002,
+      "saved_by_top10_pct": NaN,
+      "mean_baseline_ms": 0.6881389666666667,
+      "deciles": [
+        {
+          "decile": 1,
+          "baseline_cost_ms": 0.025197333333333335,
+          "net_speedup": 0.5954376457243683,
+          "saved_ms": -5.135999999999999
+        },
+        {
+          "decile": 2,
+          "baseline_cost_ms": 0.04655233333333334,
+          "net_speedup": 0.47724445720222,
+          "saved_ms": -15.297499999999996
+        },
+        {
+          "decile": 3,
+          "baseline_cost_ms": 0.07805100000000001,
+          "net_speedup": 0.6023057868459029,
+          "saved_ms": -15.460799999999992
+        },
+        {
+          "decile": 4,
+          "baseline_cost_ms": 0.164475,
+          "net_speedup": 0.7681524021838461,
+          "saved_ms": -14.892799999999994
+        },
+        {
+          "decile": 5,
+          "baseline_cost_ms": 0.36788400000000004,
+          "net_speedup": 0.8785932979768472,
+          "saved_ms": -15.250599999999963
+        },
+        {
+          "decile": 6,
+          "baseline_cost_ms": 0.6162489999999999,
+          "net_speedup": 0.9866356350688364,
+          "saved_ms": -2.5041999999999973
+        },
+        {
+          "decile": 7,
+          "baseline_cost_ms": 0.8579229999999999,
+          "net_speedup": 0.9567565939976908,
+          "saved_ms": -11.632900000000006
+        },
+        {
+          "decile": 8,
+          "baseline_cost_ms": 1.1228013333333333,
+          "net_speedup": 0.9605692001682504,
+          "saved_ms": -13.82710000000003
+        },
+        {
+          "decile": 9,
+          "baseline_cost_ms": 1.481515,
+          "net_speedup": 0.9585859269924885,
+          "saved_ms": -19.201899999999966
+        },
+        {
+          "decile": 10,
+          "baseline_cost_ms": 2.1207416666666665,
+          "net_speedup": 0.9947526386905376,
+          "saved_ms": -3.356100000000083
+        }
+      ]
+    },
+    {
+      "model_family": "mlp",
+      "dataset": "Ha Noi",
+      "nodes": 50909,
+      "best_fixed": "bidir",
+      "model": "mlp+hybrid",
+      "net_speedup": 0.9862061759147609,
+      "ci": [
+        0.9778981440360162,
+        0.9946880458506769
+      ],
+      "time_reduction_pct": -1.3986754922158617,
+      "median_ms": 0.58145,
+      "base_median_ms": 0.5561499999999999,
+      "median_delta_pct": -4.549132428301736,
+      "p95_ms": 3.9014099999999994,
+      "base_p95_ms": 3.8445999999999985,
+      "p95_delta_pct": -1.4776569734172849,
+      "oracle": 1.107700607677011,
+      "gap_captured_pct": -12.807563840870905,
+      "saved_ms": -46.38760000000002,
+      "saved_by_top10_pct": NaN,
+      "mean_baseline_ms": 1.1055125666666665,
+      "deciles": [
+        {
+          "decile": 1,
+          "baseline_cost_ms": 0.04543166666666667,
+          "net_speedup": 0.8054260405032472,
+          "saved_ms": -3.2926
+        },
+        {
+          "decile": 2,
+          "baseline_cost_ms": 0.06291533333333334,
+          "net_speedup": 0.5853678203696813,
+          "saved_ms": -13.369399999999999
+        },
+        {
+          "decile": 3,
+          "baseline_cost_ms": 0.09298733333333332,
+          "net_speedup": 0.6383306866078742,
+          "saved_ms": -15.805600000000002
+        },
+        {
+          "decile": 4,
+          "baseline_cost_ms": 0.220027,
+          "net_speedup": 0.8035774285756025,
+          "saved_ms": -16.134699999999995
+        },
+        {
+          "decile": 5,
+          "baseline_cost_ms": 0.4437156666666668,
+          "net_speedup": 0.9205420017468315,
+          "saved_ms": -11.489999999999952
+        },
+        {
+          "decile": 6,
+          "baseline_cost_ms": 0.7052406666666667,
+          "net_speedup": 0.950022092263038,
+          "saved_ms": -11.130200000000002
+        },
+        {
+          "decile": 7,
+          "baseline_cost_ms": 1.0733983333333332,
+          "net_speedup": 0.9859854634126627,
+          "saved_ms": -4.577099999999973
+        },
+        {
+          "decile": 8,
+          "baseline_cost_ms": 1.7051619999999998,
+          "net_speedup": 1.016178649284213,
+          "saved_ms": 8.144399999999905
+        },
+        {
+          "decile": 9,
+          "baseline_cost_ms": 2.672842666666667,
+          "net_speedup": 1.0181019248706,
+          "saved_ms": 14.257000000000062
+        },
+        {
+          "decile": 10,
+          "baseline_cost_ms": 4.033404999999999,
+          "net_speedup": 1.0058275448709566,
+          "saved_ms": 7.01059999999984
+        }
+      ]
+    },
+    {
+      "model_family": "mlp",
+      "dataset": "Ha Noi extended",
+      "nodes": 116073,
+      "best_fixed": "astar",
+      "model": "mlp+hybrid",
+      "net_speedup": 1.1098753602916034,
+      "ci": [
+        1.0869977688367036,
+        1.1320636630852943
+      ],
+      "time_reduction_pct": 9.899792735531609,
+      "median_ms": 0.7430000000000001,
+      "base_median_ms": 0.692,
+      "median_delta_pct": -7.369942196531815,
+      "p95_ms": 9.939724999999989,
+      "base_p95_ms": 11.913424999999984,
+      "p95_delta_pct": 16.56702417650674,
+      "oracle": 1.193340629676077,
+      "gap_captured_pct": 56.829938164414116,
+      "saved_ms": 793.0888000000004,
+      "saved_by_top10_pct": 117.16348787172373,
+      "mean_baseline_ms": 2.670388566666667,
+      "deciles": [
+        {
+          "decile": 1,
+          "baseline_cost_ms": 0.0719,
+          "net_speedup": 0.47181573594067855,
+          "saved_ms": -24.147
+        },
+        {
+          "decile": 2,
+          "baseline_cost_ms": 0.10972266666666668,
+          "net_speedup": 0.6289057275725166,
+          "saved_ms": -19.422999999999995
+        },
+        {
+          "decile": 3,
+          "baseline_cost_ms": 0.16981833333333332,
+          "net_speedup": 0.7546844192416344,
+          "saved_ms": -16.560199999999995
+        },
+        {
+          "decile": 4,
+          "baseline_cost_ms": 0.305775,
+          "net_speedup": 0.8565214021806014,
+          "saved_ms": -15.366399999999999
+        },
+        {
+          "decile": 5,
+          "baseline_cost_ms": 0.553988,
+          "net_speedup": 0.915010124789824,
+          "saved_ms": -15.436999999999983
+        },
+        {
+          "decile": 6,
+          "baseline_cost_ms": 0.8917043333333332,
+          "net_speedup": 0.9459003229361767,
+          "saved_ms": -15.300000000000068
+        },
+        {
+          "decile": 7,
+          "baseline_cost_ms": 1.5741049999999999,
+          "net_speedup": 0.9664416220810427,
+          "saved_ms": -16.39760000000001
+        },
+        {
+          "decile": 8,
+          "baseline_cost_ms": 3.325146666666667,
+          "net_speedup": 0.9727886685212063,
+          "saved_ms": -27.90379999999982
+        },
+        {
+          "decile": 9,
+          "baseline_cost_ms": 6.300549666666666,
+          "net_speedup": 1.0076840131710403,
+          "saved_ms": 14.413299999999708
+        },
+        {
+          "decile": 10,
+          "baseline_cost_ms": 13.401176,
+          "net_speedup": 1.3006042458802365,
+          "saved_ms": 929.2104999999997
+        }
+      ]
+    },
+    {
+      "model_family": "mlp",
+      "dataset": "Northern Vietnam",
+      "nodes": 297114,
+      "best_fixed": "astar",
+      "model": "mlp+hybrid",
+      "net_speedup": 1.0589615299331199,
+      "ci": [
+        1.0438215129341282,
+        1.0739131253272056
+      ],
+      "time_reduction_pct": 5.567863257208561,
+      "median_ms": 2.62415,
+      "base_median_ms": 2.571,
+      "median_delta_pct": -2.0672889926098805,
+      "p95_ms": 35.092794999999995,
+      "base_p95_ms": 38.79653499999999,
+      "p95_delta_pct": 9.54657419792772,
+      "oracle": 1.109346891105014,
+      "gap_captured_pct": 53.921542109957876,
+      "saved_ms": 1667.8107999999993,
+      "saved_by_top10_pct": 108.26672905583767,
+      "mean_baseline_ms": 9.984744733333333,
+      "deciles": [
+        {
+          "decile": 1,
+          "baseline_cost_ms": 0.6918776666666667,
+          "net_speedup": 0.9330545362514875,
+          "saved_ms": -14.89239999999998
+        },
+        {
+          "decile": 2,
+          "baseline_cost_ms": 0.886831,
+          "net_speedup": 0.9463215011711226,
+          "saved_ms": -15.091200000000015
+        },
+        {
+          "decile": 3,
+          "baseline_cost_ms": 1.1097466666666667,
+          "net_speedup": 0.9547546595063795,
+          "saved_ms": -15.777100000000019
+        },
+        {
+          "decile": 4,
+          "baseline_cost_ms": 1.4291173333333334,
+          "net_speedup": 0.9630382699349627,
+          "saved_ms": -16.454999999999984
+        },
+        {
+          "decile": 5,
+          "baseline_cost_ms": 2.043022,
+          "net_speedup": 0.9749233144936083,
+          "saved_ms": -15.7650000000001
+        },
+        {
+          "decile": 6,
+          "baseline_cost_ms": 4.189503333333334,
+          "net_speedup": 0.9894533185215264,
+          "saved_ms": -13.39689999999996
+        },
+        {
+          "decile": 7,
+          "baseline_cost_ms": 9.180096,
+          "net_speedup": 0.9978402455632353,
+          "saved_ms": -5.960900000000038
+        },
+        {
+          "decile": 8,
+          "baseline_cost_ms": 15.070939000000001,
+          "net_speedup": 0.9854238713987112,
+          "saved_ms": -66.87759999999889
+        },
+        {
+          "decile": 9,
+          "baseline_cost_ms": 22.55928733333333,
+          "net_speedup": 1.0039075755808085,
+          "saved_ms": 26.34270000000015
+        },
+        {
+          "decile": 10,
+          "baseline_cost_ms": 42.687027,
+          "net_speedup": 1.1641467834707713,
+          "saved_ms": 1805.6841999999979
+        }
+      ]
+    },
+    {
+      "model_family": "rf",
+      "dataset": "Da Nang",
+      "nodes": 24576,
+      "best_fixed": "bidir",
+      "model": "rf+hybrid",
+      "net_speedup": 0.9537011538793271,
+      "ci": [
+        0.9448445478687959,
+        0.962796760582582
+      ],
+      "time_reduction_pct": -4.8546492716659895,
+      "median_ms": 0.47835,
+      "base_median_ms": 0.491,
+      "median_delta_pct": 2.5763747454175143,
+      "p95_ms": 2.1637399999999998,
+      "base_p95_ms": 2.086315,
+      "p95_delta_pct": -3.7110886898670556,
+      "oracle": 1.0947799986964992,
+      "gap_captured_pct": -48.84875159043762,
+      "saved_ms": -100.22019999999975,
+      "saved_by_top10_pct": NaN,
+      "mean_baseline_ms": 0.6881389666666667,
+      "deciles": [
+        {
+          "decile": 1,
+          "baseline_cost_ms": 0.025197333333333335,
+          "net_speedup": 0.6181928213348162,
+          "saved_ms": -4.668700000000001
+        },
+        {
+          "decile": 2,
+          "baseline_cost_ms": 0.04655233333333334,
+          "net_speedup": 0.4911602617983338,
+          "saved_ms": -14.468399999999995
+        },
+        {
+          "decile": 3,
+          "baseline_cost_ms": 0.07805100000000001,
+          "net_speedup": 0.6165945143146053,
+          "saved_ms": -14.559899999999999
+        },
+        {
+          "decile": 4,
+          "baseline_cost_ms": 0.164475,
+          "net_speedup": 0.7591188882410226,
+          "saved_ms": -15.657200000000003
+        },
+        {
+          "decile": 5,
+          "baseline_cost_ms": 0.36788400000000004,
+          "net_speedup": 0.9141103125768729,
+          "saved_ms": -10.369899999999987
+        },
+        {
+          "decile": 6,
+          "baseline_cost_ms": 0.6162489999999999,
+          "net_speedup": 0.9945558235204561,
+          "saved_ms": -1.0120000000000289
+        },
+        {
+          "decile": 7,
+          "baseline_cost_ms": 0.8579229999999999,
+          "net_speedup": 0.9730949503030512,
+          "saved_ms": -7.116200000000049
+        },
+        {
+          "decile": 8,
+          "baseline_cost_ms": 1.1228013333333333,
+          "net_speedup": 0.9468514079773908,
+          "saved_ms": -18.90749999999997
+        },
+        {
+          "decile": 9,
+          "baseline_cost_ms": 1.481515,
+          "net_speedup": 0.9566851694959034,
+          "saved_ms": -20.123099999999965
+        },
+        {
+          "decile": 10,
+          "baseline_cost_ms": 2.1207416666666665,
+          "net_speedup": 1.0105831090231618,
+          "saved_ms": 6.6626999999999725
+        }
+      ]
+    },
+    {
+      "model_family": "rf",
+      "dataset": "Ha Noi",
+      "nodes": 50909,
+      "best_fixed": "bidir",
+      "model": "rf+hybrid",
+      "net_speedup": 0.9901860880809253,
+      "ci": [
+        0.9808181997756928,
+        0.999430266167151
+      ],
+      "time_reduction_pct": -0.9911179360331035,
+      "median_ms": 0.5704,
+      "base_median_ms": 0.5561499999999999,
+      "median_delta_pct": -2.562258383529641,
+      "p95_ms": 3.903165,
+      "base_p95_ms": 3.8445999999999985,
+      "p95_delta_pct": -1.5233054153878571,
+      "oracle": 1.107700607677011,
+      "gap_captured_pct": -9.112215920365193,
+      "saved_ms": -32.870800000000145,
+      "saved_by_top10_pct": NaN,
+      "mean_baseline_ms": 1.1055125666666665,
+      "deciles": [
+        {
+          "decile": 1,
+          "baseline_cost_ms": 0.04543166666666667,
+          "net_speedup": 0.8330073708271707,
+          "saved_ms": -2.7322999999999986
+        },
+        {
+          "decile": 2,
+          "baseline_cost_ms": 0.06291533333333334,
+          "net_speedup": 0.5990510195985083,
+          "saved_ms": -12.6329
+        },
+        {
+          "decile": 3,
+          "baseline_cost_ms": 0.09298733333333332,
+          "net_speedup": 0.6460055670571017,
+          "saved_ms": -15.286400000000004
+        },
+        {
+          "decile": 4,
+          "baseline_cost_ms": 0.220027,
+          "net_speedup": 0.7985852258085591,
+          "saved_ms": -16.648200000000003
+        },
+        {
+          "decile": 5,
+          "baseline_cost_ms": 0.4437156666666668,
+          "net_speedup": 0.9347148170696171,
+          "saved_ms": -9.297399999999982
+        },
+        {
+          "decile": 6,
+          "baseline_cost_ms": 0.7052406666666667,
+          "net_speedup": 0.9427716762374724,
+          "saved_ms": -12.842900000000014
+        },
+        {
+          "decile": 7,
+          "baseline_cost_ms": 1.0733983333333332,
+          "net_speedup": 0.9852213508402483,
+          "saved_ms": -4.8303999999999405
+        },
+        {
+          "decile": 8,
+          "baseline_cost_ms": 1.7051619999999998,
+          "net_speedup": 1.0143878686374523,
+          "saved_ms": 7.255699999999933
+        },
+        {
+          "decile": 9,
+          "baseline_cost_ms": 2.672842666666667,
+          "net_speedup": 1.0249360831204477,
+          "saved_ms": 19.508600000000115
+        },
+        {
+          "decile": 10,
+          "baseline_cost_ms": 4.033404999999999,
+          "net_speedup": 1.0122432409076865,
+          "saved_ms": 14.63539999999989
+        }
+      ]
+    },
+    {
+      "model_family": "rf",
+      "dataset": "Ha Noi extended",
+      "nodes": 116073,
+      "best_fixed": "astar",
+      "model": "rf+hybrid",
+      "net_speedup": 1.0793910382539402,
+      "ci": [
+        1.0537630995303109,
+        1.104333595523353
+      ],
+      "time_reduction_pct": 7.355169298270803,
+      "median_ms": 0.7443000000000001,
+      "base_median_ms": 0.692,
+      "median_delta_pct": -7.557803468208111,
+      "p95_ms": 10.28626,
+      "base_p95_ms": 11.913424999999984,
+      "p95_delta_pct": 13.65824689373531,
+      "oracle": 1.193340629676077,
+      "gap_captured_pct": 41.062780434175714,
+      "saved_ms": 589.2348000000011,
+      "saved_by_top10_pct": 155.98544077844645,
+      "mean_baseline_ms": 2.670388566666667,
+      "deciles": [
+        {
+          "decile": 1,
+          "baseline_cost_ms": 0.0719,
+          "net_speedup": 0.4799199021025698,
+          "saved_ms": -23.375
+        },
+        {
+          "decile": 2,
+          "baseline_cost_ms": 0.10972266666666668,
+          "net_speedup": 0.6411555946848255,
+          "saved_ms": -18.422999999999995
+        },
+        {
+          "decile": 3,
+          "baseline_cost_ms": 0.16981833333333332,
+          "net_speedup": 0.7676017821385361,
+          "saved_ms": -15.424199999999999
+        },
+        {
+          "decile": 4,
+          "baseline_cost_ms": 0.305775,
+          "net_speedup": 0.8661616948470781,
+          "saved_ms": -14.174399999999991
+        },
+        {
+          "decile": 5,
+          "baseline_cost_ms": 0.553988,
+          "net_speedup": 0.9031426458305369,
+          "saved_ms": -17.823700000000002
+        },
+        {
+          "decile": 6,
+          "baseline_cost_ms": 0.8917043333333332,
+          "net_speedup": 0.9260967898167582,
+          "saved_ms": -21.3476
+        },
+        {
+          "decile": 7,
+          "baseline_cost_ms": 1.5741049999999999,
+          "net_speedup": 0.9385010780515696,
+          "saved_ms": -30.944800000000043
+        },
+        {
+          "decile": 8,
+          "baseline_cost_ms": 3.325146666666667,
+          "net_speedup": 0.917303179559028,
+          "saved_ms": -89.93069999999989
+        },
+        {
+          "decile": 9,
+          "baseline_cost_ms": 6.300549666666666,
+          "net_speedup": 0.9504968603150988,
+          "saved_ms": -98.44230000000016
+        },
+        {
+          "decile": 10,
+          "baseline_cost_ms": 13.401176,
+          "net_speedup": 1.2963726709540588,
+          "saved_ms": 919.1204999999991
+        }
+      ]
+    },
+    {
+      "model_family": "rf",
+      "dataset": "Northern Vietnam",
+      "nodes": 297114,
+      "best_fixed": "astar",
+      "model": "rf+hybrid",
+      "net_speedup": 1.0274016764406775,
+      "ci": [
+        1.0085839676685915,
+        1.045740533827126
+      ],
+      "time_reduction_pct": 2.667085042688233,
+      "median_ms": 2.6180000000000003,
+      "base_median_ms": 2.571,
+      "median_delta_pct": -1.8280824581874817,
+      "p95_ms": 35.594454999999975,
+      "base_p95_ms": 38.79653499999999,
+      "p95_delta_pct": 8.253520578577486,
+      "oracle": 1.109346891105014,
+      "gap_captured_pct": 25.059401473391336,
+      "saved_ms": 798.9049000000014,
+      "saved_by_top10_pct": 252.0584740436559,
+      "mean_baseline_ms": 9.984744733333333,
+      "deciles": [
+        {
+          "decile": 1,
+          "baseline_cost_ms": 0.6918776666666667,
+          "net_speedup": 0.9193141483369253,
+          "saved_ms": -18.217300000000023
+        },
+        {
+          "decile": 2,
+          "baseline_cost_ms": 0.886831,
+          "net_speedup": 0.9429924893578562,
+          "saved_ms": -16.083699999999965
+        },
+        {
+          "decile": 3,
+          "baseline_cost_ms": 1.1097466666666667,
+          "net_speedup": 0.9593782040605083,
+          "saved_ms": -14.096599999999967
+        },
+        {
+          "decile": 4,
+          "baseline_cost_ms": 1.4291173333333334,
+          "net_speedup": 0.9652943590865875,
+          "saved_ms": -15.414499999999919
+        },
+        {
+          "decile": 5,
+          "baseline_cost_ms": 2.043022,
+          "net_speedup": 0.9770135683709252,
+          "saved_ms": -14.419999999999959
+        },
+        {
+          "decile": 6,
+          "baseline_cost_ms": 4.189503333333334,
+          "net_speedup": 0.9605883563653479,
+          "saved_ms": -51.566899999999805
+        },
+        {
+          "decile": 7,
+          "baseline_cost_ms": 9.180096,
+          "net_speedup": 0.9464003160682832,
+          "saved_ms": -155.97530000000006
+        },
+        {
+          "decile": 8,
+          "baseline_cost_ms": 15.070939000000001,
+          "net_speedup": 0.8938446763182037,
+          "saved_ms": -536.9592000000002
+        },
+        {
+          "decile": 9,
+          "baseline_cost_ms": 22.55928733333333,
+          "net_speedup": 0.9452406391509057,
+          "saved_ms": -392.0690999999997
+        },
+        {
+          "decile": 10,
+          "baseline_cost_ms": 42.687027,
+          "net_speedup": 1.186585688822559,
+          "saved_ms": 2013.7074999999986
+        }
+      ]
+    }
+  ]
+}

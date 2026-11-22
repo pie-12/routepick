@@ -58,6 +58,11 @@ def build(name: str, seed: int):
         n = int(name[3:])
         return HistGradientBoostingClassifier(max_iter=n, learning_rate=0.08, max_leaf_nodes=31,
                                               l2_regularization=1e-3, random_state=seed)
+    if name == "mlp":
+        from sklearn.neural_network import MLPClassifier
+        return Pipeline([("s", StandardScaler()),
+                         ("m", MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=1500,
+                                             early_stopping=True, random_state=seed))])
     if name == "logreg":
         return Pipeline([("s", StandardScaler()),
                          ("m", LogisticRegression(max_iter=5000, class_weight="balanced", C=1.0))])
@@ -106,7 +111,7 @@ def main() -> None:
     base = t[best_fixed]
     print(f"n={len(df)}  features={len(feats)}  best fixed by total time: {best_fixed}")
 
-    configs = ["logreg", "rf50", "rf100", "rf200", "rf400", "rf200w", "rf400w"]
+    configs = ["logreg", "mlp", "rf50", "rf100", "rf400"]
     skf = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=args.seed)
     results = {}
 

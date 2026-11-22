@@ -1,0 +1,642 @@
+{
+  "Da Nang": {
+    "nodes": 24576,
+    "best_fixed": "bidir",
+    "rows": [
+      {
+        "model": "mlp",
+        "threshold_km": 0.0,
+        "coverage_pct": 100.0,
+        "net_speedup": 0.9233996107028491,
+        "median_ms": 0.5087999999999999,
+        "median_delta_pct": -3.62525458248471,
+        "p95_ms": 2.1706549999999996,
+        "p95_delta_pct": -4.042534324874223,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 0.8,
+        "coverage_pct": 93.46666666666667,
+        "net_speedup": 0.9282065702225193,
+        "median_ms": 0.5087999999999999,
+        "median_delta_pct": -3.62525458248471,
+        "p95_ms": 2.1706549999999996,
+        "p95_delta_pct": -4.042534324874223,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 1.5,
+        "coverage_pct": 82.73333333333333,
+        "net_speedup": 0.9368639466763408,
+        "median_ms": 0.5087999999999999,
+        "median_delta_pct": -3.62525458248471,
+        "p95_ms": 2.1706549999999996,
+        "p95_delta_pct": -4.042534324874223,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 2.5,
+        "coverage_pct": 68.30000000000001,
+        "net_speedup": 0.9486206904315865,
+        "median_ms": 0.5085999999999999,
+        "median_delta_pct": -3.5845213849287063,
+        "p95_ms": 2.1706549999999996,
+        "p95_delta_pct": -4.042534324874223,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 4.0,
+        "coverage_pct": 62.23333333333334,
+        "net_speedup": 0.9541702082619814,
+        "median_ms": 0.5077,
+        "median_delta_pct": -3.40122199592669,
+        "p95_ms": 2.1706549999999996,
+        "p95_delta_pct": -4.042534324874223,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 6.0,
+        "coverage_pct": 52.53333333333333,
+        "net_speedup": 0.9616867579323719,
+        "median_ms": 0.48435,
+        "median_delta_pct": 1.3543788187372687,
+        "p95_ms": 2.1706549999999996,
+        "p95_delta_pct": -4.042534324874223,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 10.0,
+        "coverage_pct": 30.000000000000004,
+        "net_speedup": 0.9752187622542035,
+        "median_ms": 0.485,
+        "median_delta_pct": 1.2219959266802456,
+        "p95_ms": 2.1673699999999987,
+        "p95_delta_pct": -3.885079673970554,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "rf",
+        "threshold_km": 0.0,
+        "coverage_pct": 100.0,
+        "net_speedup": 0.945898737338158,
+        "median_ms": 0.48135,
+        "median_delta_pct": 1.9653767820773913,
+        "p95_ms": 2.1667399999999994,
+        "p95_delta_pct": -3.8548828916055116,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "rf",
+        "threshold_km": 0.8,
+        "coverage_pct": 93.46666666666667,
+        "net_speedup": 0.9495481909700381,
+        "median_ms": 0.48135,
+        "median_delta_pct": 1.9653767820773913,
+        "p95_ms": 2.1667399999999994,
+        "p95_delta_pct": -3.8548828916055116,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "rf",
+        "threshold_km": 1.5,
+        "coverage_pct": 82.73333333333333,
+        "net_speedup": 0.9564214693087539,
+        "median_ms": 0.48135,
+        "median_delta_pct": 1.9653767820773913,
+        "p95_ms": 2.1667399999999994,
+        "p95_delta_pct": -3.8548828916055116,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "rf",
+        "threshold_km": 2.5,
+        "coverage_pct": 68.30000000000001,
+        "net_speedup": 0.9658148596164694,
+        "median_ms": 0.48050000000000004,
+        "median_delta_pct": 2.1384928716904184,
+        "p95_ms": 2.1667399999999994,
+        "p95_delta_pct": -3.8548828916055116,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "rf",
+        "threshold_km": 4.0,
+        "coverage_pct": 62.23333333333334,
+        "net_speedup": 0.9700807443227082,
+        "median_ms": 0.47925,
+        "median_delta_pct": 2.393075356415475,
+        "p95_ms": 2.1667399999999994,
+        "p95_delta_pct": -3.8548828916055116,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "rf",
+        "threshold_km": 6.0,
+        "coverage_pct": 52.53333333333333,
+        "net_speedup": 0.9760338006380762,
+        "median_ms": 0.4597,
+        "median_delta_pct": 6.374745417515274,
+        "p95_ms": 2.1667399999999994,
+        "p95_delta_pct": -3.8548828916055116,
+        "oracle": 1.0947799986964992
+      },
+      {
+        "model": "rf",
+        "threshold_km": 10.0,
+        "coverage_pct": 30.000000000000004,
+        "net_speedup": 0.9830688678771781,
+        "median_ms": 0.48055000000000003,
+        "median_delta_pct": 2.1283095723014176,
+        "p95_ms": 2.1667399999999994,
+        "p95_delta_pct": -3.8548828916055116,
+        "oracle": 1.0947799986964992
+      }
+    ]
+  },
+  "Ha Noi": {
+    "nodes": 50909,
+    "best_fixed": "bidir",
+    "rows": [
+      {
+        "model": "mlp",
+        "threshold_km": 0.0,
+        "coverage_pct": 100.0,
+        "net_speedup": 0.9705732784738133,
+        "median_ms": 0.59645,
+        "median_delta_pct": -7.246246516227658,
+        "p95_ms": 3.916409999999999,
+        "p95_delta_pct": -1.8678145970972435,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 0.8,
+        "coverage_pct": 93.96666666666667,
+        "net_speedup": 0.9729449569358305,
+        "median_ms": 0.59645,
+        "median_delta_pct": -7.246246516227658,
+        "p95_ms": 3.916409999999999,
+        "p95_delta_pct": -1.8678145970972435,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 1.5,
+        "coverage_pct": 82.03333333333333,
+        "net_speedup": 0.9790554479159492,
+        "median_ms": 0.59645,
+        "median_delta_pct": -7.246246516227658,
+        "p95_ms": 3.916409999999999,
+        "p95_delta_pct": -1.8678145970972435,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 2.5,
+        "coverage_pct": 68.8,
+        "net_speedup": 0.9861959999524228,
+        "median_ms": 0.5962500000000001,
+        "median_delta_pct": -7.210284995055316,
+        "p95_ms": 3.916409999999999,
+        "p95_delta_pct": -1.8678145970972435,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 4.0,
+        "coverage_pct": 64.06666666666668,
+        "net_speedup": 0.9887911739711261,
+        "median_ms": 0.5962500000000001,
+        "median_delta_pct": -7.210284995055316,
+        "p95_ms": 3.916409999999999,
+        "p95_delta_pct": -1.8678145970972435,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 6.0,
+        "coverage_pct": 54.53333333333333,
+        "net_speedup": 0.9947523324300032,
+        "median_ms": 0.5797,
+        "median_delta_pct": -4.234469118043706,
+        "p95_ms": 3.916409999999999,
+        "p95_delta_pct": -1.8678145970972435,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 10.0,
+        "coverage_pct": 30.000000000000004,
+        "net_speedup": 1.0034248878674468,
+        "median_ms": 0.55505,
+        "median_delta_pct": 0.19778836644787898,
+        "p95_ms": 3.916409999999999,
+        "p95_delta_pct": -1.8678145970972435,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "rf",
+        "threshold_km": 0.0,
+        "coverage_pct": 100.0,
+        "net_speedup": 0.9850828109146944,
+        "median_ms": 0.5734,
+        "median_delta_pct": -3.1016812011148254,
+        "p95_ms": 3.9061649999999997,
+        "p95_delta_pct": -1.601336940123842,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "rf",
+        "threshold_km": 0.8,
+        "coverage_pct": 93.96666666666667,
+        "net_speedup": 0.9866486667185693,
+        "median_ms": 0.5734,
+        "median_delta_pct": -3.1016812011148254,
+        "p95_ms": 3.9061649999999997,
+        "p95_delta_pct": -1.601336940123842,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "rf",
+        "threshold_km": 1.5,
+        "coverage_pct": 82.03333333333333,
+        "net_speedup": 0.9912746702864842,
+        "median_ms": 0.5734,
+        "median_delta_pct": -3.1016812011148254,
+        "p95_ms": 3.9061649999999997,
+        "p95_delta_pct": -1.601336940123842,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "rf",
+        "threshold_km": 2.5,
+        "coverage_pct": 68.8,
+        "net_speedup": 0.9969793357526704,
+        "median_ms": 0.57125,
+        "median_delta_pct": -2.7150948485121127,
+        "p95_ms": 3.9061649999999997,
+        "p95_delta_pct": -1.601336940123842,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "rf",
+        "threshold_km": 4.0,
+        "coverage_pct": 64.06666666666668,
+        "net_speedup": 0.9992538447108782,
+        "median_ms": 0.57125,
+        "median_delta_pct": -2.7150948485121127,
+        "p95_ms": 3.9061649999999997,
+        "p95_delta_pct": -1.601336940123842,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "rf",
+        "threshold_km": 6.0,
+        "coverage_pct": 54.53333333333333,
+        "net_speedup": 1.004025775181431,
+        "median_ms": 0.55595,
+        "median_delta_pct": 0.035961521172321674,
+        "p95_ms": 3.9061649999999997,
+        "p95_delta_pct": -1.601336940123842,
+        "oracle": 1.107700607677011
+      },
+      {
+        "model": "rf",
+        "threshold_km": 10.0,
+        "coverage_pct": 30.000000000000004,
+        "net_speedup": 1.009146355564059,
+        "median_ms": 0.55385,
+        "median_delta_pct": 0.41355749348196874,
+        "p95_ms": 3.902679999999999,
+        "p95_delta_pct": -1.5106903188888408,
+        "oracle": 1.107700607677011
+      }
+    ]
+  },
+  "Ha Noi extended": {
+    "nodes": 116073,
+    "best_fixed": "astar",
+    "rows": [
+      {
+        "model": "mlp",
+        "threshold_km": 0.0,
+        "coverage_pct": 100.0,
+        "net_speedup": 1.1051951887327662,
+        "median_ms": 0.758,
+        "median_delta_pct": -9.53757225433527,
+        "p95_ms": 9.95472499999999,
+        "p95_delta_pct": 16.441115800032296,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 0.8,
+        "coverage_pct": 94.13333333333334,
+        "net_speedup": 1.1068883577304067,
+        "median_ms": 0.758,
+        "median_delta_pct": -9.53757225433527,
+        "p95_ms": 9.95472499999999,
+        "p95_delta_pct": 16.441115800032296,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 1.5,
+        "coverage_pct": 82.43333333333334,
+        "net_speedup": 1.1102806130124554,
+        "median_ms": 0.758,
+        "median_delta_pct": -9.53757225433527,
+        "p95_ms": 9.95472499999999,
+        "p95_delta_pct": 16.441115800032296,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 2.5,
+        "coverage_pct": 68.73333333333333,
+        "net_speedup": 1.1124774478364963,
+        "median_ms": 0.7567499999999999,
+        "median_delta_pct": -9.356936416184967,
+        "p95_ms": 9.992719999999993,
+        "p95_delta_pct": 16.122189882422507,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 4.0,
+        "coverage_pct": 63.96666666666666,
+        "net_speedup": 1.1126157601297257,
+        "median_ms": 0.75595,
+        "median_delta_pct": -9.241329479768796,
+        "p95_ms": 9.992719999999993,
+        "p95_delta_pct": 16.122189882422507,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 6.0,
+        "coverage_pct": 55.699999999999996,
+        "net_speedup": 1.1121423778231152,
+        "median_ms": 0.7459,
+        "median_delta_pct": -7.789017341040472,
+        "p95_ms": 10.018284999999988,
+        "p95_delta_pct": 15.90760003945128,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 10.0,
+        "coverage_pct": 30.000000000000004,
+        "net_speedup": 1.098567887101755,
+        "median_ms": 0.69675,
+        "median_delta_pct": -0.6864161849711029,
+        "p95_ms": 10.17983499999998,
+        "p95_delta_pct": 14.551566824821638,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "rf",
+        "threshold_km": 0.0,
+        "coverage_pct": 100.0,
+        "net_speedup": 1.0802843844096897,
+        "median_ms": 0.7473000000000001,
+        "median_delta_pct": -7.991329479768805,
+        "p95_ms": 10.28926,
+        "p95_delta_pct": 13.633065218440422,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "rf",
+        "threshold_km": 0.8,
+        "coverage_pct": 94.13333333333334,
+        "net_speedup": 1.0814907410391112,
+        "median_ms": 0.7473000000000001,
+        "median_delta_pct": -7.991329479768805,
+        "p95_ms": 10.28926,
+        "p95_delta_pct": 13.633065218440422,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "rf",
+        "threshold_km": 1.5,
+        "coverage_pct": 82.43333333333334,
+        "net_speedup": 1.0839046625783655,
+        "median_ms": 0.7473000000000001,
+        "median_delta_pct": -7.991329479768805,
+        "p95_ms": 10.28926,
+        "p95_delta_pct": 13.633065218440422,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "rf",
+        "threshold_km": 2.5,
+        "coverage_pct": 68.73333333333333,
+        "net_speedup": 1.0848684323940188,
+        "median_ms": 0.7473000000000001,
+        "median_delta_pct": -7.991329479768805,
+        "p95_ms": 10.28926,
+        "p95_delta_pct": 13.633065218440422,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "rf",
+        "threshold_km": 4.0,
+        "coverage_pct": 63.96666666666666,
+        "net_speedup": 1.0846798737350967,
+        "median_ms": 0.7463500000000001,
+        "median_delta_pct": -7.854046242774585,
+        "p95_ms": 10.28926,
+        "p95_delta_pct": 13.633065218440422,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "rf",
+        "threshold_km": 6.0,
+        "coverage_pct": 55.699999999999996,
+        "net_speedup": 1.0839322337581745,
+        "median_ms": 0.7401,
+        "median_delta_pct": -6.950867052023127,
+        "p95_ms": 10.28926,
+        "p95_delta_pct": 13.633065218440422,
+        "oracle": 1.193340629676077
+      },
+      {
+        "model": "rf",
+        "threshold_km": 10.0,
+        "coverage_pct": 30.000000000000004,
+        "net_speedup": 1.07065768214877,
+        "median_ms": 0.69675,
+        "median_delta_pct": -0.6864161849711029,
+        "p95_ms": 10.460754999999995,
+        "p95_delta_pct": 12.193554750208195,
+        "oracle": 1.193340629676077
+      }
+    ]
+  },
+  "Northern Vietnam": {
+    "nodes": 297114,
+    "best_fixed": "astar",
+    "rows": [
+      {
+        "model": "mlp",
+        "threshold_km": 0.0,
+        "coverage_pct": 100.0,
+        "net_speedup": 1.0572301144755185,
+        "median_ms": 2.63915,
+        "median_delta_pct": -2.6507195643718284,
+        "p95_ms": 35.107794999999996,
+        "p95_delta_pct": 9.507910951325927,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 0.8,
+        "coverage_pct": 98.16666666666667,
+        "net_speedup": 1.057359425985892,
+        "median_ms": 2.63915,
+        "median_delta_pct": -2.6507195643718284,
+        "p95_ms": 35.107794999999996,
+        "p95_delta_pct": 9.507910951325927,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 1.5,
+        "coverage_pct": 94.66666666666667,
+        "net_speedup": 1.0575999735393762,
+        "median_ms": 2.63915,
+        "median_delta_pct": -2.6507195643718284,
+        "p95_ms": 35.107794999999996,
+        "p95_delta_pct": 9.507910951325927,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 2.5,
+        "coverage_pct": 88.86666666666667,
+        "net_speedup": 1.058040417159956,
+        "median_ms": 2.63915,
+        "median_delta_pct": -2.6507195643718284,
+        "p95_ms": 35.107794999999996,
+        "p95_delta_pct": 9.507910951325927,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 4.0,
+        "coverage_pct": 83.93333333333332,
+        "net_speedup": 1.058440789050591,
+        "median_ms": 2.63915,
+        "median_delta_pct": -2.6507195643718284,
+        "p95_ms": 35.107794999999996,
+        "p95_delta_pct": 9.507910951325927,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 6.0,
+        "coverage_pct": 75.1,
+        "net_speedup": 1.0580782726092028,
+        "median_ms": 2.6345,
+        "median_delta_pct": -2.4698560871256277,
+        "p95_ms": 35.107794999999996,
+        "p95_delta_pct": 9.507910951325927,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "mlp",
+        "threshold_km": 10.0,
+        "coverage_pct": 49.36666666666667,
+        "net_speedup": 1.0563751823148984,
+        "median_ms": 2.5938,
+        "median_delta_pct": -0.8868144690781683,
+        "p95_ms": 35.107794999999996,
+        "p95_delta_pct": 9.507910951325927,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "rf",
+        "threshold_km": 0.0,
+        "coverage_pct": 100.0,
+        "net_speedup": 1.0269970431191797,
+        "median_ms": 2.621,
+        "median_delta_pct": -1.944768572539861,
+        "p95_ms": 35.597454999999975,
+        "p95_delta_pct": 8.245787929257128,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "rf",
+        "threshold_km": 0.8,
+        "coverage_pct": 98.16666666666667,
+        "net_speedup": 1.0271367693924907,
+        "median_ms": 2.621,
+        "median_delta_pct": -1.944768572539861,
+        "p95_ms": 35.597454999999975,
+        "p95_delta_pct": 8.245787929257128,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "rf",
+        "threshold_km": 1.5,
+        "coverage_pct": 94.66666666666667,
+        "net_speedup": 1.02739575633992,
+        "median_ms": 2.621,
+        "median_delta_pct": -1.944768572539861,
+        "p95_ms": 35.597454999999975,
+        "p95_delta_pct": 8.245787929257128,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "rf",
+        "threshold_km": 2.5,
+        "coverage_pct": 88.86666666666667,
+        "net_speedup": 1.0278109171826193,
+        "median_ms": 2.621,
+        "median_delta_pct": -1.944768572539861,
+        "p95_ms": 35.597454999999975,
+        "p95_delta_pct": 8.245787929257128,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "rf",
+        "threshold_km": 4.0,
+        "coverage_pct": 83.93333333333332,
+        "net_speedup": 1.02808021582418,
+        "median_ms": 2.621,
+        "median_delta_pct": -1.944768572539861,
+        "p95_ms": 35.597454999999975,
+        "p95_delta_pct": 8.245787929257128,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "rf",
+        "threshold_km": 6.0,
+        "coverage_pct": 75.1,
+        "net_speedup": 1.0275646786771986,
+        "median_ms": 2.6185,
+        "median_delta_pct": -1.8475301439128695,
+        "p95_ms": 35.597454999999975,
+        "p95_delta_pct": 8.245787929257128,
+        "oracle": 1.109346891105014
+      },
+      {
+        "model": "rf",
+        "threshold_km": 10.0,
+        "coverage_pct": 49.36666666666667,
+        "net_speedup": 1.0254408924027978,
+        "median_ms": 2.5938,
+        "median_delta_pct": -0.8868144690781683,
+        "p95_ms": 35.597454999999975,
+        "p95_delta_pct": 8.245787929257128,
+        "oracle": 1.109346891105014
+      }
+    ]
+  }
+}
