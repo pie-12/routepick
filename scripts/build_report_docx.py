@@ -194,17 +194,26 @@ LATEX_SIMPLE = {
     r"\arg\min": "argmin", r"\arg\max": "argmax",
     r"\tau": "τ", r"\phi": "φ", r"\cdot": "·", r"\mid": " | ",
     r"\hat a": "â", r"\hat": "", r"\mathbb{1}": "1", r"\left": "", r"\right": "",
+    r"\log": "log", r"\dfrac": "", r"\big(": "(", r"\big)": ")", r"\big": "",
+    r"\Rightarrow": " ⇒ ", r"\dots": "…", r"\text{": "{", r"\;": " ",
 }
+
+# Windows paths in the appendix must survive the LaTeX stripping.
+PATH_WORDS = ("build", "routepick", "benchmark", "scripts", "ml", "api", "pipeline", "data", "docs", "src")
 
 
 def latex_to_text(text: str) -> str:
     """Turn the small amount of inline LaTeX in the report into readable text."""
+    for word in PATH_WORDS:
+        text = text.replace("\\" + word, "\x00" + word)
     text = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", text)
     for key, value in LATEX_SIMPLE.items():
         text = text.replace(key, value)
     text = re.sub(r"\\[A-Za-z]+", "", text)
     text = text.replace("$", "").replace("{", "").replace("}", "")
     text = text.replace("\\", " ")
+    for word in PATH_WORDS:
+        text = text.replace("\x00" + word, "\\" + word)
     return re.sub(r"\s{2,}", " ", text).strip()
 
 
@@ -243,20 +252,29 @@ def add_table(doc: Document, header: list[str], rows: list[list[str]]) -> None:
     table = doc.add_table(rows=1, cols=len(header))
     table.style = "Table Grid"
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    ncols = len(header)
+    body_pt = 10.5 if ncols <= 6 else (9.0 if ncols <= 8 else 8.0)
+    table.autofit = True
     hdr = table.rows[0].cells
     for i, text in enumerate(header):
         hdr[i].text = ""
         p = hdr[i].paragraphs[0]
-        run = p.add_run(text.strip())
+        run = p.add_run(text.replace("**", "").strip())
         run.bold = True
-        run.font.size = Pt(10.5)
+        run.font.size = Pt(body_pt)
         set_cell_shading(hdr[i], "E8E3D6")
+    # repeat the header when a table breaks across pages
+    tr_pr = table.rows[0]._tr.get_or_add_trPr()
+    tbl_header = OxmlElement("w:tblHeader")
+    tbl_header.set(qn("w:val"), "true")
+    tr_pr.append(tbl_header)
+
     for row in rows:
         cells = table.add_row().cells
-        for i, text in enumerate(row[: len(header)]):
+        for i, text in enumerate(row[:ncols]):
             cells[i].text = ""
             p = cells[i].paragraphs[0]
-            add_rich_text(p, text.strip(), size=10.5)
+            add_rich_text(p, text.strip(), size=body_pt)
     doc.add_paragraph()
 
 
@@ -280,11 +298,14 @@ def add_image(doc: Document, alt: str, rel_path: str) -> None:
 def add_code_block(doc: Document, lines: list[str]) -> None:
     for line in lines:
         p = doc.add_paragraph()
-        p.paragraph_format.left_indent = Cm(0.6)
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        p.paragraph_format.left_indent = Cm(0.4)
         p.paragraph_format.space_after = Pt(0)
-        p.paragraph_format.line_spacing = 1.05
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.line_spacing = 1.0
         run = p.add_run(line if line else " ")
         run.font.name = MONO_FONT
+        run.font.size = Pt(8.0)
         run.font.size = Pt(9.5)
         run.font.color.rgb = RGBColor(0x2B, 0x31, 0x3A)
     doc.add_paragraph()

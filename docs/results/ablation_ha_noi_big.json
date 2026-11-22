@@ -1,0 +1,44 @@
+{
+  "geometry": {
+    "n_features": 6,
+    "accuracy": 0.8146666666666667,
+    "macro_f1": 0.43626811643945324,
+    "mean_speedup_vs_best_fixed": 1.0047969323028756,
+    "mean_regret": 0.07438775377245
+  },
+  "graph": {
+    "n_features": 10,
+    "accuracy": 0.8203333333333334,
+    "macro_f1": 0.42466701483094926,
+    "mean_speedup_vs_best_fixed": 1.008321060083147,
+    "mean_regret": 0.06352633248418926
+  },
+  "landmark": {
+    "n_features": 6,
+    "accuracy": 0.874,
+    "macro_f1": 0.5391014379500917,
+    "mean_speedup_vs_best_fixed": 1.0326011664430679,
+    "mean_regret": 0.03559347569548218
+  },
+  "geometry+graph": {
+    "n_features": 16,
+    "accuracy": 0.83,
+    "macro_f1": 0.4336496850281104,
+    "mean_speedup_vs_best_fixed": 1.0115930316186381,
+    "mean_regret": 0.05651751721220205
+  },
+  "geometry+landmark": {
+    "n_features": 12,
+    "accuracy": 0.8956666666666667,
+    "macro_f1": 0.5839752949504566,
+    "mean_speedup_vs_best_fixed": 1.0401182634062551,
+    "mean_regret": 0.02264984032902497
+  },
+  "all": {
+    "n_features": 22,
+    "accuracy": 0.8943333333333333,
+    "macro_f1": 0.5637305071548248,
+    "mean_speedup_vs_best_fixed": 1.0406350446431727,
+    "mean_regret": 0.020485337259005587
+  }
+}

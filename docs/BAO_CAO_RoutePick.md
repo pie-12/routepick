@@ -10,6 +10,23 @@
 
 ---
 
+## TÓM TẮT
+
+Báo cáo nghiên cứu việc chọn thuật toán tìm đường theo từng truy vấn trên bốn đồ thị OpenStreetMap
+của Việt Nam (24.576 đến 297.114 đỉnh). Nhóm cài đặt Dijkstra, A* và Bidirectional Dijkstra trên
+cùng một biểu diễn CSR, đo 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout cho mỗi đồ thị với
+11 lần lặp, và huấn luyện một MLP 64–32 trên 38 đặc trưng hình học, cấu trúc và landmark. Kết quả
+chính: mô hình đạt net speedup **1,089×** ở 116.073 đỉnh và **1,066×** ở 297.114 đỉnh trên tập
+holdout độc lập (giảm 8,2% và 6,2% tổng thời gian, cải thiện p95 12,3% và 9,2%), nhưng chỉ hoà ở
+hai đồ thị nhỏ (0,991× và 1,005×). Nhóm xác định nguyên nhân: lợi ích phụ thuộc *headroom* của
+portfolio và độ đắt của truy vấn, không phải riêng số đỉnh; chi phí quyết định 51 µs là hằng số nên
+ăn hết phần lợi ở truy vấn ~1 ms. Một cổng 10 km giữ median gần như không đổi trong khi vẫn giữ
+phần lớn lợi ích ở đuôi. Thêm ALT làm headroom sụp từ 19,3% xuống 0,4%, cho thấy giá trị của việc
+chọn tỉ lệ với độ đa dạng của portfolio. Mô hình không chuyển giao được giữa các thành phố
+(0,82–0,96×).
+
+---
+
 ## MỞ ĐẦU
 
 ### 1. Lý do chọn đề tài
@@ -23,19 +40,21 @@ Các thư viện định tuyến phổ biến như OSRM, GraphHopper hay pgRouti
 ### 2. Mục tiêu
 
 - Cài đặt và kiểm chứng ba thuật toán Dijkstra, A*, Bidirectional Dijkstra trên cùng một biểu diễn đồ thị.
-- Xây dựng pipeline chuyển dữ liệu OpenStreetMap của Đà Nẵng và Hà Nội thành đồ thị có trọng số, sinh truy vấn phân tầng và đo thời gian chạy có thể tái lập.
-- Trích xuất đặc trưng của truy vấn và đồ thị, huấn luyện mô hình phân loại chọn thuật toán nhanh nhất.
-- Đánh giá trong cùng thành phố và kiểm tra chuyển giao giữa hai thành phố.
-- Bổ sung cơ chế selective prediction: khi mô hình không đủ tự tin thì từ chối quyết định và quay về thuật toán an toàn.
+- Xây dựng pipeline chuyển dữ liệu OpenStreetMap thành đồ thị có trọng số cho **bốn quy mô** (24k, 51k, 116k, 297k đỉnh), sinh truy vấn phân tầng và đo thời gian chạy có thể tái lập.
+- Trích xuất đặc trưng của truy vấn và đồ thị, huấn luyện mô hình phân loại chọn thuật toán nhanh nhất, với **cận dưới landmark hợp lệ trên đồ thị có hướng**.
+- Đánh giá bằng **tập holdout độc lập** đóng băng trước khi sinh dữ liệu, tách bạch lợi ích theo quy mô và theo tầng khoảng cách.
+- Lượng hoá **cái giá của việc quyết định** và thiết kế cổng quyết định theo chi phí truy vấn.
+- Kiểm tra chuyển giao giữa các thành phố và đo ảnh hưởng của việc thêm ALT vào portfolio.
 - Xây dựng web demo, cơ sở dữ liệu benchmark, báo cáo và slide.
 
 ### 3. Đóng góp
 
-1. **Bộ benchmark tái lập** cho ba thuật toán tìm đường trên mạng đường OSM của Đà Nẵng (24.576 đỉnh) và Hà Nội (50.909 đỉnh), với 1.000 truy vấn mỗi thành phố, 11 lần đo mỗi truy vấn và kiểm tra chéo khoảng cách giữa ba thuật toán.
-2. **Mô hình chọn thuật toán theo từng truy vấn** dùng đặc trưng hình học, cấu trúc cục bộ của đồ thị và cận dưới landmark (ALT); so sánh bốn họ mô hình và một phương án hồi quy chi phí.
-3. **Đánh giá chuyển giao giữa hai thành phố** theo cả hai chiều, kèm phân tích theo nhóm khoảng cách.
-4. **Cơ chế selective prediction** với đường cong risk–coverage, phân tích đánh đổi giữa coverage, speedup và mức chậm tệ nhất, so sánh hai lựa chọn fallback.
-5. **Nền tảng demo** chạy thật ba thuật toán trên bản đồ, hiển thị thời gian, lựa chọn của mô hình, độ tin cậy và đường đi.
+1. **Bộ benchmark tái lập** cho ba thuật toán tìm đường trên bốn đồ thị OSM Việt Nam (24.576 → 297.114 đỉnh), với 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout mỗi đồ thị, 11 lần đo mỗi truy vấn, và kiểm tra chéo khoảng cách 0 sai lệch trên 20.000 truy vấn.
+2. **Mô hình chọn thuật toán theo từng truy vấn** dùng đặc trưng hình học, cấu trúc cục bộ và 16 landmark hai chiều; so sánh năm họ mô hình và một phương án hồi quy chi phí, chốt một pipeline duy nhất cho mọi quy mô.
+3. **Bằng chứng định lượng rằng lợi ích phụ thuộc headroom và độ đắt truy vấn**, không phải số đỉnh: net 0,991× / 1,005× / 1,089× / 1,066× trên bốn quy mô, kèm phân tích vì sao đường cong không đơn điệu.
+4. **Cơ chế cổng quyết định 10 km**, giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn cải thiện p95 12,3% ở 116k.
+5. **Kết quả chuyển giao trung thực** (0,82–0,96×, không chuyển giao được) và **thí nghiệm ALT** cho thấy headroom của portfolio sụp từ 19,3% xuống 0,4% – tức giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio.
+6. **Nền tảng demo** chạy thật ba thuật toán trên bản đồ offline, áp đúng cấu hình đóng băng (MLP ONNX, cổng 10 km, 51 µs) và hiển thị cả hai nhánh quyết định.
 
 ### 4. Bố cục báo cáo
 
@@ -86,18 +105,23 @@ Hai họ tiếp cận phổ biến:
 
 ### 1.4. Selective prediction
 
-Mô hình có thể sai. Trong định tuyến, một lựa chọn sai không làm kết quả sai (cả ba thuật toán đều đúng) nhưng làm truy vấn chậm hơn. Selective prediction [6][7] bổ sung cơ chế **từ chối quyết định**: nếu độ tin cậy của mô hình nhỏ hơn ngưỡng $\tau$, hệ thống không dùng lựa chọn của mô hình mà quay về một thuật toán fallback an toàn.
+Mô hình có thể sai. Trong định tuyến, một lựa chọn sai không làm kết quả sai (cả ba thuật toán đều đúng) nhưng làm truy vấn chậm hơn. Có hai cách giới hạn rủi ro này.
 
-Đánh đổi này được mô tả bằng đường cong **risk–coverage**: khi tăng $\tau$, coverage (tỉ lệ truy vấn mô hình dám quyết định) giảm, nhưng rủi ro trên phần quyết định cũng giảm. Đường cong này cho phép chọn ngưỡng theo mục tiêu vận hành, ví dụ "giữ ít nhất 80% coverage" hoặc "không để 95% truy vấn chậm hơn fallback quá 10%".
+Cách thứ nhất là **từ chối theo độ tin cậy** (selective prediction) [6][7]: nếu xác suất cao nhất mà mô hình gán cho một thuật toán nhỏ hơn ngưỡng τ thì không dùng lựa chọn đó mà quay về thuật toán fallback. Đánh đổi được mô tả bằng đường cong **risk–coverage**: tăng $\tau$ thì coverage giảm nhưng rủi ro trên phần đã quyết định cũng giảm. Cách này phù hợp khi mô hình có xác suất hiệu chuẩn tốt; với mô hình "mềm" như Random Forest trên dữ liệu này, đường cong gãy sớm nên nhóm chỉ giữ nó ở phụ lục.
+
+Cách thứ hai – được dùng trong kết quả chính – là **cổng theo chi phí**: chỉ gọi mô hình khi truy vấn đủ đắt để 51 µs chi phí quyết định là đáng kể. Cổng này không cần xác suất hiệu chuẩn, chỉ cần một đại lượng đo trước khi chạy (khoảng cách chim bay), và trực tiếp bảo vệ độ trễ của các truy vấn phổ biến.
 
 ### 1.5. Độ đo
 
 Với $N$ truy vấn, gọi $t_i(a)$ là thời gian chạy thuật toán $a$ trên truy vấn $i$, $t_i^\* = \min_a t_i(a)$ và $\hat a_i$ là thuật toán được chọn:
 
-- **Top-1 accuracy:** $\frac{1}{N}\sum_i \mathbb{1}[\hat a_i = a_i^\*]$.
-- **Speedup so với baseline cố định $b$:** $\frac{1}{N}\sum_i \frac{t_i(b)}{t_i(\hat a_i)}$.
-- **Regret:** $\frac{1}{N}\sum_i \frac{t_i(\hat a_i) - t_i^\*}{t_i^\*}$.
+- **Top-1 accuracy:** tỉ lệ truy vấn mà mô hình chọn đúng thuật toán nhanh nhất – chỉ dùng để chẩn đoán, không dùng làm metric chính.
+- **Net speedup trên tổng thời gian:** tổng thời gian của baseline chia cho tổng thời gian của chính sách **cộng chi phí quyết định** trên từng truy vấn. Đây là metric chính vì nó phản ánh đúng chi phí hệ thống.
+- **Phần trăm thời gian giảm:** $1 - 1/\text{net speedup}$, dùng thống nhất cho tổng, median và p95.
+- **Regret:** trung bình tỉ lệ chênh lệch giữa thời gian đã chọn và thời gian của thuật toán nhanh nhất.
 - **Win rate:** tỉ lệ truy vấn mà lựa chọn nhanh hơn baseline cố định.
+
+Nhóm **không** dùng trung bình tỉ số $\frac{1}{N}\sum_i t_i(b)/t_i(\hat a_i)$ làm metric chính, vì nó cho trọng số bằng nhau giữa một truy vấn 50 µs và một truy vấn 50 ms và bỏ qua chi phí quyết định.
 - **Coverage:** tỉ lệ truy vấn mô hình dám quyết định.
 - **Worst-case slowdown:** $\max_i \frac{t_i(\hat a_i)}{t_i(b)}$.
 - **Inference overhead:** thời gian trích đặc trưng và dự đoán cho một truy vấn.
@@ -140,7 +164,7 @@ Cho đồ thị mạng đường $G$ và portfolio $A = \{$Dijkstra, A*, Bidirec
 
 1. Trích vector đặc trưng $\phi(x) \in \mathbb{R}^d$ chỉ dùng thông tin tính được nhanh (hình học, bậc đỉnh, cận dưới landmark).
 2. Mô hình dự đoán phân phối xác suất $p(a \mid \phi(x))$ hoặc thời gian chạy kỳ vọng $\hat T(a, x)$.
-3. Chọn $\hat a = \arg\max_a p(a \mid \phi(x))$; nếu $\max_a p(a \mid \phi(x)) < \tau$ thì dùng fallback.
+3. Nếu truy vấn dưới cổng chi phí (khoảng cách chim bay $< 10$ km): chạy thuật toán cố định tốt nhất, không gọi mô hình. Ngược lại chọn $\hat a = \arg\max_a p(a \mid \phi(x))$.
 4. Chạy $\hat a$ và trả về đường đi kèm bằng chứng thời gian.
 
 Mục tiêu là tối thiểu hóa kỳ vọng thời gian chạy, không phải tối đa hóa độ chính xác phân loại: chọn nhầm sang thuật toán gần nhất thường chỉ mất vài phần trăm, trong khi chọn nhầm sang thuật toán chậm nhất có thể mất gấp đôi.
@@ -163,64 +187,109 @@ Tầng tính toán nặng (benchmark C++) tách khỏi tầng giao diện. API g
 
 ### 3.3. Dữ liệu
 
-**Nguồn.** Dữ liệu OpenStreetMap tải từ Geofabrik dưới dạng `.osm.pbf` của Việt Nam (ODbL) [14]. Trong môi trường thực hiện, các endpoint Overpass/Nominatim bị chặn nên nhóm dùng pyrosm đọc trực tiếp PBF và cắt theo bounding box, thay cho `graph_from_place` của OSMnx.
+**Nguồn.** Dữ liệu OpenStreetMap tải từ Geofabrik dưới dạng `.osm.pbf` của Việt Nam (ODbL) [14]. Các endpoint Overpass/Nominatim bị chặn trong môi trường thực hiện, nên nhóm dùng pyrosm đọc trực tiếp PBF và cắt theo bounding box thay cho `graph_from_place` của OSMnx.
 
-**Tiền xử lý.** Với mỗi thành phố:
+**Tiền xử lý.** Với mỗi đồ thị:
 
 1. Lọc mạng đường phù hợp xe cơ giới (`network_type="driving"`), áp dụng quy tắc `oneway`, gộp chuỗi đỉnh bậc 2.
-2. Chỉ giữ **thành phần liên thông mạnh lớn nhất**, bảo đảm mọi cặp truy vấn đều có đường.
-3. Tính lại độ dài cạnh bằng công thức haversine giữa hai đầu mút, dùng làm trọng số; nhờ vậy heuristic đường chim bay của A* là admissible theo đúng trọng số.
-4. Đánh lại chỉ số đỉnh về $0..n-1$, lưu `nodes.csv` (id, osm_id, lat, lon), `edges.csv` (u, v, length_m) và `graph.json` (thống kê).
+2. Chỉ giữ **thành phần liên thông mạnh lớn nhất**, bảo đảm mọi cặp truy vấn đều có đường. Với đồ thị trên 150.000 đỉnh, bước này dùng `scipy.sparse.csgraph` thay cho NetworkX để giữ thời gian dựng dưới một phút.
+3. Đánh lại chỉ số đỉnh về $0..n-1$, lưu `nodes.csv`, `edges.csv` và `graph.json`.
 
-**Bảng 3.1.** Thống kê hai đồ thị
+**Trọng số cạnh.** Trọng số là thuộc tính `length` do pyrosm trả về, **đã cộng dồn theo chuỗi đường sau khi gộp đỉnh bậc 2**; nhóm không tính lại bằng haversine giữa hai đầu mút. Để bảo đảm heuristic đường chim bay của A* vẫn admissible, nhóm kiểm tra tỉ số $r = \text{length} / \text{haversine}$ trên **toàn bộ** cạnh của cả bốn đồ thị: $r_{\min} = 0{,}9994$–$0{,}9997$, tức `length` có thể nhỏ hơn haversine tối đa 0,06% (do `length` tính trên ellipsoid WGS84 còn heuristic tính trên mặt cầu $R = 6.371$ km). Sai lệch này nhỏ hơn nhiều so với sai số đo, và phép `verify` trên 20.000 truy vấn cho **0 sai lệch khoảng cách** giữa ba thuật toán.
 
-| Thành phố | Bounding box (lon, lat) | Đỉnh | Cạnh có hướng | Bậc ra TB | Thành phần liên thông mạnh |
+**Bảng 3.1.** Bốn đồ thị, xếp theo quy mô. Ba đồ thị Hà Nội lồng nhau: Hà Nội ⊂ Hà Nội mở rộng ⊂ Bắc Bộ, nhờ đó có thể tách ảnh hưởng của quy mô khỏi ảnh hưởng của vùng địa lý.
+
+| Đồ thị | Kinh độ – vĩ độ | Đỉnh | Cạnh có hướng | Bậc ra TB | SCC |
 |---|---|---:|---:|---:|---:|
-| Đà Nẵng | 107.90–108.35, 15.95–16.15 | 24.576 | 64.210 | 2,61 | 1 (24.576) |
-| Hà Nội | 105.70–105.95, 20.90–21.15 | 50.909 | 124.787 | 2,45 | 1 (50.909) |
+| Đà Nẵng | 107,90–108,35 ; 15,95–16,15 | 24.576 | 64.210 | 2,61 | 1 |
+| Hà Nội | 105,70–105,95 ; 20,90–21,15 | 50.909 | 124.787 | 2,45 | 1 |
+| Hà Nội mở rộng | 105,62–106,02 ; 20,82–21,22 | 116.073 | 288.443 | 2,49 | 1 |
+| Bắc Bộ | 105,40–106,21 ; 20,50–21,30 | 297.114 | 733.879 | 2,47 | 1 |
 
-**Sinh truy vấn.** Mỗi thành phố sinh 1.000 cặp nguồn–đích, phân tầng theo khoảng cách đường chim bay: 300 cặp gần (< 2 km), 400 cặp trung bình (2–10 km), 300 cặp xa (> 10 km). Loại các cặp trùng đỉnh hoặc gần hơn 100 m. Nguồn và đích lấy đều trên tập đỉnh của thành phần liên thông mạnh, seed cố định để tái lập.
+**Sinh truy vấn.** Mỗi đồ thị có hai tập truy vấn độc lập:
+
+- **Tập huấn luyện:** 3.000 cặp nguồn–đích, phân tầng 900 gần (< 2 km) / 1.200 trung bình (2–10 km) / 900 xa (> 10 km), seed 42.
+- **Tập holdout:** 2.000 cặp, cùng tỉ lệ phân tầng, seed 2027, sinh **sau khi** cấu hình đã được đóng băng (Mục 3.8).
+
+Cả hai loại bỏ cặp trùng đỉnh hoặc gần hơn 100 m. Ở đồ thị Bắc Bộ, mật độ đường thưa hơn nên tỉ lệ truy vấn rơi vào tầng xa cao hơn thiết kế (49% thay vì 30%); báo cáo ghi nhận điều này khi đọc kết quả theo tầng.
 
 ### 3.4. Giao thức benchmark
 
-Benchmark viết bằng C++17, biểu diễn đồ thị dạng CSR (compressed sparse row) cho cả hai chiều, đo bằng `std::chrono::steady_clock`:
+Benchmark viết bằng C++17, biểu diễn đồ thị dạng CSR cho cả hai chiều, đo bằng `std::chrono::steady_clock`:
 
 - Nạp đồ thị một lần cho cả file truy vấn; thời gian nạp không tính vào runtime.
 - Mỗi thuật toán chạy **một lần warm-up** (bỏ) trước khi đo.
 - Mỗi truy vấn đo **11 lần** cho mỗi thuật toán, lấy **median**.
-- **Xoay vòng thứ tự** ba thuật toán sau mỗi lần lặp, để thuật toán chạy trước không phải chịu chi phí cache lạnh một cách hệ thống.
-- Ghi lại `runtime_ms`, `nodes_expanded`, `path_length_m` cho từng lần.
-- **Kiểm tra chéo:** trên cả 2.000 truy vấn, khoảng cách của A* và Bidirectional phải bằng Dijkstra (sai số 0). Kết quả: 0 sai lệch.
+- **Xoay vòng thứ tự** thuật toán sau mỗi lần lặp để tránh thiên lệch cache lạnh.
+- Ghi `runtime_ms`, `nodes_expanded`, `path_length_m`.
+- **Kiểm tra chéo:** khoảng cách của A*, Bidirectional (và ALT khi bật) phải bằng Dijkstra. Kết quả: **0 sai lệch trên 20.000 truy vấn** (12.000 huấn luyện + 8.000 holdout).
+
+Tập huấn luyện và tập holdout được đo ở **hai phiên riêng**, cách nhau vài giờ, để tránh việc tinh chỉnh trên cùng phiên đo.
 
 ### 3.5. Đặc trưng
 
-Đặc trưng phải tính được **trước khi** chạy thuật toán, nếu không mô hình sẽ rò rỉ đáp án. Ba nhóm:
+Đặc trưng phải tính được **trước khi** chạy thuật toán, nếu không mô hình sẽ rò rỉ đáp án. Ba nhóm, tổng 38 chiều:
 
 **Bảng 3.2.** Các nhóm đặc trưng
 
-| Nhóm | Đặc trưng | Chi phí |
-|---|---|---|
-| Hình học | khoảng cách chim bay, thành phần đông/tây và bắc/nam, log khoảng cách | O(1) |
-| Cấu trúc cục bộ | bậc ra của nguồn/đích, min/max, bậc trung bình lân cận, độ dài cạnh trung bình quanh đỉnh, ước lượng số chặng | O(1) tra cứu |
-| Landmark (ALT) | với 8 landmark, $|d(L_k,s) - d(L_k,t)|$, max/mean/std, tỉ lệ với khoảng cách chim bay | O(1) tra cứu |
+| Nhóm | Số chiều | Nội dung |
+|---|---:|---|
+| Hình học | 6 | khoảng cách chim bay, hiệu tọa độ đông–tây và bắc–nam, trị tuyệt đối, log khoảng cách |
+| Cấu trúc cục bộ | 10 | bậc ra của nguồn và đích, min/max/tỉ số, bậc trung bình lân cận, độ dài cạnh trung bình quanh hai đỉnh, ước lượng số chặng |
+| Landmark (ALT) | 22 | 16 cận dưới đã sắp xếp giảm dần, cộng max / mean / std, tỉ lệ cận dưới trên khoảng cách chim bay, tỉ lệ nghịch, cận dưới chia độ dài cạnh trung bình |
 
-Landmark được chọn bằng **farthest-point sampling**: bắt đầu từ đỉnh 0, lặp lại việc chạy Dijkstra từ landmark vừa chọn và chọn đỉnh xa nhất theo khoảng cách ngắn nhất tới tập landmark. Khoảng cách từ mọi đỉnh tới 8 landmark được tính offline một lần. Theo bất đẳng thức tam giác, $\max_k |d(L_k,s) - d(L_k,t)|$ là **cận dưới** của khoảng cách thật, và tỉ lệ cận dưới trên khoảng cách chim bay phản ánh mức độ quanh co của mạng đường – thông tin mà A* cần để biết heuristic của nó tốt đến đâu.
+**Cận dưới landmark trên đồ thị có hướng.** Với landmark $L$, gọi $d(s,t)$ là khoảng cách thật. Từ bất đẳng thức tam giác:
+
+$$d(L,t) \le d(L,s) + d(s,t) \;\Rightarrow\; d(s,t) \ge d(L,t) - d(L,s)$$
+
+$$d(s,L) \le d(s,t) + d(t,L) \;\Rightarrow\; d(s,t) \ge d(s,L) - d(t,L)$$
+
+Vì vậy
+
+$$h(s,t) = \max\Big(0,\ \max_k \max\big(d(L_k,t) - d(L_k,s),\ d(s,L_k) - d(t,L_k)\big)\Big)$$
+
+là **cận dưới hợp lệ** trên đồ thị có hướng. Công thức một chiều $|d(L,s) - d(L,t)|$ thường được dùng trong tài liệu chỉ đúng trên đồ thị vô hướng; trên mạng đường một chiều nó có thể **vượt** khoảng cách thật và làm A* trả lời sai. Nhóm tính cả khoảng cách xuôi $d(L,\cdot)$ và ngược $d(\cdot,L)$ cho 16 landmark chọn bằng farthest-point sampling, rồi kiểm chứng: $\max(h/d) = 1{,}0000$ và độ chặt trung vị $h/d = 0{,}95$.
+
+**Bất biến hoán vị.** Ở phiên bản đầu, 8 landmark được đặt tên `lb_0..lb_7` theo thứ tự chọn; khi áp mô hình của thành phố này sang thành phố khác, `lb_0` của Đà Nẵng không tương ứng với `lb_0` của Hà Nội. Nhóm sửa bằng cách **sắp xếp 16 giá trị giảm dần trong từng truy vấn** và chỉ giữ thêm các thống kê bất biến hoán vị. Nhờ vậy vector đặc trưng có cùng ngữ nghĩa ở mọi thành phố.
 
 ### 3.6. Mô hình
 
-Bốn họ mô hình phân loại: Logistic Regression (chuẩn hóa đặc trưng, `class_weight="balanced"`), Random Forest (400 cây, lá tối thiểu 3), HistGradientBoosting (300 vòng, learning rate 0,08) và MLP (64–32, early stopping). Thêm một **phương án hồi quy chi phí**: một HistGradientBoostingRegressor cho mỗi thuật toán, dự đoán $\log(1 + T(a,x))$ rồi chọn $\arg\min$ – tối ưu trực tiếp chi phí thay vì nhãn.
+Năm họ mô hình được so sánh: Logistic Regression (chuẩn hóa đặc trưng, `class_weight="balanced"`), Random Forest (50–400 cây), HistGradientBoosting (300 vòng), MLP (64–32, early stopping) và một **phương án hồi quy chi phí** (một HistGradientBoostingRegressor cho mỗi thuật toán, dự đoán $\log(1+T)$ rồi chọn $\arg\min$).
 
-Đánh giá bằng **5-fold stratified cross-validation**; dự đoán ngoài fold (out-of-fold) được dùng để tính mọi metric chính sách, tránh đánh giá trên dữ liệu huấn luyện.
+Đánh giá bằng **5-fold stratified cross-validation**; mọi metric chính sách tính trên dự đoán ngoài fold.
 
-### 3.7. Baseline
+**Mô hình triển khai là MLP 64–32**, một lựa chọn cố định cho cả bốn quy mô, vì ba lý do:
 
-1. Luôn Dijkstra, luôn A*, luôn Bidirectional.
-2. **Luật khoảng cách:** nếu khoảng cách chim bay lớn hơn ngưỡng thì A*, ngược lại Bidirectional; ngưỡng được tune trên tập huấn luyện của từng fold.
-3. **Oracle:** luôn chọn thuật toán nhanh nhất (cận trên).
+1. Chất lượng chính sách tốt nhất ở hai đồ thị lớn (1,122× ở 116k và 1,060× ở 297k trên dự đoán ngoài fold, so với 1,080× và 1,027× của Random Forest).
+2. Xuất được ONNX và chạy ổn định với onnxruntime.
+3. HistGradientBoosting nhỉnh hơn MLP khoảng 0,007× ở 116k nhưng **không xuất được ONNX** với phiên bản skl2onnx hiện tại (lỗi chuyển đổi thuộc tính), nên chỉ dùng làm mốc tham chiếu offline; chênh lệch này nằm trong nửa độ rộng khoảng tin cậy.
 
-### 3.8. Selective prediction
+Việc chốt một họ mô hình cho mọi quy mô là để tránh bậc tự do "chọn mô hình theo dataset sau khi đã xem kết quả".
 
-Với xác suất dự đoán $p$, nếu $\max_a p(a \mid x) < \tau$ thì fallback. Báo cáo so sánh **hai lựa chọn fallback**: Dijkstra (an toàn cổ điển, nhưng trên dữ liệu này chậm nhất) và thuật toán cố định tốt nhất (Bidirectional). Với mỗi $\tau$ từ 0,40 đến 0,99, ghi lại coverage, speedup, regret, độ chậm thêm trung bình, p95 và mức chậm tệ nhất.
+### 3.7. Baseline và độ đo
+
+**Baseline** là thuật toán cố định có **tổng thời gian nhỏ nhất trên chính tập đang xét** – không phải thuật toán thắng nhiều truy vấn nhất. Hai tiêu chí này khác nhau: ở 116k, A* thắng 55% truy vấn nhưng Bidirectional lại có tổng thời gian gần bằng; ở Đà Nẵng, Bidirectional thắng cả hai. Baseline được chốt trên **tập huấn luyện** rồi áp nguyên sang holdout, không chọn lại trên holdout.
+
+**Chi phí quyết định** được trừ vào mọi truy vấn có gọi mô hình: 3 µs trích đặc trưng cộng 48,1 µs suy luận ONNX (trung vị của 7 vòng × 300 lần đo), tổng **51 µs**.
+
+Các độ đo chính:
+
+- **Net speedup** $= \dfrac{\sum_x T_{\text{base}}(x)}{\sum_x \big(T_{\text{policy}}(x) + c(x)\big)}$, với $c(x)$ là chi phí quyết định.
+- **Phần trăm thời gian giảm** $= 1 - 1/\text{net speedup}$ – dùng thống nhất cho tổng, median và p95, tránh trộn hai quy ước phần trăm.
+- **Khoảng tin cậy 95%** theo bootstrap ghép cặp 2.000 lần.
+- **Oracle**: tổng thời gian nếu luôn chọn thuật toán nhanh nhất; **headroom** $= \text{oracle}/\text{baseline} - 1$.
+- **Tỉ lệ headroom khai thác** $= (\text{net} - 1)/(\text{oracle} - 1)$.
+
+Nhóm **không** dùng trung bình tỉ số làm metric chính: nó cho trọng số bằng nhau giữa một truy vấn 50 µs và một truy vấn 50 ms, và không phản ánh chi phí hệ thống.
+
+### 3.8. Cổng quyết định
+
+Chi phí 51 µs là hằng số, trong khi thời gian tìm đường biến thiên ba bậc độ lớn. Với một truy vấn 0,5 ms, quyết định chiếm hơn 10% ngân sách; với truy vấn 10 ms, nó chỉ còn 0,5%. Vì vậy nhóm đóng băng một **cổng theo chi phí**:
+
+- Nếu khoảng cách chim bay $< 10$ km: chạy luôn thuật toán cố định tốt nhất của đồ thị, **không gọi mô hình** (chỉ trả 3 µs trích đặc trưng).
+- Nếu $\ge 10$ km: gọi MLP và chạy thuật toán nó chọn.
+
+Ngưỡng 10 km cố định cho mọi đồ thị, trùng ranh giới tầng "xa" của thiết kế truy vấn, và **được chốt trước khi sinh tập holdout**. Bản không cổng (gọi mô hình mọi truy vấn) được báo cáo như hàng đối chứng để thấy đúng giá của 51 µs. Selective prediction theo ngưỡng xác suất được giữ ở mức phụ lục, không dùng trong kết quả chính.
 
 ---
 
@@ -228,231 +297,224 @@ Với xác suất dự đoán $p$, nếu $\max_a p(a \mid x) < \tau$ thì fallba
 
 ### 4.1. Môi trường thực nghiệm
 
-Toàn bộ số liệu trong chương này được đo trên một máy laptop: Intel Core i7-9850H (6 nhân, 12 luồng, 2,6 GHz), 32 GB RAM, Windows 11. Benchmark biên dịch bằng g++ 16.2.0 với `-O2 -static`; pipeline và mô hình chạy bằng Python 3.11.9, scikit-learn 1.9.1; mô hình triển khai trong demo dùng onnxruntime 1.31.1.
-
-Mỗi thành phố có 1.000 truy vấn, mỗi truy vấn đo 11 lần cho mỗi thuật toán (sau một lần warm-up), lấy trung vị. Thứ tự ba thuật toán được xoay vòng sau mỗi lần lặp để loại bỏ thiên lệch do cache lạnh.
+Toàn bộ thí nghiệm chạy trên một máy: Intel Core i7-9850H (6 nhân, 12 luồng), 32 GB RAM, Windows 11, g++ 16.2 (w64devkit), Python 3.11.9, scikit-learn 1.9.1, onnxruntime 1.31.1. Benchmark C++ biên dịch với `-O2 -DNDEBUG`; mọi phép đo chạy đơn luồng, không có tiến trình nặng khác.
 
 ### 4.2. Kiểm chứng chất lượng benchmark
 
-Trước khi dùng số liệu để huấn luyện, nhóm kiểm tra ba tính chất: tính đúng, độ ổn định và độ lớn của chênh lệch.
+Ba kiểm tra độc lập trước khi dùng số liệu:
 
-**Tính đúng.** Lệnh `verify` chạy Dijkstra, A* và Bidirectional trên toàn bộ 2.000 truy vấn của hai thành phố và so sánh khoảng cách. Kết quả: **0 sai lệch, 0 truy vấn không có đường**. A* và Bidirectional cho cùng độ dài đường đi với Dijkstra trên từng truy vấn, xác nhận cài đặt heuristic và điều kiện dừng của tìm kiếm hai phía là đúng.
+1. **Đúng đắn:** 20.000 truy vấn, ba thuật toán cho cùng khoảng cách, **0 sai lệch**.
+2. **Ổn định nhãn:** chia đôi 11 lần đo thành hai nhóm, nhãn "thuật toán nhanh nhất" trùng nhau **92,3%** (Đà Nẵng) và **93,4%** (Hà Nội) – phần không trùng rơi vào các cặp có chênh lệch dưới 5%.
+3. **Trọng số:** $r_{\min} = 0{,}9994$ trên toàn bộ cạnh của bốn đồ thị, như đã nêu ở Mục 3.3.
 
-**Độ ổn định.** Với 11 lần đo mỗi truy vấn, hệ số biến thiên (CV = độ lệch chuẩn / trung bình) của từng cặp (truy vấn, thuật toán) có trung vị 7,2% (Đà Nẵng) và 7,5% (Hà Nội); phân vị 90 là 16,5% và 18,8%; chỉ 6,1% và 9,0% số cặp vượt ngưỡng 20% – đạt mục tiêu đặt ra trong kế hoạch.
+### 4.3. Runtime và nhãn theo quy mô
 
-Một kiểm tra mạnh hơn: chia 11 lần đo thành hai nửa (5 và 6 lần), tính nhãn "thuật toán nhanh nhất" độc lập trên từng nửa rồi so sánh. Hai nửa đồng ý **92,3%** (Đà Nẵng) và **93,4%** (Hà Nội). Nói cách khác, nhãn huấn luyện không phải là nhiễu đo đạc: nếu đo lại, khoảng 92–93% truy vấn vẫn giữ nguyên thuật toán thắng.
+**Bảng 4.1.** Trung vị runtime (ms) trên tập huấn luyện 3.000 truy vấn, và tỉ lệ truy vấn mà mỗi thuật toán là nhanh nhất.
 
-**Độ lớn chênh lệch.** Khoảng cách tương đối giữa thuật toán nhanh nhất và nhanh thứ hai có trung vị **22,3%** (Đà Nẵng) và **24,9%** (Hà Nội); 73,2% và 76,8% số truy vấn có chênh lệch trên 10%. Đây là điều kiện để việc chọn đúng thuật toán có ý nghĩa: phần lớn truy vấn có một thuật toán thắng rõ ràng, không phải ba thuật toán ngang nhau trong sai số đo.
+| Đồ thị | Dijkstra | A* | Bidir | Dijkstra thắng | A* thắng | Bidir thắng | Cố định tốt nhất |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Đà Nẵng (24k) | 0,98 | 0,58 | 0,67 | 15% | 35% | 50% | Bidirectional |
+| Hà Nội (51k) | 1,33 | 0,75 | 0,75 | 15% | 41% | 44% | Bidirectional |
+| Hà Nội mở rộng (116k) | 1,42 | 0,69 | 1,13 | 2% | 55% | 43% | **A\*** |
+| Bắc Bộ (297k) | 4,89 | 2,57 | 3,78 | 4% | 55% | 41% | **A\*** |
 
-### 4.3. Phân bố runtime và nhãn
+Hai điều đáng chú ý. Thứ nhất, **không thuật toán nào thắng mọi truy vấn**: tỉ lệ thắng trải từ 2% đến 55% và thay đổi theo quy mô. Thứ hai, **thuật toán cố định tốt nhất tự nó đổi theo quy mô**: Bidirectional ở hai đồ thị nhỏ, A* ở hai đồ thị lớn. Đây là bằng chứng thực nghiệm trực tiếp cho tiền đề của đề tài: một lựa chọn cố định không thể đúng cho mọi quy mô.
 
-Bảng 4.1 tóm tắt thời gian chạy trung vị và số đỉnh mở rộng.
+![Hình 4.1. Phân bố runtime theo nhóm khoảng cách, Hà Nội mở rộng](figures/runtime_by_bucket_ha_noi_big.png)
 
-**Bảng 4.1.** Runtime trung vị và số đỉnh mở rộng
+![Hình 4.2. Tỉ lệ thuật toán nhanh nhất theo nhóm khoảng cách, Hà Nội mở rộng](figures/label_share_ha_noi_big.png)
 
-| Thành phố | Thuật toán | Runtime trung vị (ms) | Đỉnh mở rộng (trung vị) | Tỉ lệ thắng |
-|---|---|---:|---:|---:|
-| Đà Nẵng | Dijkstra | 0,984 | 7.268 | 14,9% |
-| Đà Nẵng | A* | **0,578** | 1.148 | 35,5% |
-| Đà Nẵng | Bidirectional | 0,671 | 4.310 | **49,6%** |
-| Hà Nội | Dijkstra | 1,331 | 9.400 | 15,4% |
-| Hà Nội | A* | **0,746** | 1.495 | 40,7% |
-| Hà Nội | Bidirectional | 0,752 | 4.711 | **43,9%** |
+### 4.4. Kết quả trên tập holdout
 
-Hai quan sát quan trọng:
+Đây là bảng chính của báo cáo. Cấu hình được đóng băng trước khi sinh truy vấn holdout, mỗi đồ thị chỉ chấm **một lần**, không tune lại.
 
-1. **A* mở rộng ít đỉnh hơn 6–7 lần** so với Dijkstra (1.148 so với 7.268 đỉnh) nhưng chỉ nhanh hơn khoảng 1,7 lần. Phần lớn thời gian còn lại là chi phí cố định: khởi tạo mảng, cấp phát heap, tính heuristic. Trên đồ thị cỡ 25–50 nghìn đỉnh, hằng số của thuật toán quan trọng không kém số đỉnh mở rộng.
-2. **Dijkstra vẫn thắng 15% số truy vấn.** Đó là các truy vấn rất ngắn (dưới 1 km), nơi A* và Bidirectional không kịp "hoàn vốn" chi phí khởi tạo hai cấu trúc dữ liệu. Tỉ lệ này đủ lớn để một baseline "luôn A*" hoặc "luôn Bidirectional" bỏ phí cơ hội.
+**Bảng 4.2.** Holdout 2.000 truy vấn mỗi đồ thị, cấu hình MLP + cổng 10 km, trừ 51 µs mỗi lần gọi mô hình.
 
-Hình 4.1 cho thấy phân bố runtime theo ba nhóm khoảng cách, và Hình 4.2 cho thấy tỉ lệ thuật toán thắng trong từng nhóm.
+| Đồ thị | Baseline | Net speedup | CI 95% | Tổng giảm | Median | p95 | Oracle |
+|---|---|---:|---|---:|---:|---:|---:|
+| Đà Nẵng (24k) | Bidir | 0,991 | [0,984; 0,999] | −0,9% | +0,5% | −2,9% | 1,104 |
+| Hà Nội (51k) | Bidir | 1,005 | [0,996; 1,014] | +0,5% | +3,0% | −2,2% | 1,104 |
+| Hà Nội mở rộng (116k) | A* | **1,089** | [1,063; 1,115] | **+8,2%** | −0,4% | **+12,3%** | 1,211 |
+| Bắc Bộ (297k) | A* | **1,066** | [1,046; 1,087] | **+6,2%** | −0,1% | **+9,2%** | 1,122 |
 
-![Hình 4.1. Phân bố runtime theo nhóm khoảng cách (Đà Nẵng)](figures/runtime_by_bucket_da_nang.png)
+Coverage (tỉ lệ truy vấn thực sự gọi mô hình) là 30% ở ba đồ thị đầu và 49% ở Bắc Bộ; tỉ lệ headroom khai thác lần lượt là âm / 5% / **42%** / **54%**.
 
-![Hình 4.2. Tỉ lệ thuật toán nhanh nhất theo nhóm khoảng cách (Đà Nẵng)](figures/label_share_da_nang.png)
+**Bảng 4.3.** Cùng cấu hình, tách theo tầng khoảng cách. Tầng gần và trung bình không gọi mô hình nên bằng đúng baseline; toàn bộ lợi ích nằm ở tầng xa.
 
-Quy luật rõ nhất: với truy vấn dưới 1 km, **Dijkstra thắng 61%**; từ 1–2 km trở lên, Bidirectional chiếm ưu thế; ở dải 5–10 km, A* và Bidirectional gần như chia đôi. Trên 20 km, A* mất lợi thế vì mạng đường ở vùng ven có nhiều đường bao quanh, heuristic đường chim bay kém sát, trong khi tìm hai phía vẫn hưởng lợi từ việc chia đôi không gian tìm kiếm.
-
-### 4.4. Chọn thuật toán trong cùng thành phố
-
-Bảng 4.2 là kết quả 5-fold cross-validation, dự đoán ngoài fold. Mọi con số speedup đều so với thuật toán cố định tốt nhất trên chính thành phố đó (Bidirectional ở cả hai thành phố).
-
-**Bảng 4.2.** Kết quả trong cùng thành phố (5-fold CV, dự đoán ngoài fold)
-
-| Mô hình | ĐN accuracy | ĐN macro-F1 | ĐN speedup | ĐN regret | HN accuracy | HN macro-F1 | HN speedup | HN regret |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Luôn Dijkstra | – | – | 0,833 | 64,6% | – | – | 0,826 | 75,6% |
-| Luôn A* | – | – | 1,056 | 27,8% | – | – | 1,109 | 22,6% |
-| Luôn Bidirectional | – | – | 1,000 | 24,4% | – | – | 1,000 | 26,6% |
-| Luật khoảng cách | 47,1% | 0,223 | 1,001 | 26,2% | 40,7% | 0,204 | 0,988 | 28,9% |
-| Logistic Regression | 53,8% | 0,530 | 1,106 | 17,4% | 56,6% | 0,567 | 1,131 | 17,0% |
-| Random Forest | 60,4% | 0,592 | **1,123** | 14,1% | **64,5%** | **0,651** | **1,166** | **11,5%** |
-| HistGradientBoosting | **62,5%** | **0,596** | 1,120 | **13,8%** | 60,4% | 0,606 | 1,149 | 13,2% |
-| MLP | 54,3% | 0,425 | 1,071 | 18,9% | 55,6% | 0,544 | 1,127 | 15,7% |
-| Hồi quy chi phí (HistGB) | 59,2% | 0,559 | 1,110 | 15,3% | 57,1% | 0,558 | 1,132 | 14,9% |
-| **Oracle (cận trên)** | 100% | 1,000 | **1,244** | 0% | 100% | 1,000 | **1,266** | 0% |
-
-**Kết quả chính.** Mô hình tốt nhất đạt speedup **1,123×** (Đà Nẵng) và **1,166×** (Hà Nội) so với thuật toán cố định tốt nhất, tức giảm 11,5–14,2% thời gian chờ trung bình. So với oracle, mô hình khai thác được 50–55% tiềm năng lý thuyết (1,123/1,244 và 1,166/1,266).
-
-**Nhận xét về từng họ mô hình.**
-
-- **Luật khoảng cách gần như vô dụng:** speedup 1,001 và 0,988, tức không tốt hơn chọn cố định. Lý do là một ngưỡng khoảng cách không phân biệt được các tình huống mà chất lượng heuristic (độ quanh co của mạng đường) mới là yếu tố quyết định. Đây là bằng chứng định lượng rằng "luật đơn giản" không đủ.
-- **Logistic Regression** đạt 1,106/1,131 – khá tốt so với mức đơn giản của nó, cho thấy phần lớn tín hiệu nằm ở quan hệ tuyến tính giữa đặc trưng và lựa chọn.
-- **Random Forest** là mô hình tốt nhất về speedup ở cả hai thành phố, dù accuracy không cao nhất ở Đà Nẵng. Đây là minh họa cho việc tối đa hóa accuracy không đồng nghĩa với tối thiểu hóa chi phí: một số lỗi "chọn nhầm" chỉ mất vài phần trăm, số khác mất gấp đôi.
-- **HistGradientBoosting** có accuracy và macro-F1 cao nhất ở Đà Nẵng nhưng speedup thấp hơn Random Forest. Ngược lại ở Hà Nội, nó thấp hơn cả hai chỉ số.
-- **MLP** kém ổn định nhất (macro-F1 0,425 ở Đà Nẵng), phù hợp với kỳ vọng khi dữ liệu huấn luyện chỉ 1.000 dòng.
-- **Hồi quy chi phí** (dự đoán log runtime rồi chọn argmin) không vượt được phân loại, dù về lý thuyết nó tối ưu trực tiếp chi phí. Với 1.000 mẫu, sai số hồi quy trên từng thuật toán lớn hơn lợi ích của việc mô hình hóa chi phí.
-
-**Ma trận nhầm lẫn** (Hình 4.3) cho thấy mô hình chủ yếu nhầm giữa A* và Bidirectional – hai thuật toán có thời gian chạy sát nhau – và hiếm khi nhầm sang Dijkstra. Đây là dạng sai số ít tốn kém.
-
-![Hình 4.3. Ma trận nhầm lẫn ngoài fold (Đà Nẵng)](figures/confusion_da_nang.png)
-
-![Hình 4.4. Feature quan trọng nhất (Hà Nội)](figures/importance_ha_noi.png)
-
-Hình 4.4 cho thấy các đặc trưng landmark và khoảng cách hình học chiếm vị trí đầu; các đặc trưng bậc đỉnh chỉ đóng vai trò phụ. Điều này khớp với trực giác: điều quyết định A* có thắng hay không là **heuristic sát đến đâu**, và cận dưới landmark đo được chính điều đó.
-
-> **Lưu ý về đánh giá:** nếu đánh giá mô hình trên chính dữ liệu huấn luyện, speedup tăng lên 1,226× và 1,178× – cao hơn hẳn kết quả cross-validation. Báo cáo chỉ dùng số cross-validation cho mọi kết luận.
-
-### 4.5. Chuyển giao giữa hai thành phố
-
-**Bảng 4.3.** Kết quả cross-city (huấn luyện một thành phố, kiểm tra thành phố còn lại)
-
-| Hướng | Accuracy | Macro-F1 | Speedup | Khoảng tin cậy 95% | Regret | Thắng baseline |
-|---|---:|---:|---:|---|---:|---:|
-| Đà Nẵng → Hà Nội | 58,5% | 0,581 | **1,118** | [1,097; 1,140] | 16,3% | 27,9% |
-| Hà Nội → Đà Nẵng | 45,6% | 0,441 | **1,073** | [1,043; 1,106] | 23,0% | 36,2% |
-
-Cả hai hướng đều **vượt baseline cố định** một cách có ý nghĩa thống kê (khoảng tin cậy bootstrap không chứa 1,0), nhưng mức giảm so với huấn luyện cùng thành phố là khác nhau:
-
-- Mô hình Đà Nẵng sang Hà Nội gần như **không giảm** (1,123 → 1,118).
-- Mô hình Hà Nội sang Đà Nẵng giảm mạnh hơn (1,166 → 1,073), accuracy từ 64,5% xuống 45,6%.
-
-**Giải thích.** Tập Đà Nẵng có bounding box rộng, bao gồm cả vùng ven và đường nối dài, nên mô hình học được quan hệ giữa khoảng cách, độ quanh co và lựa chọn thuật toán theo nhiều dải. Tập Hà Nội tập trung ở lõi đô thị dày đặc, nơi hầu hết truy vấn ngắn và trung bình; mô hình Hà Nội vì thế "chuyên môn hóa" cho đô thị và dự đoán kém khi gặp các truy vấn dài, thưa của Đà Nẵng. Phân tích theo nhóm khoảng cách xác nhận: hướng Hà Nội → Đà Nẵng chỉ đạt speedup 1,012 ở nhóm xa, trong khi nhóm gần đạt 1,062.
-
-Kết quả này trả lời trực tiếp câu hỏi nghiên cứu: **mô hình chuyển được sang thành phố khác, nhưng mức chuyển giao phụ thuộc vào việc tập huấn luyện có bao phủ đủ đa dạng truy vấn hay không**, chứ không chỉ vào việc hai thành phố có cùng quy mô đồ thị.
-
-### 4.6. Ablation đặc trưng
-
-**Bảng 4.4.** Đóng góp của từng nhóm đặc trưng (HistGB, 5-fold CV, speedup so với cố định)
-
-| Nhóm đặc trưng | Số đặc trưng | Đà Nẵng | Hà Nội |
+| Đồ thị | Tầng xa: net | Tầng xa: thời gian giảm | Tầng xa: median |
 |---|---:|---:|---:|
-| Hình học | 6 | 1,072 | 1,106 |
-| Cấu trúc cục bộ | 10 | 1,073 | 1,102 |
-| Landmark | 14 | 1,089 | 1,141 |
-| Hình học + cấu trúc | 16 | 1,082 | 1,102 |
-| **Hình học + landmark** | **20** | **1,121** | **1,158** |
-| Tất cả | 30 | 1,120 | 1,149 |
+| Đà Nẵng | 0,987 | −1,3% | −2,2% |
+| Hà Nội | 1,007 | +0,7% | −0,7% |
+| Hà Nội mở rộng | **1,110** | **+9,9%** | −0,7% |
+| Bắc Bộ | **1,073** | **+6,8%** | −0,7% |
 
-Ba kết luận:
+**Đối chiếu với cross-validation.** Cùng pipeline, chấm trên tập huấn luyện 3.000 truy vấn: 0,975 / 1,003 / 1,099 / 1,056. Lệch so với holdout lần lượt +0,016 / +0,002 / −0,010 / +0,010 – **mọi lệch đều dưới ngưỡng 0,02 đặt trước**, nên không có dấu hiệu chọn mô hình trên chính dữ liệu đánh giá.
 
-1. **Landmark là nhóm đặc trưng mạnh nhất.** Chỉ với 14 đặc trưng landmark (không có khoảng cách hình học), mô hình đạt 1,089/1,141 – cao hơn cả nhóm hình học và cấu trúc.
-2. **Hình học + landmark là tổ hợp tốt nhất**, tốt hơn "tất cả". Thêm đặc trưng cấu trúc cục bộ không giúp ích và có thể gây nhiễu (1,120 so với 1,121; 1,149 so với 1,158).
-3. Điều này có ý nghĩa thực tiễn: chỉ cần **8 lần chạy Dijkstra offline** để tính khoảng cách landmark, cộng với khoảng cách chim bay, là đủ cho mô hình. Không cần trích xuất đặc trưng đồ thị phức tạp.
+### 4.5. Quy mô, headroom và vì sao không đơn điệu
 
-### 4.7. Selective prediction
+![Hình 4.3. Net speedup và headroom theo bốn quy mô; cột phải là cái giá của việc quyết định ở median](figures/scaling.png)
 
-Bảng 4.5 trình bày đường cong risk–coverage trên dự đoán ngoài fold của Đà Nẵng, với hai lựa chọn fallback.
+Kết quả **không tăng đơn điệu** theo số đỉnh: 0,991 → 1,005 → 1,089 → 1,066. Nguyên nhân nằm ở **headroom**, không nằm ở số đỉnh:
 
-**Bảng 4.5.** Đánh đổi coverage – chi phí (Đà Nẵng, dự đoán ngoài fold)
+- Ở 116k, oracle là 1,211: A* thắng 55% nhưng thua rất đậm ở một số truy vấn, nên còn nhiều đất để chọn.
+- Ở 297k, oracle chỉ còn 1,122: mạng liên tỉnh có đường dài, ít lựa chọn thay thế, A* đã gần tối ưu. Bộ chọn vẫn khai thác 54% headroom nhưng headroom nhỏ hơn nên lợi ích tuyệt đối nhỏ hơn.
 
-| Fallback | τ | Coverage | Speedup vs fallback (toàn bộ) | Speedup trên phần quyết định | Regret | p95 chậm thêm | Chậm thêm tệ nhất |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Dijkstra | 0,40 | 96,0% | 1,493 | 1,514 | 15,3% | 0,064 ms | 2,405 ms |
-| Dijkstra | 0,50 | 65,5% | 1,366 | 1,559 | 26,9% | 0,000 ms | 0,862 ms |
-| Dijkstra | 0,70 | 14,4% | 1,053 | 1,365 | 59,2% | 0,000 ms | 0,344 ms |
-| Bidirectional | 0,40 | 96,0% | 1,122 | 1,127 | 14,0% | 0,338 ms | 1,590 ms |
-| Bidirectional | 0,50 | 65,5% | 1,115 | 1,176 | 13,8% | 0,121 ms | 1,441 ms |
-| Bidirectional | 0,70 | 14,4% | 1,042 | 1,294 | 20,2% | 0,000 ms | 1,177 ms |
+Nói cách khác, giá trị của việc chọn phụ thuộc **headroom × độ đắt của truy vấn**, không phải riêng $|V|$. Ở hai đồ thị nhỏ, truy vấn chỉ tốn ~1 ms nên 51 µs chi phí quyết định ăn hết phần lợi; ở hai đồ thị lớn, truy vấn đắt hơn nhiều lần nên chi phí đó không đáng kể.
 
-Ba phát hiện:
+Một điểm cần nói rõ: giữa bốn đồ thị không chỉ khác số đỉnh mà còn khác vùng địa lý và độ dài truy vấn. Ba đồ thị Hà Nội lồng nhau nên chuỗi 51k → 116k → 297k tách được phần nào ảnh hưởng quy mô; Đà Nẵng là thành phố khác nên chỉ dùng làm bản lặp, không nối vào cùng một đường xu hướng.
 
-1. **Random Forest khá "khiêm tốn" về xác suất.** Ở τ = 0,5, chỉ 65,5% truy vấn được quyết định; ở τ = 0,7 còn 14,4%. Nguyên nhân là xác suất của rừng là trung bình phiếu của 400 cây, hiếm khi đạt trên 0,9. Với HistGradientBoosting (xác suất bão hòa hơn), cùng ngưỡng 0,6 giữ được 94,5% coverage – nhưng độ tin cậy cao đó không đồng nghĩa với chính xác hơn.
-2. **Fallback quyết định ý nghĩa của con số.** Với fallback Dijkstra, "speedup" trông rất đẹp (1,49×) nhưng một phần lớn là do Dijkstra chậm: bản thân việc luôn dùng Bidirectional đã nhanh hơn Dijkstra 1,20×. Với fallback Bidirectional – thuật toán cố định tốt nhất – speedup 1,122× ở coverage 96% là con số trung thực hơn về giá trị của mô hình.
-3. **Abstention không miễn phí.** Khi τ tăng, coverage giảm và speedup tổng giảm (1,122 → 1,042), trong khi regret tăng (14,0% → 20,2%) vì các truy vấn bị bỏ qua rơi về fallback – một thuật toán không tối ưu cho truy vấn đó. Selective prediction chỉ có lợi khi fallback rẻ; nếu fallback đắt, nó biến "không chắc" thành "chậm".
+### 4.6. Cái giá của việc quyết định và cổng 10 km
 
-Hình 4.5 vẽ đường cong risk–coverage.
+**Bảng 4.4.** Cùng mô hình, cùng dữ liệu, khác nhau ở chỗ có gọi mô hình cho mọi truy vấn hay không.
 
-![Hình 4.5. Đường cong risk–coverage (Đà Nẵng, fallback Dijkstra)](figures/risk_coverage_da_nang.png)
+| Đồ thị | Chế độ | Coverage | Net speedup | Median | p95 |
+|---|---|---:|---:|---:|---:|
+| Hà Nội mở rộng | Không cổng | 94% | 1,107 | −9,5% | +16,4% |
+| Hà Nội mở rộng | **Có cổng 10 km** | 30% | **1,089** | **−0,4%** | **+12,3%** |
+| Bắc Bộ | Không cổng | 98% | 1,057 | −2,7% | +9,5% |
+| Bắc Bộ | **Có cổng 10 km** | 49% | **1,066** | **−0,1%** | **+9,2%** |
 
-Trên dữ liệu chéo thành phố (Đà Nẵng → Hà Nội), coverage ở τ = 0,5 chỉ còn 61,0% và ở τ = 0,7 còn 6,7% – mô hình gặp dữ liệu lệch phân bố nên kém tự tin hơn. Đây là hành vi mong muốn của một cơ chế an toàn: khi ra khỏi vùng đã học, mô hình tự rút lui.
+Ở 116k, bản không cổng mất **9,5% median** – đúng bằng 51 µs trên một truy vấn median 0,54 ms. Cổng 10 km đưa median về gần như trung tính (−0,4%) mà chỉ giảm 1,8 điểm phần trăm net speedup, và vẫn giữ +12,3% ở p95. Đây là đánh đổi đúng cho một dịch vụ định tuyến: không làm chậm ca phổ biến, chỉ trả chi phí quyết định ở nơi có khả năng thu hồi.
 
-### 4.8. Chi phí suy luận
+### 4.7. Chuyển giao giữa các thành phố
 
-Một bộ chọn theo từng truy vấn chỉ có nghĩa nếu chi phí quyết định nhỏ hơn thời gian nó tiết kiệm. Nhóm đo ba đường:
+**Bảng 4.5.** Huấn luyện trên một đồ thị, chấm trên đồ thị khác, cùng giao thức net và 51 µs.
 
-- **Trích đặc trưng:** khoảng 1,0 ms cho 300 truy vấn, tức **~3 µs/truy vấn** (chủ yếu là tra cứu bảng).
-- **Dự đoán bằng scikit-learn cho một dòng:** 28–70 ms tùy thời điểm đo. Đây là chi phí triển khai, không phải chi phí tính toán: rừng 400 cây chỉ cần vài chục microsecond để duyệt, nhưng mỗi lần gọi `predict_proba` cho một dòng phải đi qua kiểm tra kiểu, cấp phát và dispatch nội bộ. Đo theo lô 1.000 dòng chỉ còn 36 µs/dòng.
-- **Dự đoán qua ONNX Runtime:** **39,8 µs** (Đà Nẵng) và **41,6 µs** (Hà Nội) cho một dòng, với 100% dự đoán trùng khớp scikit-learn.
+| Hướng | Accuracy | Net speedup | CI 95% | Tổng thời gian giảm |
+|---|---:|---:|---|---:|
+| Đà Nẵng → Hà Nội | 0,565 | 0,962 | [0,956; 0,968] | −3,9% |
+| Hà Nội → Đà Nẵng | 0,470 | 0,820 | [0,806; 0,834] | −22,0% |
+| Đà Nẵng → Hà Nội mở rộng | 0,316 | 0,937 | [0,912; 0,960] | −6,7% |
+| Hà Nội mở rộng → Hà Nội | 0,428 | 0,883 | [0,868; 0,898] | −13,3% |
 
-So với runtime tìm đường trung vị (0,70 ms ở Đà Nẵng), overhead ONNX chiếm **5,7%**; ở Hà Nội là **5,5%**. Khấu trừ overhead, lợi ích ròng của bộ chọn còn khoảng 6–10% – vẫn dương, nhưng cho thấy bài toán này nhạy cảm với chi phí triển khai: nếu dùng scikit-learn trực tiếp trong serving, overhead lớn hơn cả thời gian tiết kiệm và bộ chọn trở nên vô nghĩa.
+**Kết quả trung thực là: mô hình không chuyển giao được.** Ở mọi hướng, net speedup dưới 1,0; hướng tệ nhất mất 22% tổng thời gian. Nguyên nhân là phân bố nhãn và độ trễ tương đối giữa các thuật toán khác nhau theo thành phố: A* chiếm ưu thế ở Hà Nội mở rộng nhưng chỉ ngang Bidirectional ở Đà Nẵng, nên mô hình học "thiên vị" của thành phố nguồn sẽ chọn sai ở thành phố đích.
 
-Trong demo, một truy vấn trọn vẹn (gọi binary C++, nạp đồ thị, chạy 3 thuật toán × 5 lần, suy luận) mất khoảng **150–180 ms** khi cache đã ấm và dưới 1 giây ở lần đầu.
+Đây là lý do nhóm **không** đưa chuyển giao vào kết quả chính. Bộ chọn phải được huấn luyện lại cho từng đồ thị; cái chuyển giao được là **quy trình**, không phải trọng số mô hình.
 
-### 4.9. Demo
+### 4.8. Ablation đặc trưng
 
-Hình 4.6 là giao diện demo: bản đồ vẽ trực tiếp mạng đường (không phụ thuộc tile server, chạy offline), chọn hai điểm A/B, chạy ba thuật toán và hiển thị thời gian, đường đi, lựa chọn của mô hình kèm độ tin cậy và cờ fallback.
+**Bảng 4.6.** Bỏ bớt nhóm đặc trưng, 5-fold CV trên 116k (metric speedup trung bình so với baseline).
 
-![Hình 4.6. Demo RoutePick – chọn điểm, chạy ba thuật toán, hiện quyết định của mô hình (Đà Nẵng)](figures/demo_da_nang.png)
+| Nhóm đặc trưng | Số chiều | Accuracy | Speedup |
+|---|---:|---:|---:|
+| Hình học | 6 | 0,815 | 1,005 |
+| Cấu trúc cục bộ | 10 | 0,820 | 1,008 |
+| Landmark | 6 | 0,874 | 1,033 |
+| Hình học + cấu trúc | 16 | 0,830 | 1,012 |
+| Hình học + landmark | 12 | 0,896 | 1,040 |
+| Tất cả | 22 | 0,894 | 1,041 |
 
-![Hình 4.7. Demo trên Hà Nội – truy vấn dài, A* thắng rõ rệt](figures/demo_ha_noi.png)
+Nhóm landmark đóng góp nhiều nhất: chỉ 6 chiều landmark đã cho speedup 1,033, trong khi 16 chiều hình học cộng cấu trúc chỉ đạt 1,012. Kết quả này hợp lý về mặt cơ chế: cận dưới landmark đo trực tiếp mức độ "thẳng" của hành lang tìm kiếm, đúng đại lượng quyết định A* có lợi hay không.
 
-Trong ví dụ Hình 4.7, truy vấn dài 10,05 km: Dijkstra 8,94 ms, A* 4,01 ms, Bidirectional 4,69 ms. Mô hình chọn A* với độ tin cậy 70,5% và A* thực sự nhanh nhất – đúng kiểu truy vấn mà A* có lợi thế. Đây là kịch bản demo tốt nhất để trình bày: một truy vấn dài cho thấy A* thắng, một truy vấn ngắn cho thấy Dijkstra thắng, và mô hình chọn đúng trong cả hai trường hợp.
+![Hình 4.4. Mức quan trọng đặc trưng (random forest, Hà Nội mở rộng)](figures/importance_ha_noi_big.png)
+
+### 4.9. Phụ lục: ALT và bài học về độ đa dạng portfolio
+
+Nhóm cài thêm **ALT** (A* với heuristic landmark hai chiều ở Mục 3.5) để trả lời câu hỏi "sao không dùng thuật toán mạnh hơn?". ALT được kiểm chứng đúng đắn (0 sai lệch trên 1.000 truy vấn) và đo trên 116k.
+
+**Bảng 4.7.** Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT.
+
+| Thuật toán | Tổng thời gian | Ghi chú |
+|---|---:|---|
+| Dijkstra | 12.148 ms | |
+| A* | 8.011 ms | baseline của portfolio 3 thuật toán |
+| Bidirectional | 8.554 ms | |
+| **ALT** | **1.566 ms** | nhanh 5,1× so với A*, thắng 97,6% truy vấn |
+
+![Hình 4.5. Thêm ALT làm headroom của bài toán chọn sụp từ 19,3% xuống 0,4%](figures/alt_portfolio.png)
+
+Khi thêm ALT, oracle của portfolio 4 thuật toán là 1.560 ms, tức **oracle / luôn-ALT = 1,004**: headroom sụp từ **19,3% xuống 0,4%**. Một thuật toán áp đảo làm bài toán chọn gần như biến mất.
+
+Đây không phải thất bại mà là **kết luận có cơ chế**: giá trị của algorithm selection tỉ lệ với **độ đa dạng** của portfolio. Ba thuật toán giáo trình tuy yếu hơn ALT nhưng tương đối ngang sức, nên chọn đúng giữa chúng có ý nghĩa; thêm một thuật toán vượt trội thì câu hỏi "chọn cái nào" trở nên tầm thường. Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối, hãy cài ALT; nếu mục tiêu là nghiên cứu *khi nào việc chọn có lợi*, portfolio phải được thiết kế để không có thuật toán nào áp đảo.
+
+### 4.10. Chi phí suy luận
+
+Chi phí quyết định đo trực tiếp trên ONNX Runtime, một dòng, CPU đơn luồng, trung vị của 7 vòng × 300 lần:
+
+**Bảng 4.8.** Độ trễ suy luận một dòng (µs).
+
+| Mô hình | ONNX một dòng | Batch 256 dòng / dòng |
+|---|---:|---:|
+| Logistic Regression | 29,1 | 0,9 |
+| Random Forest 50 cây | 28,2 | 1,6 |
+| Random Forest 100 cây | 31,9 | 2,5 |
+| Random Forest 400 cây | 43,7 | 6,3 |
+| **MLP 64–32 (triển khai)** | **48,1** | **1,8** |
+
+Hai quan sát. Thứ nhất, **độ trễ gần như không phụ thuộc kích thước mô hình**: RF 50 cây và RF 400 cây chỉ chênh 15 µs, vì chi phí gọi ONNX Runtime (~27–30 µs) chiếm phần lớn. Vì vậy giảm số cây – khuyến nghị ban đầu của một reviewer – **không** cải thiện đáng kể net speedup; nhóm đã kiểm chứng và báo cáo lại. Thứ hai, chạy theo lô hạ chi phí xuống 1–6 µs/dòng, tức gần như miễn phí so với thời gian tìm đường.
+
+### 4.11. Demo
+
+Demo chạy thật ba thuật toán trên bản đồ offline, gọi đúng binary benchmark, và áp đúng cấu hình đóng băng: MLP ONNX, cổng 10 km, 51 µs.
+
+![Hình 4.6. Truy vấn dưới cổng: không gọi mô hình, dùng thuật toán cố định tốt nhất](figures/demo_gated.png)
+
+![Hình 4.7. Truy vấn trên cổng: MLP chọn A* với độ tin cậy 77%](figures/demo_ha_noi.png)
+
+Hai ảnh cho thấy đúng hai nhánh của chính sách. Ở truy vấn 8,30 km (dưới cổng), hệ thống không gọi mô hình, chạy Bidirectional và ghi rõ chi phí quyết định ~3 µs. Ở truy vấn 18,58 km, hệ thống gọi MLP, mô hình chọn A* với 77% và A* thắng thật (1,16 ms so với 10,6 ms của Dijkstra).
 
 ---
 
 ## CHƯƠNG 5. THẢO LUẬN
 
-### 5.1. Diễn giải kết quả
+### 5.1. Ba chế độ của bài toán chọn thuật toán
 
-Kết quả khẳng định tiền đề của đề tài: **không có thuật toán nào nhanh nhất cho mọi truy vấn**. Trên cùng một đồ thị, ba thuật toán thay nhau thắng; tỉ lệ thắng của Dijkstra (15%) đủ lớn để không thể bỏ qua, và khoảng cách giữa thuật toán nhanh nhất và nhanh thứ hai có trung vị trên 20%.
+Kết quả cho phép phát biểu một quy tắc định lượng:
 
-Mô hình học được quy luật này và đạt 1,12–1,17× so với lựa chọn cố định tốt nhất, tương đương 50–55% khoảng cách tới oracle. Đây là mức hợp lý cho một bài toán mà bản thân nhãn có 6–7% nhiễu đo và 25% truy vấn có chênh lệch dưới 10% (gần như không thể phân biệt).
+1. **Truy vấn rẻ (dưới ~1 ms):** chi phí quyết định lớn hơn phần lợi tiềm năng. Chọn thuật toán không có lãi; nên dùng luật cố định. Đây là trường hợp của Đà Nẵng và Hà Nội.
+2. **Truy vấn đắt vừa (2–10 ms):** headroom lớn, chi phí quyết định nhỏ tương đối. Chọn thuật toán có lãi rõ. Đây là trường hợp của Hà Nội mở rộng: +8,2% tổng thời gian, +12,3% p95.
+3. **Truy vấn rất đắt nhưng ít lựa chọn (>10 ms):** chi phí quyết định không đáng kể, nhưng headroom co lại vì một thuật toán đã gần tối ưu. Vẫn có lãi nhưng ít hơn: Bắc Bộ +6,2%.
 
-Điểm đáng chú ý về mặt phương pháp: **đặc trưng landmark (cận dưới ALT) là tín hiệu mạnh nhất**, mạnh hơn cả bậc đỉnh hay mật độ cục bộ. Điều này hợp lý vì A* chỉ thắng khi heuristic sát, và cận dưới landmark đo trực tiếp độ sát đó. Về triển khai, chỉ cần 8 lần Dijkstra offline là có đủ đặc trưng.
+Quy tắc này giải thích vì sao đường cong không đơn điệu, và cho người thiết kế hệ thống một tiêu chí đo được trước khi quyết định có cài bộ chọn hay không: **đo headroom và thời gian truy vấn trung bình trước, rồi so với chi phí quyết định**.
 
-### 5.2. Vì sao lợi ích còn khiêm tốn
+### 5.2. Vì sao lợi ích khiêm tốn ở quy mô nhỏ
 
-Ba lý do, theo thứ tự quan trọng:
+Ba nguyên nhân cộng lại:
 
-1. **Đồ thị nhỏ, runtime ngắn.** Trên đồ thị 25–50 nghìn đỉnh, thời gian tìm đường chỉ 0,6–1,3 ms. Ở quy mô này, chi phí cố định của thuật toán chiếm tỉ trọng lớn, và chênh lệch tương đối giữa các thuật toán bị nén lại. Trên mạng đường cấp quốc gia hoặc thành phố lớn (200 nghìn–1 triệu đỉnh), thời gian tìm đường là 10–100 ms và phần tiết kiệm tuyệt đối sẽ lớn hơn nhiều.
-2. **Chỉ có ba thuật toán.** Portfolio càng đa dạng, algorithm selection càng có đất. Thêm ALT hoặc Contraction Hierarchies sẽ tạo ra khác biệt lớn hơn giữa các lựa chọn – nhưng cũng kéo theo chi phí tiền xử lý và bộ nhớ, là hướng mở rộng chứ không phải MVP.
-3. **Nhãn có nhiễu.** Với 11 lần đo, khoảng 7% nhãn có thể đổi nếu đo lại. Một phần "lỗi" của mô hình thực chất là lỗi của nhãn.
+- **Thời gian tìm đường nhỏ.** Ở 24k đỉnh, median chỉ 0,67 ms; 51 µs là 7,6%.
+- **Headroom nhỏ.** Oracle chỉ 1,104 vì ba thuật toán tương đối ngang nhau trên mạng đô thị nhỏ.
+- **Nhiễu đo cùng bậc với tín hiệu.** Chênh lệch giữa các thuật toán ở nhiều truy vấn dưới 0,1 ms, trong khi nhãn có thể đổi khi chia đôi số lần đo (7–8%).
 
-### 5.3. Fallback: an toàn hay trung thực?
+Ở quy mô lớn, cả ba nguyên nhân đảo chiều: truy vấn đắt hơn, headroom lớn hơn, và nhiễu tương đối nhỏ hơn.
 
-Kết quả selective cho thấy một nghịch lý thú vị: **fallback Dijkstra cho con số speedup đẹp hơn nhưng không an toàn hơn**. Dijkstra chậm hơn Bidirectional 17–21% trên trung bình, nên khi mô hình từ chối quyết định, nó đẩy truy vấn về một lựa chọn tệ hơn. Ngược lại, fallback về thuật toán cố định tốt nhất giữ được phần lớn speedup (1,122× ở coverage 96%) và có mức chậm thêm tệ nhất thấp hơn.
+### 5.3. Bài học từ ALT: portfolio quyết định giá trị của bộ chọn
 
-Bài học: **"thuật toán an toàn" phải được định nghĩa theo chi phí, không theo cảm giác quen thuộc.** Dijkstra an toàn về tính đúng đắn (mọi thuật toán trong đề tài đều đúng), nhưng không an toàn về hiệu năng. Một hệ thống thực tế nên dùng fallback là thuật toán cố định tốt nhất đo được trên workload của mình.
+Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phương pháp. Một bộ chọn chỉ có ý nghĩa khi các lựa chọn **so kè được với nhau**. Nếu portfolio có một thuật toán áp đảo, câu hỏi "chọn cái nào" trở nên tầm thường và mọi công sức mô hình hoá đều vô nghĩa. Điều này đúng cả với portfolio thương mại: khi một engine đã dùng CH/MLD, việc chọn giữa các biến thể gần như không còn đất.
 
 ### 5.4. Hạn chế
 
-- **Phạm vi thuật toán hẹp:** chỉ ba thuật toán cơ bản; chưa có ALT, CH, MLD – những thuật toán được dùng trong engine thực tế.
-- **Trọng số là độ dài:** chưa dùng thời gian đi (travel time) hay dữ liệu giao thông; kết quả có thể khác nếu trọng số là thời gian.
-- **Hai thành phố, bounding box tùy chọn:** Hà Nội là vùng lõi 0,25° × 0,25°, không phải toàn thành phố; kết quả cross-city phụ thuộc vào lựa chọn vùng.
-- **Nhiễu đo:** runtime cỡ mili giây, dù đã dùng 11 lần đo và xoay vòng thứ tự, vẫn còn 6–9% cặp (truy vấn, thuật toán) có CV trên 20%.
-- **Mô hình nhỏ:** 1.000 mẫu/thành phố; chưa thử học sâu hay mô hình chuỗi.
-- **Chi phí triển khai:** nếu không export ONNX, overhead scikit-learn lớn hơn lợi ích.
+1. **Không chuyển giao giữa các thành phố.** Mô hình phải huấn luyện lại theo đồ thị; net speedup khi chuyển giao dưới 1,0 ở mọi hướng.
+2. **Portfolio chỉ gồm ba thuật toán cơ bản.** ALT nhanh hơn 5,1× nhưng làm headroom sụp còn 0,4%, nên không thể vừa có ALT vừa có bài toán chọn. Các thuật toán công nghiệp (CH, MLD, CRP) không nằm trong phạm vi.
+3. **Chỉ đo trên một máy, đơn luồng.** Số tuyệt đối sẽ khác trên CPU khác; kết luận định tính (chi phí quyết định là hằng số, lợi ích phụ thuộc headroom) giữ nguyên.
+4. **Trọng số là chiều dài, chưa phải thời gian đi.** Chưa mô hình hoá giờ cao điểm, tốc độ theo loại đường; đây là hướng mở rộng tự nhiên và sẽ làm phân bố nhãn thay đổi.
+5. **Cơ cấu truy vấn do nhóm thiết kế (30/40/30).** Tỉ lệ này ảnh hưởng trực tiếp đến net speedup tổng; báo cáo có tách theo tầng để người đọc tự cân lại.
+6. **Chưa có baseline thương mại.** So sánh với OSRM/GraphHopper theo cùng bộ truy vấn là việc nên làm nhưng vượt phạm vi một đồ án 2 tín chỉ.
 
 ### 5.5. Hướng phát triển
 
-1. **Mở rộng portfolio:** thêm ALT (A* với landmark) và CH; khi đó bài toán chọn thuật toán trở nên khó và có giá trị hơn.
-2. **Trọng số thời gian:** dùng `travel_time` từ maxspeed, và kiểm tra xem lựa chọn thuật toán có thay đổi theo trọng số hay không.
-3. **Đồ thị lớn hơn:** mở rộng lên toàn thành phố (100–200 nghìn đỉnh) để đo lợi ích tuyệt đối.
-4. **Workload nhóm:** dùng bài toán tìm điểm hẹn cho nhiều người (group nearest neighbor) làm workload thực tế – mỗi lần gợi ý cần $k \times m$ truy vấn, nên tiết kiệm 10% mỗi truy vấn nhân lên thành lợi ích đáng kể.
-5. **Học trực tuyến:** cập nhật mô hình khi có truy vấn mới, thích nghi với thay đổi phần cứng và dữ liệu.
-6. **Calibration và abstention theo chi phí:** thay vì ngưỡng xác suất, dùng ngưỡng trên chênh lệch thời gian kỳ vọng (cost-sensitive abstention).
+- **Trọng số theo thời gian** (giờ cao điểm, loại đường) và kiểm tra liệu kết luận về headroom có giữ nguyên.
+- **Bộ chọn theo chi phí dự đoán** thay vì cổng khoảng cách: dự đoán thời gian của thuật toán cố định rồi chỉ gọi mô hình khi vượt ngưỡng ms.
+- **Portfolio có ALT nhưng giới hạn**: ví dụ chỉ bật ALT cho truy vấn rất dài, giữ A*/Bidirectional cho phần còn lại — bài toán chọn trở lại có nghĩa.
+- **Batch serving** cho bài toán $k$ nguồn × $m$ đích (điểm hẹn nhóm), nơi chi phí quyết định trên mỗi truy vấn giảm xuống 1–2 µs.
 
 ---
 
 ## KẾT LUẬN
 
-Đề tài đã xây dựng RoutePick – một nền tảng benchmark và chọn thuật toán tìm đường theo từng truy vấn trên mạng đường Việt Nam – với ba kết quả chính:
+Đề tài đặt câu hỏi: liệu một mô hình học máy nhẹ có thể chọn thuật toán tìm đường nhanh nhất cho từng truy vấn, và lợi ích đó có bền không. Câu trả lời, dựa trên 20.000 truy vấn và bốn đồ thị từ 24.576 đến 297.114 đỉnh, là **có, nhưng có điều kiện**.
 
-1. **Bộ benchmark tái lập** cho Dijkstra, A*, Bidirectional trên Đà Nẵng (24.576 đỉnh) và Hà Nội (50.909 đỉnh), 1.000 truy vấn/thành phố, 11 lần đo/truy vấn, kiểm tra chéo khoảng cách tuyệt đối giữa ba thuật toán (0 sai lệch). Nhãn có độ ổn định 92–93% qua kiểm tra chia đôi.
-2. **Mô hình chọn thuật toán** đạt speedup 1,123× (Đà Nẵng) và 1,166× (Hà Nội) so với thuật toán cố định tốt nhất, tương đương 50–55% khoảng cách tới oracle; đặc trưng landmark là nhóm tín hiệu mạnh nhất.
-3. **Đánh giá chuyển giao** cho thấy mô hình vẫn vượt baseline khi sang thành phố khác (1,118× và 1,073×), nhưng mức chuyển giao phụ thuộc vào độ đa dạng của tập huấn luyện; kèm cơ chế selective prediction với đường cong risk–coverage và phân tích chi phí suy luận (40 µs với ONNX).
+**Kết quả chính.**
 
-Hạn chế lớn nhất là quy mô đồ thị nhỏ khiến lợi ích tuyệt đối thấp, và portfolio chỉ có ba thuật toán. Hướng phát triển tự nhiên là mở rộng portfolio (ALT/CH), dùng trọng số thời gian, và áp dụng cho workload nhóm như tìm điểm hẹn.
+1. **Bộ benchmark tái lập** cho ba thuật toán trên bốn đồ thị OSM Việt Nam, 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout mỗi đồ thị, 11 lần đo, 0 sai lệch khoảng cách trên 20.000 truy vấn.
+2. **Mô hình chọn thuật toán** (MLP 64–32, 38 đặc trưng) đạt net speedup **1,089×** ở 116k và **1,066×** ở 297k trên tập holdout độc lập, tương ứng giảm **8,2%** và **6,2%** tổng thời gian, cải thiện p95 **12,3%** và **9,2%**, khai thác **42%** và **54%** headroom oracle.
+3. **Ở quy mô nhỏ, bộ chọn hoà** (0,991× và 1,005×), không có lãi – và báo cáo nói thẳng điều đó.
+4. **Cổng quyết định 10 km** là cơ chế then chốt: nó giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn giữ phần lớn lợi ích ở đuôi.
+5. **Chuyển giao thất bại** (0,82–0,96×), nên mô hình phải huấn luyện theo từng đồ thị; đóng góp có thể chuyển giao là quy trình, không phải trọng số.
+6. **ALT nhanh hơn 5,1×** nhưng làm headroom sụp từ 19,3% xuống 0,4% – bằng chứng định lượng rằng giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio.
+
+**Bài học phương pháp.** Ba lỗi đã được sửa trong quá trình làm và đều đáng ghi lại: (i) trung bình tỉ số không phải thước đo chi phí hệ thống; (ii) cận dưới landmark một chiều sai trên đồ thị có hướng; (iii) chọn baseline theo "thắng nhiều truy vấn" khác với chọn theo tổng thời gian, và hai lựa chọn này dẫn tới kết luận khác nhau. Mỗi lỗi đều được phát hiện bằng kiểm chứng độc lập chứ không bằng cảm nhận.
+
+**Giá trị thực tiễn.** Với một hệ thống định tuyến, kết quả cho một quy tắc ra quyết định: đo thời gian truy vấn trung bình và headroom trước; nếu truy vấn dưới ~1 ms, đừng cài bộ chọn học máy; nếu trên ~2 ms và headroom lớn, bộ chọn có lãi và nên dùng cổng theo chi phí để bảo vệ median. Quy tắc này không phụ thuộc vào thành phố cụ thể.
 
 ---
 
@@ -496,29 +558,48 @@ Hạn chế lớn nhất là quy mô đồ thị nhỏ khiến lợi ích tuyệ
 routepick/
 ├─ pipeline/     build_graph.py, generate_queries.py, extract_features.py,
 │               features.py, export_web_geojson.py, build_db.py
-├─ benchmark/    src/{graph,algorithms,main}.cpp – CLI C++17 (bench/verify/landmarks/solve/nearest)
+├─ benchmark/    src/{graph,algorithms,main}.cpp – CLI C++17
+│                modes: bench, verify, landmarks, solve, nearest
 ├─ ml/           train.py, evaluate.py, selective.py, ablation.py, policy.py
 ├─ api/          main.py, schemas.py – FastAPI
 ├─ web/          React + MapLibre, bản đồ offline từ GeoJSON
-├─ scripts/      build_bench.ps1, make_figures.py, export_onnx.py, measure_overhead.py
-└─ data/         raw/ (PBF), processed/ (graph, queries, features), benchmarks/ (runs)
+├─ scripts/      build_bench.ps1, deploy_models.py, final_tables.py,
+│                holdout_eval.py, hybrid_sweep.py, scaling_figure.py
+└─ data/         raw/ (PBF), processed/ (graph, queries, features)
+                 benchmarks/ (runs)
 ```
 
 Toàn bộ pipeline chạy lại được từ đầu:
 
-```powershell
-python pipeline/build_graph.py --pbf data/raw/vietnam-latest.osm.pbf --city da_nang `
-  --bbox 107.90,15.95,108.35,16.15 --out-dir data/processed
-python pipeline/generate_queries.py --city da_nang --out data/processed/da_nang_queries.csv --n 1000
+```text
+# 1. graph
+python pipeline/build_graph.py --pbf data/raw/vietnam-latest.osm.pbf `
+  --city da_nang --bbox 107.90,15.95,108.35,16.15 --out-dir data/processed
+
+# 2. training queries, then the independent holdout set
+python pipeline/generate_queries.py --city da_nang --n 3000 `
+  --out data/processed/da_nang_queries_3k.csv
+python pipeline/generate_queries.py --city da_nang --n 2000 --seed 2027 `
+  --out data/processed/da_nang_holdout_queries.csv
+
+# 3. benchmark (11 repeats, median, rotated order)
 .\scripts\build_bench.ps1
 .\benchmark\build\routepick_bench.exe bench --city da_nang `
-  --queries data/processed/da_nang_queries.csv --out data/benchmarks/da_nang_runs.csv --repeat 11
-.\benchmark\build\routepick_bench.exe landmarks --city da_nang --k 8 --out data/processed/da_nang_landmarks.csv
+  --queries data/processed/da_nang_queries_3k.csv `
+  --out data/benchmarks/da_nang_runs_3k.csv --repeat 11
+.\benchmark\build\routepick_bench.exe landmarks --city da_nang --k 16 `
+  --out data/processed/da_nang_landmarks.csv
+
+# 4. features, model, ONNX, frozen policy
 python pipeline/extract_features.py --city da_nang `
-  --queries data/processed/da_nang_queries.csv --runs data/benchmarks/da_nang_runs.csv `
-  --out data/processed/da_nang_features.csv
-python ml/train.py --features data/processed/da_nang_features.csv --out-dir ml/models/da_nang
-python scripts/export_onnx.py --city da_nang
+  --queries data/processed/da_nang_queries_3k.csv `
+  --runs data/benchmarks/da_nang_runs_3k.csv `
+  --out data/processed/da_nang_features_3k.csv
+python scripts/deploy_models.py
+python scripts/final_tables.py
+python scripts/holdout_eval.py
+
+# 5. serve
 uvicorn api.main:app --port 8000
 cd web; npm run dev
 ```
@@ -532,7 +613,8 @@ cd web; npm run dev
 | Cấu trúc | `nb_deg_src`, `nb_deg_dst` | bậc trung bình của lân cận |
 | Cấu trúc | `edge_len_src`, `edge_len_dst` | độ dài cạnh trung bình quanh đỉnh |
 | Cấu trúc | `hops_estimate` | khoảng cách chim bay / độ dài cạnh trung bình |
-| Landmark | `lb_0` … `lb_7` | $\lvert d(L_k,s)-d(L_k,t)\rvert$ cho 8 landmark |
+| Landmark | `lm_1` … `lm_16` | $\max\big(d(L_k,t)-d(L_k,s),\ d(s,L_k)-d(t,L_k),\ 0\big)$, sắp giảm dần |
+| Landmark (tổng hợp) | `lb_max`, `lb_mean`, `lb_std`, `lb_over_euclid`, `euclid_over_lb`, `lb_hops` | thống kê bất biến hoán vị |
 | Landmark | `lb_max`, `lb_mean`, `lb_std` | thống kê cận dưới |
 | Landmark | `lb_over_euclid`, `euclid_over_lb`, `lb_hops` | độ sát của cận dưới so với khoảng cách chim bay / số chặng |
 
