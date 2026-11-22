@@ -325,16 +325,19 @@ export default function App() {
         </div>
         <div className="meta-item">Mô hình <b>{row?.best_model ?? '—'}</b></div>
         <div className="meta-item">
-          Accuracy <b>{row ? `${(row.accuracy * 100).toFixed(1)}%` : '—'}</b>
+          Net speedup (holdout) <b>{row?.net_speedup ? `${row.net_speedup.toFixed(3)}×` : '—'}</b>
         </div>
         <div className="meta-item">
-          Speedup <b>{row ? `${row.speedup_vs_best_fixed.toFixed(3)}×` : '—'}</b>
+          Tổng thời gian <b>{row?.time_reduction_pct != null ? `${row.time_reduction_pct.toFixed(1)}%` : '—'}</b>
         </div>
         <div className="meta-item">
-          Regret <b>{row ? `${(row.regret * 100).toFixed(1)}%` : '—'}</b>
+          p95 <b>{row?.p95_delta_pct != null ? `${row.p95_delta_pct.toFixed(1)}%` : '—'}</b>
         </div>
         <div className="meta-item">
-          Oracle <b>{row ? `${row.oracle_speedup.toFixed(3)}×` : '—'}</b>
+          Oracle <b>{row?.oracle ? `${row.oracle.toFixed(3)}×` : '—'}</b>
+        </div>
+        <div className="meta-item">
+          Cổng <b>{row?.gate_km ? `${row.gate_km} km` : '—'}</b>
         </div>
       </div>
 
@@ -405,20 +408,25 @@ export default function App() {
             <section className="section">
               <div className="section-head">
                 <span className="section-num">03</span>
-                <h2 className="section-title">Quyết định của mô hình</h2>
-                <span className="section-note">τ = {result.model.threshold}</span>
+                <h2 className="section-title">Quyết định</h2>
+                <span className="section-note">
+                  {result.model.gated ? 'dưới cổng' : `cổng ${result.model.threshold} km`}
+                </span>
               </div>
 
               <div className="decision-head">
                 <span className="decision-algo">{ALGO_LABEL[applied] || applied}</span>
-                <span className="confidence">{(result.model.confidence * 100).toFixed(1)}%</span>
+                <span className="confidence">
+                  {result.model.gated ? `${result.model.decision_us} µs` : `${(result.model.confidence * 100).toFixed(1)}%`}
+                </span>
               </div>
               <p className="decision-verdict">
-                Dự đoán: {ALGO_LABEL[predicted] || predicted}
-                {result.model.fallback ? ' · áp dụng fallback' : ' · đủ tự tin để chạy'}
+                {result.model.gated
+                  ? `Truy vấn dưới ${result.model.threshold} km: dùng thuật toán cố định tốt nhất, không gọi model.`
+                  : `MLP dự đoán ${ALGO_LABEL[predicted] || predicted} · chi phí quyết định ~${result.model.decision_us} µs.`}
               </p>
 
-              {Object.entries(result.model.probabilities).map(([k, v]) => (
+              {!result.model.gated && Object.entries(result.model.probabilities).map(([k, v]) => (
                 <div className="prob" key={k}>
                   <span className="prob-label">{ALGO_LABEL[k] || k}</span>
                   <div className="prob-track">
@@ -428,14 +436,7 @@ export default function App() {
                 </div>
               ))}
 
-              {result.model.fallback ? (
-                <div className="warn">{result.note}</div>
-              ) : (
-                <p className="note">
-                  {result.note} Ngưỡng tin cậy τ = {result.model.threshold}: dưới ngưỡng này mô hình
-                  từ chối quyết định và quay về thuật toán fallback.
-                </p>
-              )}
+              <p className="note">{result.note}</p>
             </section>
           )}
 

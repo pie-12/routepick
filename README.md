@@ -8,18 +8,24 @@ của mô hình. Sản phẩm là một nền tảng benchmark + demo, không ph
 
 ## Kết quả hiện tại
 
-| | Đà Nẵng | Hà Nội |
-|---|---:|---:|
-| Đỉnh / cạnh | 24.576 / 64.210 | 50.909 / 124.787 |
-| Truy vấn benchmark | 1.000 (11 lần đo mỗi truy vấn) | 1.000 |
-| Runtime trung vị (Dijkstra / A* / Bidirectional) | 0,98 / 0,58 / 0,67 ms | 1,33 / 0,75 / 0,75 ms |
-| **Speedup của mô hình so với thuật toán cố định tốt nhất** | **1,123×** | **1,166×** |
-| Oracle (cận trên) | 1,244× | 1,266× |
-| Cross-city (train thành phố kia) | 1,073× | 1,118× |
-| Chi phí suy luận (ONNX, 1 dòng) | 39,8 µs | 41,6 µs |
+Bảng dưới là **tập holdout độc lập 2.000 truy vấn/dataset** (seed 2027), đo ở phiên riêng, với
+pipeline đóng băng trong `docs/PIPELINE_FREEZE.md` **trước khi** sinh truy vấn: MLP 64–32 export
+ONNX, chi phí quyết định **51 µs**, cổng 10 km (dưới ngưỡng thì dùng thuật toán cố định, không gọi
+model). Quy ước % là **thời gian giảm**.
 
-Kiểm chứng: ba thuật toán cho cùng khoảng cách trên toàn bộ 2.000 truy vấn (0 sai lệch);
-nhãn ổn định 92–93% khi chia đôi số lần đo.
+| Dataset | Đỉnh | Cố định tốt nhất | Net speedup | Tổng giảm | Median | p95 | Oracle |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Đà Nẵng | 24.576 | Bidirectional | 0,991 | −0,9% | +0,5% | −2,9% | 1,104 |
+| Hà Nội | 50.909 | Bidirectional | 1,005 | +0,5% | +3,0% | −2,2% | 1,104 |
+| Hà Nội mở rộng | 116.073 | A* | **1,089** | **+8,2%** | −0,4% | **+12,3%** | 1,211 |
+| Bắc Bộ | 297.114 | A* | **1,066** | **+6,2%** | −0,1% | **+9,2%** | 1,122 |
+
+- Lợi ích chỉ xuất hiện khi truy vấn đủ đắt; ở hai đồ thị nhỏ bộ chọn hoà (0,99–1,005).
+- Cross-validation 3.000 truy vấn lệch holdout ≤ 0,016 ở cả bốn dataset.
+- **ALT (phụ lục)**: ở 116k nhanh 5,1× so với A* và thắng 97,6% truy vấn; khi thêm ALT, headroom
+  của bài toán chọn sụp từ 19,3% xuống **0,4%** — giá trị của selection tỉ lệ với độ đa dạng portfolio.
+- Kiểm chứng: ba thuật toán cho cùng khoảng cách trên **20.000 truy vấn** (0 sai lệch);
+  `r = length/haversine` nhỏ nhất 0,9994 trên mọi cạnh của cả bốn đồ thị.
 
 ## Trạng thái
 

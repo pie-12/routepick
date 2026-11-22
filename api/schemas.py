@@ -27,6 +27,8 @@ class ModelChoice(BaseModel):
     threshold: float | None = None
     fallback: bool = False
     applied_algorithm: str | None = None
+    gated: bool = False
+    decision_us: float | None = None
 
 
 class PointInPath(BaseModel):

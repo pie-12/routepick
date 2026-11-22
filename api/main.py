@@ -47,6 +47,7 @@ BENCH_EXE = ROOT / "benchmark" / "build" / "routepick_bench.exe"
 DB_PATH = ROOT / "data" / "routepick.db"
 
 CITY_LABELS = {"da_nang": "Đà Nẵng", "ha_noi": "Hà Nội"}
+ALGOS = ("dijkstra", "astar", "bidir")
 DEFAULT_TAU = 0.40
 
 app = FastAPI(title="RoutePick API", version="1.0.0",
@@ -118,6 +119,14 @@ def selector(city: str):
             pass
 
     return SklearnSelector(joblib.load(model_path), feats)
+
+
+@lru_cache(maxsize=4)
+def deploy_config(city: str) -> dict:
+    path = MODELS / city / "deploy.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"gate_km": 10.0, "overhead_us": 51.0, "best_fixed": "bidir", "model": "mlp"}
 
 
 @lru_cache(maxsize=4)
@@ -300,14 +309,31 @@ def query(req: QueryRequest) -> QueryResponse:
     missing = [f for f in feats if f not in row.columns]
     if missing:
         raise HTTPException(status_code=500, detail=f"feature mismatch: missing {missing}")
-    X = row[feats].astype(float).fillna(0.0)
-    proba = sel.predict_proba(X)[0]
-    classes = list(sel.classes_)
-    pick = classes[int(np.argmax(proba))]
-    confidence = float(np.max(proba))
 
-    fallback = confidence < tau
-    chosen = "dijkstra" if fallback else pick
+    cfg = deploy_config(req.city)
+    gate_km = float(cfg.get("gate_km", 10.0))
+    euclidean_m = float(row["euclidean_m"].iloc[0])
+    gated = euclidean_m / 1000.0 < gate_km
+
+    if gated:
+        # Frozen policy: below the gate run the best fixed algorithm and do not
+        # pay the 51 us decision cost at all.
+        proba = np.zeros(len(ALGOS))
+        classes = list(ALGOS)
+        pick = cfg.get("best_fixed", "bidir")
+        confidence = 1.0
+        chosen = pick
+        decision_us = 3.0  # feature extraction only
+    else:
+        X = row[feats].astype(float).fillna(0.0)
+        proba = sel.predict_proba(X)[0]
+        classes = list(sel.classes_)
+        pick = classes[int(np.argmax(proba))]
+        confidence = float(np.max(proba))
+        chosen = pick
+        decision_us = float(cfg.get("overhead_us", 51.0))
+
+    fallback = False
     chosen_res = by_name.get(chosen) or results[0]
 
     live_best = min(results, key=lambda r: r["runtime_ms"])
@@ -340,16 +366,20 @@ def query(req: QueryRequest) -> QueryResponse:
             algorithm=pick,
             confidence=confidence,
             probabilities={c: float(p) for c, p in zip(classes, proba)},
-            threshold=tau,
-            fallback=fallback,
+            threshold=gate_km,
+            fallback=False,
             applied_algorithm=chosen,
+            gated=gated,
+            decision_us=decision_us,
         ),
         path=[PointInPath(lat=p["lat"], lon=p["lon"], node=int(p["node"])) for p in chosen_res.get("path", [])],
         speedup_vs_live_best=speedup_vs_live_best,
         note=(
-            f"Mô hình không đủ tự tin ({confidence:.2f} < {tau:.2f}); fallback về {chosen}."
-            if fallback
-            else "Mô hình đủ tự tin, dùng thuật toán nó chọn."
+            f"Truy vấn {euclidean_m/1000:.2f} km < cổng {gate_km:.0f} km: không gọi model, "
+            f"dùng thuật toán cố định tốt nhất ({chosen}), chi phí quyết định ~3 µs."
+            if gated
+            else f"Truy vấn {euclidean_m/1000:.2f} km ≥ cổng {gate_km:.0f} km: gọi model "
+                 f"({pick}, {confidence:.2f}), chi phí quyết định ~{decision_us:.0f} µs."
         ),
     )
 
@@ -374,33 +404,37 @@ def history(limit: int = 20) -> list[dict]:
 
 @app.get("/benchmark/summary", response_model=BenchmarkSummary)
 def benchmark_summary() -> BenchmarkSummary:
-    cities_out = []
-    for city in CITY_LABELS:
-        metrics_path = MODELS / city / "metrics.json"
+    """Holdout numbers of the frozen pipeline (single source: docs/results)."""
+    holdout_path = ROOT / "docs" / "results" / "holdout_results.json"
+    rows_by_name = {}
+    if holdout_path.exists():
+        payload = json.loads(holdout_path.read_text(encoding="utf-8"))
+        rows_by_name = {r["dataset"]: r for r in payload.get("rows", [])}
+
+    name_map = {"da_nang": "Da Nang", "ha_noi": "Ha Noi"}
+    out = []
+    for city, label in CITY_LABELS.items():
         stats_path = PROCESSED / f"{city}_graph.json"
-        if not metrics_path.exists() or not stats_path.exists():
+        if not stats_path.exists():
             continue
-        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
         stats = json.loads(stats_path.read_text(encoding="utf-8"))
-        best_model = (MODELS / city / "best_model.txt").read_text(encoding="utf-8").strip()
-        best = metrics.get(best_model, {})
-        baselines = metrics.get("baselines", {})
-        cities_out.append(
-            {
-                "city": city,
-                "label": CITY_LABELS[city],
-                "nodes": stats.get("nodes"),
-                "edges": stats.get("edges_directed"),
-                "best_model": best_model,
-                "accuracy": best.get("accuracy"),
-                "macro_f1": best.get("macro_f1"),
-                "speedup_vs_best_fixed": best.get("mean_speedup_vs_best_fixed"),
-                "regret": best.get("mean_regret"),
-                "win_rate": best.get("win_rate_vs_best_fixed"),
-                "oracle_speedup": best.get("oracle_speedup_vs_best_fixed"),
-                "always_dijkstra": baselines.get("always_dijkstra", {}),
-                "always_astar": baselines.get("always_astar", {}),
-                "always_bidir": baselines.get("always_bidir", {}),
-            }
-        )
-    return BenchmarkSummary(status="ok", cities=cities_out)
+        r = rows_by_name.get(name_map[city], {})
+        g = r.get("gated", {})
+        out.append({
+            "city": city,
+            "label": label,
+            "nodes": stats.get("nodes"),
+            "edges": stats.get("edges_directed"),
+            "best_model": "MLP + cổng 10 km",
+            "gate_km": r.get("gate_km", 10.0),
+            "coverage_pct": r.get("coverage_pct"),
+            "net_speedup": g.get("net_speedup"),
+            "ci": g.get("ci"),
+            "time_reduction_pct": g.get("time_reduction_pct"),
+            "median_delta_pct": g.get("median_delta_pct"),
+            "p95_delta_pct": g.get("p95_delta_pct"),
+            "oracle": r.get("oracle"),
+            "baseline": r.get("baseline"),
+            "source": "holdout 2,000 queries",
+        })
+    return BenchmarkSummary(status="ok", cities=out)
