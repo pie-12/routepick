@@ -14,6 +14,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <functional>
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
@@ -96,15 +97,18 @@ double now_ms() {
 
 struct AlgoSpec {
     std::string name;
-    PathResult (*fn)(const Graph&, int, int, bool);
+    std::function<PathResult(const Graph&, int, int, bool)> fn;
 };
 
-std::vector<AlgoSpec> parse_algos(const std::string& csv) {
+std::vector<AlgoSpec> parse_algos(const std::string& csv, const Landmarks* lm) {
     std::vector<AlgoSpec> all = {
-        {"dijkstra", &dijkstra},
-        {"astar", &astar},
-        {"bidir", &bidirectional_dijkstra},
+        {"dijkstra", [](const Graph& g, int s, int t, bool p) { return dijkstra(g, s, t, p); }},
+        {"astar", [](const Graph& g, int s, int t, bool p) { return astar(g, s, t, p); }},
+        {"bidir", [](const Graph& g, int s, int t, bool p) { return bidirectional_dijkstra(g, s, t, p); }},
     };
+    if (lm != nullptr) {
+        all.push_back({"alt", [lm](const Graph& g, int s, int t, bool p) { return alt(g, s, t, *lm, p); }});
+    }
     if (csv.empty() || csv == "all") return all;
     std::vector<AlgoSpec> out;
     std::stringstream ss(csv);
@@ -124,10 +128,15 @@ int cmd_bench(const Args& args) {
     const std::string queries_path = args.get("queries");
     const std::string out_path = args.get("out", "data/benchmarks/runs.csv");
     const int repeat = std::max(1, args.get_int("repeat", 5));
-    const auto algos = parse_algos(args.get("algos", "all"));
-
     auto t0 = now_ms();
     const Graph g = load_graph(dir, city);
+    Landmarks lm;
+    const Landmarks* lmp = nullptr;
+    if (args.has("landmarks")) {
+        lm = load_landmarks(args.get("landmarks"), g.n);
+        lmp = &lm;
+    }
+    const auto algos = parse_algos(args.get("algos", "all"), lmp);
     std::cerr << "[bench] graph " << city << ": n=" << g.n << " load=" << (now_ms() - t0) << " ms\n";
 
     const auto queries = load_queries(queries_path);
@@ -168,6 +177,12 @@ int cmd_verify(const Args& args) {
     const auto queries = load_queries(args.get("queries"));
     const int limit = args.get_int("limit", -1);
     const Graph g = load_graph(dir, city);
+    Landmarks lm;
+    const Landmarks* lmp = nullptr;
+    if (args.has("landmarks")) {
+        lm = load_landmarks(args.get("landmarks"), g.n);
+        lmp = &lm;
+    }
 
     int checked = 0;
     int bad = 0;
@@ -177,13 +192,16 @@ int cmd_verify(const Args& args) {
         const PathResult d = dijkstra(g, q.source, q.target, false);
         const PathResult a = astar(g, q.source, q.target, false);
         const PathResult b = bidirectional_dijkstra(g, q.source, q.target, false);
+        PathResult alt_res;
+        if (lmp != nullptr) alt_res = alt(g, q.source, q.target, *lmp, false);
         ++checked;
         if (d.distance < 0) ++unreachable;
         const double tol = 1e-6;
-        if (std::fabs(d.distance - a.distance) > tol || std::fabs(d.distance - b.distance) > tol) {
+        const bool alt_bad = lmp != nullptr && std::fabs(d.distance - alt_res.distance) > tol;
+        if (std::fabs(d.distance - a.distance) > tol || std::fabs(d.distance - b.distance) > tol || alt_bad) {
             ++bad;
-            std::printf("MISMATCH query=%d dist=%.6f astar=%.6f bidir=%.6f\n", q.id, d.distance, a.distance,
-                        b.distance);
+            std::printf("MISMATCH query=%d dist=%.6f astar=%.6f bidir=%.6f alt=%.6f\n", q.id, d.distance,
+                        a.distance, b.distance, alt_res.distance);
         }
     }
     std::printf("verify: checked=%d mismatches=%d unreachable=%d\n", checked, bad, unreachable);
@@ -277,7 +295,7 @@ int cmd_solve(const Args& args) {
     const int repeat = std::max(1, args.get_int("repeat", 3));
     const Graph g = load_graph(dir, city);
 
-    const std::vector<AlgoSpec> algos = parse_algos("all");
+    const std::vector<AlgoSpec> algos = parse_algos("all", nullptr);
     std::printf("{\"city\": \"%s\", \"source\": %d, \"target\": %d, \"results\": [", json_escape(city).c_str(),
                 s, t);
     for (size_t i = 0; i < algos.size(); ++i) {

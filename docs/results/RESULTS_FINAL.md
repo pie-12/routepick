@@ -1,78 +1,85 @@
-# KẾT QUẢ CUỐI — RoutePick (23/11/2026, sau phản biện vòng 2)
+# KẾT QUẢ CUỐI — RoutePick (23/11/2026)
 
-File này là **nguồn số liệu duy nhất**. Mọi con số 1,123× / 1,166× / 1,130× của các bản trước
-đều đã bị loại. Quy ước: **% là thời gian giảm** (1 − 1/speedup), dương = nhanh hơn.
+**Nguồn số liệu duy nhất.** Bảng chính lấy từ **tập holdout độc lập 2.000 truy vấn/dataset**
+(seed 2027), đo ở phiên riêng, cấu hình đóng băng trong `docs/PIPELINE_FREEZE.md` **trước khi**
+sinh truy vấn. Số cross-validation (3.000 truy vấn, seed 42) chỉ dùng để đối chiếu.
+Quy ước: **% là thời gian giảm** (1 − 1/speedup), dương = nhanh hơn.
 
-## 1. Giao thức chốt
+## 1. Cấu hình đóng băng
 
-- **Một pipeline duy nhất cho mọi quy mô**: MLP 64–32 (chuẩn hoá đặc trưng), export ONNX,
-  + luật hybrid: truy vấn ngắn thì dùng luật cố định, không gọi model.
-- **Chi phí quyết định đo thật**: ONNX single-row 48,1 µs (MLP), 43,7 µs (RF 400), 31,9 µs (RF 100),
-  28,2 µs (RF 50), 29,1 µs (logistic) + 3 µs trích đặc trưng. Dùng **51 µs** cho MLP.
-- 3.000 truy vấn/dataset, 11 lần đo, median, thứ tự xoay vòng; 38 đặc trưng; 16 landmark
-  hai chiều (cận dưới hợp lệ, `max(lb/d) = 1,0000`).
-- Baseline = thuật toán cố định có **tổng thời gian nhỏ nhất** trên chính dataset đó.
-- Đánh giá 5-fold, dự đoán ngoài fold; CI bootstrap theo cặp (2.000 lần).
+- **Model**: MLP 64–32, 38 đặc trưng, export ONNX; chi phí quyết định **51 µs**
+  (3 µs trích đặc trưng + 48,1 µs ONNX, đo trung vị 7 vòng × 300 lần).
+- **Cổng theo chi phí**: chỉ gọi model khi khoảng cách chim bay **≥ 10 km**; dưới ngưỡng đó chạy
+  luôn thuật toán cố định tốt nhất của dataset. Ngưỡng cố định cho mọi dataset, trùng tầng "xa"
+  của thiết kế 30/40/30.
+- **Baseline**: thuật toán cố định có tổng thời gian nhỏ nhất **trên tập huấn luyện** (không dùng
+  holdout để chọn), rồi áp lên holdout.
+- Benchmark: 1 warm-up + 11 lần đo, median, thứ tự xoay vòng; C++17 CSR.
 
-## 2. Bảng chính
+## 2. Kết quả holdout (một lần, không tune lại)
 
-| Dataset | Đỉnh | Cố định tốt nhất | Coverage | Net speedup | Tổng giảm | Median | p95 | Oracle | Ăn oracle |
-|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| Đà Nẵng | 24.576 | Bidirectional | 93% | 0,928 | −7,7% | −3,6% | −4,0% | 1,095 | âm |
-| Hà Nội | 50.909 | Bidirectional | 94% | 0,973 | −2,8% | −7,2% | −1,9% | 1,108 | âm |
-| Hà Nội mở rộng | 116.073 | **A\*** | 94% | **1,107** | **+9,7%** | −9,5% | **+16,4%** | 1,193 | **55%** |
-| Bắc Bộ | 297.114 | A\* | 98% | **1,057** | **+5,4%** | −2,7% | **+9,5%** | 1,109 | 52% |
+| Dataset | n | Baseline | Coverage | Net speedup | CI 95% | Tổng giảm | Median | p95 | Oracle | Gap |
+|---|---:|---|---:|---:|---|---:|---:|---:|---:|---:|
+| Đà Nẵng (24k) | 2.000 | Bidirectional | 30% | 0,991 | [0,984; 0,999] | −0,9% | **+0,5%** | −2,9% | 1,104 | âm |
+| Hà Nội (51k) | 2.000 | Bidirectional | 30% | 1,005 | [0,996; 1,014] | +0,5% | **+3,0%** | −2,2% | 1,104 | 5% |
+| **Hà Nội mở rộng (116k)** | 2.000 | **A\*** | 30% | **1,089** | **[1,063; 1,115]** | **+8,2%** | **−0,4%** | **+12,3%** | 1,211 | **42%** |
+| **Bắc Bộ (297k)** | 2.000 | A\* | 49% | **1,066** | **[1,046; 1,087]** | **+6,2%** | **−0,1%** | **+9,2%** | 1,122 | **54%** |
 
-**Chế độ chỉ định tuyến cho truy vấn dài (bỏ qua model khi < 10 km)** — cùng model, cùng dữ liệu:
+**Theo tầng khoảng cách (bản gated):** tầng gần và trung bình cho net đúng 1,000 (không gọi model,
+không mất gì); toàn bộ lợi ích nằm ở tầng xa:
+Đà Nẵng 0,987 · Hà Nội 1,007 · **116k 1,110 (+9,9%)** · **297k 1,073 (+6,8%)**.
 
-| Dataset | Coverage | Net speedup | Tổng giảm | Median | p95 |
-|---|---:|---:|---:|---:|---:|
-| Đà Nẵng | 30% | 0,975 | −2,5% | **+1,2%** | −3,9% |
-| Hà Nội | 30% | 1,003 | +0,3% | **+0,2%** | −1,9% |
-| Hà Nội mở rộng | 30% | 1,099 | +9,0% | **−0,7%** | +14,6% |
-| Bắc Bộ | 49% | 1,056 | +5,3% | **−0,9%** | +9,5% |
+## 3. Đối chiếu CV và holdout
 
-Hình: `docs/figures/scaling.png`. Bảng máy đọc: `docs/results/scaling_summary.md`,
-`docs/results/hybrid_sweep.json`.
+| Dataset | CV (3.000, seed 42) | Holdout (2.000, seed 2027) | Lệch |
+|---|---:|---:|---:|
+| Đà Nẵng | 0,975 | 0,991 | +0,016 |
+| Hà Nội | 1,003 | 1,005 | +0,002 |
+| Hà Nội mở rộng | 1,099 | 1,089 | −0,010 |
+| Bắc Bộ | 1,056 | 1,066 | +0,010 |
 
-## 3. Bốn kết luận có số
+Mọi lệch ≤ 0,016, dưới ngưỡng 0,02 đặt trước → **không có dấu hiệu selection bias trên CV**.
 
-1. **Bộ chọn chỉ có lãi khi truy vấn đủ đắt.** Ở 24k–51k đỉnh (truy vấn ~1 ms), 51 µs chi phí
-   quyết định ăn hết phần lợi: net 0,93–0,97. Ở 116k (mean 2,8 ms) net **1,107**; ở 297k
-   (mean ~10 ms) net **1,057**.
-2. **Không đơn điệu theo số đỉnh, mà theo "headroom × độ đắt truy vấn".** Oracle ở 116k là 1,193
-   nhưng ở 297k chỉ 1,109 — vì mạng liên tỉnh dài và A* đã gần tối ưu, ít đất cho việc chọn.
-   Bộ chọn ăn 52–55% headroom ở cả hai mốc lớn.
-3. **Lợi ích nằm ở đuôi, không ở truy vấn điển hình.** Ở 116k, p95 nhanh hơn **16,4%** trong khi
-   median chậm hơn 9,5% — đúng bằng 51 µs chi phí quyết định trên truy vấn ~0,7 ms.
-   Chuyển sang chế độ chỉ định tuyến > 10 km: vẫn giữ +9,0% tổng và +14,6% p95, median gần như
-   trung tính (−0,7%).
-4. **Một pipeline cho mọi quy mô.** MLP tốt hơn RF ở 116k (1,107 vs 1,079) và 297k (1,057 vs 1,027);
-   RF nhỉnh hơn ở 24k (0,954 vs 0,928). Không chọn mô hình theo dataset sau khi xem kết quả —
-   MLP là mô hình triển khai, RF là đối chứng.
+## 4. Bốn kết luận
 
-## 4. Vì sao con số cũ sai
+1. **Chỉ có lãi khi truy vấn đủ đắt.** 24k–51k đỉnh: 0,99–1,005, tức hoà (không mất, không được).
+   116k: **+8,2%**; 297k: **+6,2%** (đã trừ 51 µs cho mỗi lần gọi model).
+2. **Cổng 10 km xoá cái giá của việc quyết định.** Bản ungated ở 116k cho net 1,107 nhưng median
+   chậm 9,5%; bản gated còn 1,089 mà median chỉ −0,4% và p95 vẫn +12,3%.
+3. **Lợi ích nằm ở đuôi.** Ở 116k, tầng xa nhanh hơn 9,9%, p95 nhanh hơn 12,3%; truy vấn điển hình
+   gần như không đổi. Đây là đánh đổi đúng cho hệ thống định tuyến: không làm chậm ca phổ biến.
+4. **Headroom quyết định giá trị, không phải số đỉnh.** 116k có oracle 1,211 (nhiều đất), 297k chỉ
+   1,122 (A* đã gần tối ưu trên mạng liên tỉnh). Bộ chọn ăn 42% và 54% headroom.
 
-| | Cũ | Mới |
-|---|---|---|
-| Metric | trung bình tỉ số | tổng thời gian + median + p95, quy ước thời gian giảm |
-| Baseline | Bidirectional "thắng nhiều truy vấn" | thuật toán có tổng thời gian nhỏ nhất |
-| Chi phí suy luận | không trừ | 51 µs đo thật |
-| Landmark | `\|d(L,s)−d(L,t)\|` | cận dưới hai chiều, 16 điểm, sắp xếp bất biến hoán vị |
-| Mô hình | chọn theo dataset | một pipeline (MLP) cho mọi mốc |
+## 5. ALT — phụ lục (đã đo, không vào portfolio chính)
 
-## 5. Kiểm chứng trọng số (admissible)
+Ở 116k, thêm ALT vào portfolio:
 
-Trên mọi cạnh của cả bốn đồ thị: `r = length / haversine` có **r_min = 0,9994–0,9997**
-(22% số cạnh lệch dưới 0,06%, do `length` của pyrosm tính trên ellipsoid còn heuristic tính trên
-cầu R = 6.371 km). `verify` cho **0 sai lệch khoảng cách** trên toàn bộ 12.000 truy vấn.
-Khi viết báo cáo phải nêu đúng: trọng số là `length` cộng dồn của pyrosm, r_min, và kết quả verify —
-**không** được nói "tính lại bằng haversine".
+| | Tổng thời gian | Ghi chú |
+|---|---:|---|
+| Dijkstra | 12.148 ms | |
+| A* | 8.011 ms | baseline cố định tốt nhất của portfolio 3 |
+| Bidirectional | 8.554 ms | |
+| **ALT** | **1.566 ms** | nhanh 5,1× so với A*, thắng 97,6% truy vấn |
 
-## 6. Việc còn lại
+- Oracle 3 thuật toán = 6.713 ms; oracle 4 thuật toán = 1.560 ms.
+- **Oracle 4 / luôn-ALT = 1,004** → headroom sụp từ 19,3% xuống **0,4%**.
+- Kết luận: *giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio*; một thuật toán
+  áp đảo (ALT với landmark 16 điểm, độ chặt 95%) làm bài toán chọn gần như biến mất.
+- Verify ALT: khớp khoảng cách 100% trên 1.000 truy vấn.
 
-- [ ] Tập holdout 2.000 truy vấn/dataset, seed khác, đo ở phiên riêng (đóng băng pipeline trước).
-- [ ] ALT phụ lục ở 116k (verify 100% khớp rồi mới đo; hộp thời gian).
-- [ ] Cập nhật demo: model MLP + ONNX, số trên dashboard lấy từ file kết quả này.
-- [ ] Viết lại chương 4 báo cáo + slide theo bảng trên.
-- [ ] Xoá AI4Life khỏi mọi tài liệu.
+## 6. Kiểm chứng trọng số
+
+`r = length/haversine` trên mọi cạnh của cả bốn đồ thị: **r_min = 0,9994–0,9997**; 22% số cạnh lệch
+dưới 0,06% (ellipsoid vs cầu R = 6.371 km). `verify` 0 sai lệch trên **12.000 truy vấn** (3.000 × 4)
+và 0 sai lệch trên **8.000 truy vấn holdout**. Báo cáo phải ghi đúng: trọng số là `length` cộng dồn
+của pyrosm, không phải "tính lại bằng haversine".
+
+## 7. Việc còn lại
+
+- [x] Đóng băng pipeline trước khi sinh holdout.
+- [x] Holdout 2.000/dataset, đo phiên riêng, chấm một lần.
+- [x] ALT phụ lục (verify + đo + so headroom).
+- [ ] Đồng bộ demo: MLP ONNX, cổng 10 km, 9 lần đo hiển thị median.
+- [ ] Viết lại chương 4 báo cáo + 3 slide kết quả theo bảng holdout.
+- [ ] Xoá AI4Life khỏi mọi tài liệu (đã xong ở hồ sơ; kiểm tra lần cuối trước khi nộp).

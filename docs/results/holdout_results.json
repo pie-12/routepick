@@ -1,0 +1,242 @@
+{
+  "gate_km": 10.0,
+  "overhead_ms": 0.051,
+  "rows": [
+    {
+      "dataset": "Da Nang",
+      "n": 2000,
+      "baseline": "bidir",
+      "gate_km": 10.0,
+      "gated": {
+        "net_speedup": 0.9914712637547296,
+        "ci": [
+          0.9839950410153382,
+          0.9986622265941926
+        ],
+        "time_reduction_pct": -0.8602101298399667,
+        "median_delta_pct": 0.45639366027714207,
+        "p95_delta_pct": -2.926551951677583,
+        "W_T_L": [
+          82,
+          1400,
+          518
+        ]
+      },
+      "ungated": {
+        "net_speedup": 0.9594169844452988,
+        "ci": [
+          0.9507299673499614,
+          0.9676592358775269
+        ],
+        "time_reduction_pct": -4.229966345463954,
+        "median_delta_pct": 2.771554227864879,
+        "p95_delta_pct": -2.926551951677583,
+        "W_T_L": [
+          239,
+          0,
+          1761
+        ]
+      },
+      "oracle": 1.1042462856602098,
+      "oracle_gap_captured_pct": -8.181333455917814,
+      "buckets": {
+        "near": {
+          "n": 600,
+          "net_speedup": 1.0,
+          "time_reduction_pct": 0.0,
+          "median_delta_pct": 0.0
+        },
+        "mid": {
+          "n": 800,
+          "net_speedup": 1.0,
+          "time_reduction_pct": 0.0,
+          "median_delta_pct": 0.0
+        },
+        "far": {
+          "n": 600,
+          "net_speedup": 0.9871913121746821,
+          "time_reduction_pct": -1.2974879000000161,
+          "median_delta_pct": -2.211938407294158
+        }
+      },
+      "coverage_pct": 30.0
+    },
+    {
+      "dataset": "Ha Noi",
+      "n": 2000,
+      "baseline": "bidir",
+      "gate_km": 10.0,
+      "gated": {
+        "net_speedup": 1.0049373232243,
+        "ci": [
+          0.995505942688584,
+          1.0143244947612016
+        ],
+        "time_reduction_pct": 0.4913065830273733,
+        "median_delta_pct": 3.009952261509823,
+        "p95_delta_pct": -2.2392172589523014,
+        "W_T_L": [
+          144,
+          1400,
+          456
+        ]
+      },
+      "ungated": {
+        "net_speedup": 0.9863279711339397,
+        "ci": [
+          0.976207905897619,
+          0.9961811085816208
+        ],
+        "time_reduction_pct": -1.3861544299856199,
+        "median_delta_pct": 0.2831944332065569,
+        "p95_delta_pct": -2.2392172589523014,
+        "W_T_L": [
+          337,
+          0,
+          1663
+        ]
+      },
+      "oracle": 1.1044519623999927,
+      "oracle_gap_captured_pct": 4.726884120561346,
+      "buckets": {
+        "near": {
+          "n": 600,
+          "net_speedup": 1.0,
+          "time_reduction_pct": 0.0,
+          "median_delta_pct": 0.0
+        },
+        "mid": {
+          "n": 800,
+          "net_speedup": 1.0,
+          "time_reduction_pct": 0.0,
+          "median_delta_pct": 0.0
+        },
+        "far": {
+          "n": 600,
+          "net_speedup": 1.006669566119073,
+          "time_reduction_pct": 0.6625377724277182,
+          "median_delta_pct": -0.6663058919028707
+        }
+      },
+      "coverage_pct": 30.0
+    },
+    {
+      "dataset": "Ha Noi extended",
+      "n": 2000,
+      "baseline": "astar",
+      "gate_km": 10.0,
+      "gated": {
+        "net_speedup": 1.0887790632290568,
+        "ci": [
+          1.0632625084032834,
+          1.1151571802950553
+        ],
+        "time_reduction_pct": 8.154001691193379,
+        "median_delta_pct": -0.3635372171226033,
+        "p95_delta_pct": 12.330133722800124,
+        "W_T_L": [
+          132,
+          1400,
+          468
+        ]
+      },
+      "ungated": {
+        "net_speedup": 1.0897849460693456,
+        "ci": [
+          1.06254538335186,
+          1.1175176787687269
+        ],
+        "time_reduction_pct": 8.238776502940636,
+        "median_delta_pct": -9.270199036626405,
+        "p95_delta_pct": 13.614181518509922,
+        "W_T_L": [
+          160,
+          0,
+          1840
+        ]
+      },
+      "oracle": 1.2111070236831178,
+      "oracle_gap_captured_pct": 42.05405470654478,
+      "buckets": {
+        "near": {
+          "n": 600,
+          "net_speedup": 1.0,
+          "time_reduction_pct": 0.0,
+          "median_delta_pct": 0.0
+        },
+        "mid": {
+          "n": 800,
+          "net_speedup": 1.0,
+          "time_reduction_pct": 0.0,
+          "median_delta_pct": 0.0
+        },
+        "far": {
+          "n": 600,
+          "net_speedup": 1.1101968711781196,
+          "time_reduction_pct": 9.925885582903938,
+          "median_delta_pct": -0.7303102625298266
+        }
+      },
+      "coverage_pct": 30.0
+    },
+    {
+      "dataset": "Northern Vietnam",
+      "n": 2000,
+      "baseline": "astar",
+      "gate_km": 10.0,
+      "gated": {
+        "net_speedup": 1.0660931362123287,
+        "ci": [
+          1.0463187532417126,
+          1.0867137685201957
+        ],
+        "time_reduction_pct": 6.199564931742064,
+        "median_delta_pct": -0.1346244685876249,
+        "p95_delta_pct": 9.210473812865509,
+        "W_T_L": [
+          132,
+          1023,
+          845
+        ]
+      },
+      "ungated": {
+        "net_speedup": 1.067572080083534,
+        "ci": [
+          1.047734557341243,
+          1.087929672540258
+        ],
+        "time_reduction_pct": 6.329509861127757,
+        "median_delta_pct": -2.409069437883805,
+        "p95_delta_pct": 9.210473812865509,
+        "W_T_L": [
+          159,
+          0,
+          1841
+        ]
+      },
+      "oracle": 1.1218599042080553,
+      "oracle_gap_captured_pct": 54.236983560635174,
+      "buckets": {
+        "near": {
+          "n": 208,
+          "net_speedup": 1.0,
+          "time_reduction_pct": 0.0,
+          "median_delta_pct": 0.0
+        },
+        "mid": {
+          "n": 815,
+          "net_speedup": 1.0,
+          "time_reduction_pct": 0.0,
+          "median_delta_pct": 0.0
+        },
+        "far": {
+          "n": 977,
+          "net_speedup": 1.0726429542107647,
+          "time_reduction_pct": 6.7723331352336436,
+          "median_delta_pct": -0.7372985849570909
+        }
+      },
+      "coverage_pct": 48.85
+    }
+  ]
+}

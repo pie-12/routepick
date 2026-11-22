@@ -1,0 +1,2440 @@
+- generic [ref=f13e1]:
+  - main [ref=f13e4]:
+    - button "Mở thanh bên" [ref=f13e2405] [cursor=pointer]:
+      - generic [ref=f13e2406]: side_nav_expand
+    - generic [ref=f13e12]:
+      - navigation "Điều hướng bên" [ref=f13e13]:
+        - generic [ref=f13e16]:
+          - generic [ref=f13e17]:
+            - navigation "Trình đơn thao tác chính" [ref=f13e18]:
+              - link "Cuộc trò chuyện mới" [ref=f13e2413] [cursor=pointer]:
+                - /url: /app
+                - img [aria-hidden] [ref=f13e2415]: gemini_chat
+            - navigation "Trình đơn thao tác khác" [ref=f13e2417]:
+              - link "Tìm kiếm trong các cuộc trò chuyện" [ref=f13e2421] [cursor=pointer]:
+                - /url: /search
+                - img [aria-hidden] [ref=f13e2423]: search
+              - link "Thư viện" [ref=f13e2428] [cursor=pointer]:
+                - /url: library
+                - img [aria-hidden] [ref=f13e2430]: features
+              - generic "Đã lên lịch" [ref=f13e2432]:
+                - link "Đã lên lịch" [ref=f13e2435] [cursor=pointer]:
+                  - /url: /scheduled
+                  - img [aria-hidden] [ref=f13e2437]: schedule
+              - link "Sinh viên" [ref=f13e2442] [cursor=pointer]:
+                - /url: /students
+                - img [aria-hidden] [ref=f13e2444]: school
+          - group [ref=f13e67]:
+            - generic [ref=f13e69]:
+              - 'link "Tài khoản Google: Tùng Lâm Nguyễn (tunglamnguyenxd@gmail.com)" [ref=f13e70] [cursor=pointer]':
+                - /url: https://accounts.google.com/SignOutOptions?continue=https://gemini.google.com
+              - button "Cài đặt" [ref=f13e80] [cursor=pointer]:
+                - img [aria-hidden] [ref=f13e82]: settings
+      - generic [ref=f13e89]:
+        - generic [ref=f13e90]:
+          - heading "Trò chuyện với Gemini" [level=1] [ref=f13e91]
+          - generic [ref=f13e93]:
+            - generic [ref=f13e94]:
+              - button "HO_SO_DU_AN_ROUTEPICK.md" [ref=f13e105] [cursor=pointer]:
+                - img "Biểu tượng MD" [ref=f13e106]
+                - generic [ref=f13e107]: HO_SO_DU_AN_ROUTEPICK
+              - generic [ref=f13e111]:
+                - generic [ref=f13e114]:
+                  - generic:
+                    - heading "Gemini đã nói" [level=6]
+                  - generic [ref=f13e120]:
+                    - heading "(a) Đánh giá thẳng thắn mức độ đạt" [level=2] [ref=f13e121]
+                    - paragraph [ref=f13e122]: Ở mặt bằng Đồ án Chuyên ngành 2 bậc đại học, RoutePick hiện đang ở mức Tốt (8,0–8,5/10) về mặt kỹ thuật, nhưng chưa chạm ngưỡng Ấn tượng (9,0+) vì còn một vài vết nứt khoa học dễ bị hội đồng có chuyên môn sâu xoáy vào.
+                    - list [ref=f13e123]:
+                      - listitem [ref=f13e124]:
+                        - paragraph [ref=f13e125]:
+                          - generic [ref=f13e126]: "Điểm mạnh vượt mặt bằng chung: Tư duy kỹ thuật và kỷ luật thực nghiệm rất chắc — tự viết benchmark C++17 trên cấu trúc CSR với 0 sai lệch đường đi trên 2.000 truy vấn"
+                          - superscript [ref=f13e127]
+                          - text: ", tách đặc trưng không rò rỉ nhãn dùng chung cho train và API"
+                          - superscript [ref=f13e128]
+                          - text: ", đánh giá nghiêm túc ngoài fold"
+                          - superscript [ref=f13e129]
+                          - text: ", và đặc biệt là bước chuyển sang ONNX kéo chi phí suy luận đơn lẻ từ 28–70 ms xuống còn ~40 µs"
+                          - superscript [ref=f13e130]
+                          - text: . Hệ sinh thái sản phẩm (web offline, API, báo cáo 31 trang, 15 slide tiếng Anh) cũng đã rất hoàn chỉnh
+                          - superscript [ref=f13e131]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md, MD: HO_SO_DU_AN_ROUTEPICK.md, MD: HO_SO_DU_AN_ROUTEPICK.md và các nguồn khác. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e135] [cursor=pointer]':
+                            - generic [ref=f13e136]:
+                              - generic [ref=f13e137]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e138]: + 4
+                      - listitem [ref=f13e139]:
+                        - paragraph [ref=f13e140]:
+                          - generic [ref=f13e141]: "Điểm kéo lùi điểm số: Nếu giữ nguyên số liệu hiện tại để ra bảo vệ, con số speedup 1,123× (Đà Nẵng) và 1,166× (Hà Nội) cùng mức khai thác 50–55% khoảng cách tới oracle"
+                          - superscript [ref=f13e142]
+                          - generic [ref=f13e143]: nghe có vẻ "đạt", nhưng đang có mâu thuẫn nội tại ngay trong bảng kết quả (mục c.1) và chưa trừ chi phí suy luận ONNX vào speedup thực tế (mục c.2).
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e147] [cursor=pointer]':
+                            - generic [ref=f13e148]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e150]:
+                        - paragraph [ref=f13e151]:
+                          - generic [ref=f13e152]: "Tối thiểu cần làm để đạt mức \"Ấn tượng\": (1) Vá triệt để lỗi định nghĩa baseline/speedup và tính Net Speedup sau khi trừ overhead, (2) Mở rộng đồ thị Hà Nội để chứng minh hiệu quả khi thời gian chạy lên mức vài mili-giây thay vì ~1 ms"
+                          - superscript [ref=f13e153]
+                          - text: ", (3) Chốt kiểm định thống kê cặp và giải quyết gọn rủi ro thủ tục AI4Life"
+                          - superscript [ref=f13e154]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e158] [cursor=pointer]':
+                            - generic [ref=f13e159]:
+                              - generic [ref=f13e160]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e161]: + 1
+                    - heading "(b) Kế hoạch ưu tiên trong 6 ngày làm việc" [level=2] [ref=f13e162]
+                    - paragraph [ref=f13e163]:
+                      - generic [ref=f13e164]: Nếu chỉ được chọn 2 đòn kỹ thuật có ROI cao nhất trong danh sách A–D
+                      - superscript [ref=f13e165]
+                      - generic [ref=f13e166]: ", hãy chọn B (Mở rộng đồ thị Hà Nội) và D (Kiểm định Wilcoxon + Cost-sensitive/Calibration) — đi kèm một bước bắt buộc ở Ngày 1 để sửa lỗi phương pháp. Phương án A (1.000 → 3.000 truy vấn + learning curve)"
+                      - superscript [ref=f13e167]
+                      - text: xếp thứ 3 và vẫn kịp làm trong Ngày 2–3 vì pipeline đã tự động hóa
+                      - superscript [ref=f13e168]
+                      - generic [ref=f13e169]: . Bỏ qua phương án C (thêm ALT)
+                      - superscript [ref=f13e170]
+                      - text: trừ khi bạn xong sạch mọi thứ và dư ít nhất 2 ngày cuối, vì thêm thuật toán thứ 4 sẽ buộc sửa toàn bộ bảng biểu, code API/web và cấu trúc báo cáo — rủi ro vỡ tiến độ quá cao.
+                      - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md, MD: HO_SO_DU_AN_ROUTEPICK.md, MD: HO_SO_DU_AN_ROUTEPICK.md và các nguồn khác. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e174] [cursor=pointer]':
+                        - generic [ref=f13e175]:
+                          - generic [ref=f13e176]: HO_SO_DU_AN_ROUTEPICK.md
+                          - generic [ref=f13e177]: + 3
+                    - table [ref=f13e179]:
+                      - rowgroup [ref=f13e180]:
+                        - row [ref=f13e181]:
+                          - columnheader "Thứ tự & Thời điểm" [ref=f13e182]
+                          - columnheader "Hạng mục công việc" [ref=f13e183]
+                          - columnheader "Lý do ưu tiên" [ref=f13e184]
+                          - columnheader "Ước lượng" [ref=f13e185]
+                      - rowgroup [ref=f13e186]:
+                        - row [ref=f13e187]:
+                          - cell "0. Ngày 1 (Sáng)" [ref=f13e188]
+                          - 'cell "Chốt thủ tục AI4Life (TrafficWave ≠ RoutePick) với GVHD + kiểm tra thứ tự tính Haversine trong build_graph.py Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e190]':
+                            - paragraph [ref=f13e191]:
+                              - generic [ref=f13e192]: Chốt thủ tục AI4Life (TrafficWave ≠ RoutePick) với GVHD
+                              - superscript [ref=f13e193]
+                              - generic [ref=f13e194]:
+                                - text: + kiểm tra thứ tự tính Haversine trong
+                                - code [ref=f13e195]: build_graph.py
+                              - superscript [ref=f13e196]
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e200] [cursor=pointer]':
+                                - generic [ref=f13e201]:
+                                  - generic [ref=f13e202]: HO_SO_DU_AN_ROUTEPICK.md
+                                  - generic [ref=f13e203]: + 1
+                          - cell [ref=f13e204]:
+                            - paragraph [ref=f13e205]:
+                              - text: Rủi ro hành chính có thể mất điểm oan dù làm kỹ thuật tốt
+                              - superscript [ref=f13e206]
+                              - text: ; lỗi Haversine sau gộp bậc 2 (nếu có) sẽ làm sai toàn bộ dữ liệu phía sau
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e210] [cursor=pointer]':
+                                - generic [ref=f13e211]: HO_SO_DU_AN_ROUTEPICK.md
+                          - cell "1–2 giờ" [ref=f13e213]
+                        - row [ref=f13e214]:
+                          - cell "1. Ngày 1 (Chiều)" [ref=f13e215]
+                          - 'cell "Sửa thước đo chuẩn & Net Speedup: đổi sang tổng thời gian / trung bình nhân, tính đúng baseline tốt nhất ( Luôn A* vs Luôn Bidirectional ) , trừ ~43 µs (trích đặc trưng + ONNX) , thử giảm RF từ 400 xuống 50–100 cây để ép latency ONNX; sửa đặc trưng landmark cho cross-city Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e217]':
+                            - paragraph [ref=f13e218]:
+                              - generic [ref=f13e219]:
+                                - text: "Sửa thước đo chuẩn & Net Speedup: đổi sang tổng thời gian / trung bình nhân, tính đúng baseline tốt nhất ("
+                                - code [ref=f13e220]: Luôn A*
+                                - text: vs
+                                - code [ref=f13e221]: Luôn Bidirectional
+                                - text: )
+                              - superscript [ref=f13e222]
+                              - text: ", trừ ~43 µs (trích đặc trưng + ONNX)"
+                              - superscript [ref=f13e223]
+                              - generic [ref=f13e224]: ", thử giảm RF từ 400 xuống 50–100 cây để ép latency ONNX; sửa đặc trưng landmark cho cross-city"
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e228] [cursor=pointer]':
+                                - generic [ref=f13e229]:
+                                  - generic [ref=f13e230]: HO_SO_DU_AN_ROUTEPICK.md
+                                  - generic [ref=f13e231]: + 1
+                          - cell "Vá thẳng 4 lỗ hổng phương pháp lớn nhất trước khi chạy lại bất kỳ thí nghiệm nào" [ref=f13e232]
+                          - cell "3–4 giờ" [ref=f13e233]
+                        - row [ref=f13e234]:
+                          - cell "2. Ngày 2 (Sáng–Chiều)" [ref=f13e235]
+                          - 'cell "Phương án B: Mở rộng đồ thị Hà Nội lên 100k–150k đỉnh (giữ thêm 1 lát cắt nhỏ hơn để làm scaling study 25k → 50k → 120k đỉnh) Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e237]':
+                            - paragraph [ref=f13e238]:
+                              - generic [ref=f13e239]: "Phương án B: Mở rộng đồ thị Hà Nội lên 100k–150k đỉnh"
+                              - superscript [ref=f13e240]
+                              - generic [ref=f13e241]: (giữ thêm 1 lát cắt nhỏ hơn để làm scaling study 25k → 50k → 120k đỉnh)
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e245] [cursor=pointer]':
+                                - generic [ref=f13e246]: HO_SO_DU_AN_ROUTEPICK.md
+                          - 'cell "Đánh sập câu hỏi chí mạng \"1 ms tiết kiệm được gì?\" , giúp Net Speedup dương rõ rệt và trực tiếp kiểm chứng giả thuyết bất đối xứng cross-city Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e248]':
+                            - paragraph [ref=f13e249]:
+                              - generic [ref=f13e250]: Đánh sập câu hỏi chí mạng "1 ms tiết kiệm được gì?"
+                              - superscript [ref=f13e251]
+                              - text: ", giúp Net Speedup dương rõ rệt và trực tiếp kiểm chứng giả thuyết bất đối xứng cross-city"
+                              - superscript [ref=f13e252]
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e256] [cursor=pointer]':
+                                - generic [ref=f13e257]:
+                                  - generic [ref=f13e258]: HO_SO_DU_AN_ROUTEPICK.md
+                                  - generic [ref=f13e259]: + 1
+                          - cell "3–4 giờ" [ref=f13e260]
+                        - row [ref=f13e261]:
+                          - cell "3. Ngày 2 (Tối) – Ngày 3 (Sáng)" [ref=f13e262]
+                          - 'cell "Phương án A: Tăng mẫu từ 1.000 → 3.000 truy vấn/thành phố và vẽ learning curve (100/300/1.000/3.000) Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e264]':
+                            - paragraph [ref=f13e265]:
+                              - generic [ref=f13e266]: "Phương án A: Tăng mẫu từ 1.000 → 3.000 truy vấn/thành phố và vẽ learning curve (100/300/1.000/3.000)"
+                              - superscript [ref=f13e267]
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e271] [cursor=pointer]':
+                                - generic [ref=f13e272]: HO_SO_DU_AN_ROUTEPICK.md
+                          - cell [ref=f13e274]:
+                            - paragraph [ref=f13e275]:
+                              - text: Thu hẹp khoảng tin cậy 95%, giảm phương sai cho MLP/HistGB
+                              - superscript [ref=f13e276]
+                              - text: ", và trả lời gọn câu hỏi về độ lớn dữ liệu"
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e280] [cursor=pointer]':
+                                - generic [ref=f13e281]: HO_SO_DU_AN_ROUTEPICK.md
+                          - cell "3–4 giờ" [ref=f13e283]
+                        - row [ref=f13e284]:
+                          - cell "4. Ngày 3 (Chiều)" [ref=f13e285]
+                          - cell [ref=f13e287]:
+                            - paragraph [ref=f13e288]:
+                              - generic [ref=f13e289]:
+                                - text: "Phương án D + F: Bổ sung Wilcoxon signed-rank test, thử huấn luyện phân loại có trọng số chi phí ("
+                                - code [ref=f13e290]: sample_weight = t_second - t_best
+                                - text: ), selective prediction theo kỳ vọng tiết kiệm thời gian, và tăng repeat demo live 5 → 9 lần lấy median
+                              - superscript [ref=f13e291]
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e295] [cursor=pointer]':
+                                - generic [ref=f13e296]: HO_SO_DU_AN_ROUTEPICK.md
+                          - cell [ref=f13e298]:
+                            - paragraph [ref=f13e299]:
+                              - text: Tăng độ tin cậy khoa học lên mức bài báo hội nghị sinh viên mà chỉ tốn rất ít công; demo hết bị lệch kết quả live
+                              - superscript [ref=f13e300]
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e304] [cursor=pointer]':
+                                - generic [ref=f13e305]: HO_SO_DU_AN_ROUTEPICK.md
+                          - cell "2–3 giờ" [ref=f13e307]
+                        - row [ref=f13e308]:
+                          - cell "5. Ngày 4–5" [ref=f13e309]
+                          - 'cell "Chạy lại pipeline xuất hình/bảng, cập nhật báo cáo DOCX/PDF và 15 slide tiếng Anh Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e311]':
+                            - paragraph [ref=f13e312]:
+                              - generic [ref=f13e313]: Chạy lại pipeline xuất hình/bảng, cập nhật báo cáo DOCX/PDF
+                              - superscript [ref=f13e314]
+                              - text: và 15 slide tiếng Anh
+                              - superscript [ref=f13e315]
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e319] [cursor=pointer]':
+                                - generic [ref=f13e320]:
+                                  - generic [ref=f13e321]: HO_SO_DU_AN_ROUTEPICK.md
+                                  - generic [ref=f13e322]: + 1
+                          - cell "Đảm bảo 100% số liệu nhất quán giữa code, báo cáo và slide (tuyệt đối không để số cũ sót lại)" [ref=f13e323]
+                          - cell "1,5 ngày" [ref=f13e324]
+                        - row [ref=f13e325]:
+                          - cell "6. Ngày 6" [ref=f13e326]
+                          - cell "Đóng băng code, diễn tập bảo vệ & Q&A (chạy thử kịch bản demo offline, chuẩn bị 2–3 slide phụ lục cho câu hỏi khó)" [ref=f13e328]
+                          - cell [ref=f13e330]:
+                            - paragraph [ref=f13e331]:
+                              - text: Hội đồng chiếm 70% điểm số
+                              - superscript [ref=f13e332]
+                              - text: ; 1 ngày tập trình bày sinh lợi nhiều hơn mọi tinh chỉnh hyperparameter
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e336] [cursor=pointer]':
+                                - generic [ref=f13e337]: HO_SO_DU_AN_ROUTEPICK.md
+                          - cell "1 ngày" [ref=f13e339]
+                    - heading "(c) Cảnh báo các lỗi phương pháp cụ thể (Hội đồng rất dễ bắt bẻ)" [level=2] [ref=f13e340]
+                    - paragraph [ref=f13e341]: "Đây là 6 lỗ hổng thực sự lộ ra từ hồ sơ của bạn — cần xử lý ngay trước khi chốt báo cáo:"
+                    - heading "1. Mâu thuẫn nghiêm trọng về \"thuật toán cố định tốt nhất\" và công thức Speedup" [level=3] [ref=f13e342]
+                    - list [ref=f13e343]:
+                      - listitem [ref=f13e344]:
+                        - paragraph [ref=f13e345]:
+                          - generic [ref=f13e346]: Trong phần tóm tắt, bạn viết Random Forest đạt speedup 1,123× (ĐN) và 1,166× (HN) "so với thuật toán cố định tốt nhất (Bidirectional)"
+                          - superscript [ref=f13e347]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e351] [cursor=pointer]':
+                            - generic [ref=f13e352]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e354]:
+                        - paragraph [ref=f13e355]:
+                          - generic [ref=f13e356]: Tuy nhiên, ngay tại bảng kết quả §9.1 của chính bạn, Luôn A* đạt speedup 1,056 (ĐN) và 1,109 (HN) — cao hơn hẳn Bidirectional (1,000)
+                          - superscript [ref=f13e357]
+                          - generic [ref=f13e358]: . Thậm chí ở Hà Nội, Luôn A* có regret 22,6%, thấp hơn cả Bidirectional (26,6%)
+                          - superscript [ref=f13e359]
+                          - generic [ref=f13e360]: ". Một giảng viên tinh ý sẽ chỉ thẳng vào bảng và hỏi: \"So với A* thì mô hình của em ở Hà Nội chỉ nhanh hơn khoảng 5% chứ đâu ra 16,6%?\""
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e364] [cursor=pointer]':
+                            - generic [ref=f13e365]:
+                              - generic [ref=f13e366]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e367]: + 1
+                      - listitem [ref=f13e368]:
+                        - paragraph [ref=f13e369]:
+                          - generic [ref=f13e370]:
+                            - text: "Nguyên nhân sâu xa nằm ở công thức §17: Bạn đang định nghĩa"
+                            - generic [ref=f13e372]:
+                              - math [ref=f13e374]:
+                                - generic [ref=f13e376]:
+                                  - generic [ref=f13e377]: Speedup
+                                  - generic [ref=f13e378]: =
+                                  - generic [ref=f13e379]:
+                                    - generic [ref=f13e380]: trung b
+                                    - generic [ref=f13e381]:
+                                      - generic [ref=f13e382]: ı
+                                      - generic [ref=f13e383]: ˋ
+                                    - generic [ref=f13e384]: nh
+                                  - generic [ref=f13e385]: (
+                                  - generic [ref=f13e386]:
+                                    - generic [ref=f13e387]: t
+                                    - generic [ref=f13e388]: baseline
+                                  - generic [ref=f13e389]: /
+                                  - generic [ref=f13e390]:
+                                    - generic [ref=f13e391]: t
+                                    - generic [ref=f13e392]:
+                                      - generic [ref=f13e393]: đ
+                                      - generic [ref=f13e394]:
+                                        - generic [ref=f13e395]: a
+                                        - generic [ref=f13e396]: ˜
+                                      - generic [ref=f13e397]: chọn
+                                  - generic [ref=f13e398]: )
+                              - generic [aria-hidden] [ref=f13e399]:
+                                - generic [ref=f13e400]:
+                                  - generic [ref=f13e401]: Speedup
+                                  - text: =
+                                - generic [ref=f13e402]:
+                                  - generic [ref=f13e403]:
+                                    - text: trung b
+                                    - generic [ref=f13e407]:
+                                      - generic [ref=f13e408]: ı
+                                      - text: ˋ
+                                    - text: nh
+                                  - text: (
+                                  - generic [ref=f13e409]:
+                                    - text: t
+                                    - generic [ref=f13e410]: baseline
+                                  - text: /
+                                  - generic [ref=f13e420]:
+                                    - text: t
+                                    - generic [ref=f13e427]:
+                                      - text: đ
+                                      - generic [ref=f13e431]:
+                                        - generic [ref=f13e432]: a
+                                        - text: ˜
+                                      - text: chọn
+                                  - text: )
+                          - superscript [ref=f13e436]
+                          - text: . Trung bình cộng của các tỉ số bị méo nặng bởi ngoại lệ (vài truy vấn A* nhanh gấp 5 lần sẽ kéo điểm lên dù tổng thời gian có thể chậm hơn).
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e440] [cursor=pointer]':
+                            - generic [ref=f13e441]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e443]:
+                        - paragraph [ref=f13e444]: "Cách sửa: Báo cáo hai chỉ số chuẩn mực trong đánh giá hệ thống:"
+                        - list [ref=f13e445]:
+                          - listitem [ref=f13e446]:
+                            - paragraph [ref=f13e447]:
+                              - text: "Total-time Speedup (Throughput):"
+                              - generic [ref=f13e449]:
+                                - math [ref=f13e451]:
+                                  - generic [ref=f13e455]:
+                                    - generic [ref=f13e456]:
+                                      - generic [ref=f13e457]:
+                                        - generic [ref=f13e458]: ∑
+                                        - generic [ref=f13e459]: i
+                                      - generic [ref=f13e460]:
+                                        - generic [ref=f13e461]: T
+                                        - generic [ref=f13e462]: best_fixed
+                                      - generic [ref=f13e463]: (
+                                      - generic [ref=f13e464]:
+                                        - generic [ref=f13e465]: x
+                                        - generic [ref=f13e466]: i
+                                      - generic [ref=f13e467]: )
+                                    - generic [ref=f13e468]:
+                                      - generic [ref=f13e469]:
+                                        - generic [ref=f13e470]: ∑
+                                        - generic [ref=f13e471]: i
+                                      - generic [ref=f13e472]:
+                                        - generic [ref=f13e473]: T
+                                        - generic [ref=f13e474]:
+                                          - generic [ref=f13e475]: a
+                                          - generic [ref=f13e476]: ^
+                                      - generic [ref=f13e477]: (
+                                      - generic [ref=f13e478]:
+                                        - generic [ref=f13e479]: x
+                                        - generic [ref=f13e480]: i
+                                      - generic [ref=f13e481]: )
+                                - generic [ref=f13e488]:
+                                  - generic [ref=f13e489]:
+                                    - generic [ref=f13e490]:
+                                      - text: ∑
+                                      - generic [ref=f13e491]: i
+                                    - generic [ref=f13e499]:
+                                      - text: T
+                                      - generic [ref=f13e509]:
+                                        - generic [ref=f13e510]: a
+                                        - text: ^
+                                    - text: (
+                                    - generic [ref=f13e514]:
+                                      - text: x
+                                      - generic [ref=f13e515]: i
+                                    - text: )
+                                  - generic [ref=f13e524]:
+                                    - generic [ref=f13e525]:
+                                      - text: ∑
+                                      - generic [ref=f13e526]: i
+                                    - generic [ref=f13e534]:
+                                      - text: T
+                                      - generic [ref=f13e535]: best_fixed
+                                    - text: (
+                                    - generic [ref=f13e545]:
+                                      - text: x
+                                      - generic [ref=f13e546]: i
+                                    - text: )
+                              - text: (phản ánh tổng thời gian chạy trọn 1.000/3.000 truy vấn).
+                          - listitem [ref=f13e557]:
+                            - paragraph [ref=f13e558]:
+                              - text: "Geometric Mean Speedup:"
+                              - generic [ref=f13e560]:
+                                - math [ref=f13e562]:
+                                  - generic [ref=f13e564]:
+                                    - generic [ref=f13e565]: exp
+                                    - generic: ⁡
+                                    - text: ⁣
+                                    - generic [ref=f13e566]:
+                                      - generic [ref=f13e567]: (
+                                      - generic [ref=f13e568]:
+                                        - generic [ref=f13e569]: "1"
+                                        - generic [ref=f13e570]: "N"
+                                      - generic [ref=f13e571]:
+                                        - generic [ref=f13e572]: ∑
+                                        - generic [ref=f13e573]: i
+                                      - generic [ref=f13e574]: ln
+                                      - generic: ⁡
+                                      - generic [ref=f13e575]:
+                                        - generic [ref=f13e576]:
+                                          - generic [ref=f13e577]:
+                                            - generic [ref=f13e578]: T
+                                            - generic [ref=f13e579]: best_fixed
+                                          - generic [ref=f13e580]: (
+                                          - generic [ref=f13e581]:
+                                            - generic [ref=f13e582]: x
+                                            - generic [ref=f13e583]: i
+                                          - generic [ref=f13e584]: )
+                                        - generic [ref=f13e585]:
+                                          - generic [ref=f13e586]:
+                                            - generic [ref=f13e587]: T
+                                            - generic [ref=f13e588]:
+                                              - generic [ref=f13e589]: a
+                                              - generic [ref=f13e590]: ^
+                                          - generic [ref=f13e591]: (
+                                          - generic [ref=f13e592]:
+                                            - generic [ref=f13e593]: x
+                                            - generic [ref=f13e594]: i
+                                          - generic [ref=f13e595]: )
+                                      - generic [ref=f13e596]: )
+                                - generic [ref=f13e598]:
+                                  - text: exp
+                                  - generic [ref=f13e599]:
+                                    - generic [ref=f13e600]: (
+                                    - generic [ref=f13e605]:
+                                      - generic [ref=f13e606]: "N"
+                                      - generic [ref=f13e609]: "1"
+                                    - generic [ref=f13e614]:
+                                      - text: ∑
+                                      - generic [ref=f13e615]: i
+                                    - text: ln
+                                    - generic [ref=f13e627]:
+                                      - generic [ref=f13e629]:
+                                        - generic [ref=f13e630]:
+                                          - text: T
+                                          - generic [ref=f13e640]:
+                                            - generic [ref=f13e641]: a
+                                            - text: ^
+                                        - text: (
+                                        - generic [ref=f13e645]:
+                                          - text: x
+                                          - generic [ref=f13e646]: i
+                                        - text: )
+                                      - generic [ref=f13e656]:
+                                        - generic [ref=f13e657]:
+                                          - text: T
+                                          - generic [ref=f13e658]: best_fixed
+                                        - text: (
+                                        - generic [ref=f13e668]:
+                                          - text: x
+                                          - generic [ref=f13e669]: i
+                                        - text: )
+                                    - generic [ref=f13e680]: )
+                              - text: (bất biến khi đổi mẫu số).
+                          - listitem [ref=f13e681]:
+                            - paragraph [ref=f13e682]:
+                              - generic [ref=f13e683]: Xác định rõ thuật toán cố định tốt nhất theo đúng metric đó (chứ không chọn Bidirectional chỉ vì nó thắng về số đếm 49,6% / 43,9%
+                              - superscript [ref=f13e684]
+                              - text: ).
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e688] [cursor=pointer]':
+                                - generic [ref=f13e689]: HO_SO_DU_AN_ROUTEPICK.md
+                    - heading "2. Chưa tính Net Speedup (tính cả chi phí suy luận)" [level=3] [ref=f13e691]
+                    - list [ref=f13e692]:
+                      - listitem [ref=f13e693]:
+                        - paragraph [ref=f13e694]:
+                          - generic [ref=f13e695]: Chi phí trích đặc trưng là ~3 µs và ONNX Runtime là ~40 µs/truy vấn, chiếm tới 4,7%–5,7% tổng runtime tìm đường (~0,7 ms)
+                          - superscript [ref=f13e696]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e700] [cursor=pointer]':
+                            - generic [ref=f13e701]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e703]:
+                        - paragraph [ref=f13e704]:
+                          - text: Nếu lợi thế gộp của RF so với
+                          - code [ref=f13e705]: Luôn A*
+                          - text: ở Hà Nội chỉ quanh ~5–6%, thì sau khi cộng ~43 µs suy luận vào thời gian của mô hình, Net Speedup thực tế có nguy cơ tiệm cận 1,00× (hòa vốn) hoặc âm trên đồ thị nhỏ!
+                      - listitem [ref=f13e706]:
+                        - paragraph [ref=f13e707]:
+                          - generic [ref=f13e708]:
+                            - text: "Cách sửa: Bắt buộc tính thêm cột Net Speedup với"
+                            - generic [ref=f13e710]:
+                              - math [ref=f13e712]:
+                                - generic [ref=f13e714]:
+                                  - generic [ref=f13e715]:
+                                    - generic [ref=f13e716]: T
+                                    - generic [ref=f13e717]: total
+                                  - generic [ref=f13e718]: =
+                                  - generic [ref=f13e719]:
+                                    - generic [ref=f13e720]: T
+                                    - generic [ref=f13e721]:
+                                      - generic [ref=f13e722]: a
+                                      - generic [ref=f13e723]: ^
+                                  - generic [ref=f13e724]: +
+                                  - generic [ref=f13e725]:
+                                    - generic [ref=f13e726]: T
+                                    - generic [ref=f13e727]: feat
+                                  - generic [ref=f13e728]: +
+                                  - generic [ref=f13e729]:
+                                    - generic [ref=f13e730]: T
+                                    - generic [ref=f13e731]: ONNX
+                              - generic [aria-hidden] [ref=f13e732]:
+                                - generic [ref=f13e733]:
+                                  - generic [ref=f13e734]:
+                                    - text: T
+                                    - generic [ref=f13e735]: total
+                                  - text: =
+                                - generic [ref=f13e745]:
+                                  - generic [ref=f13e746]:
+                                    - text: T
+                                    - generic [ref=f13e756]:
+                                      - generic [ref=f13e757]: a
+                                      - text: ^
+                                  - text: +
+                                - generic [ref=f13e761]:
+                                  - generic [ref=f13e762]:
+                                    - text: T
+                                    - generic [ref=f13e763]: feat
+                                  - text: +
+                                - generic [ref=f13e774]:
+                                  - text: T
+                                  - generic [ref=f13e775]: ONNX
+                            - text: . Đồng thời, RF 400 cây
+                          - superscript [ref=f13e785]
+                          - generic [ref=f13e786]:
+                            - text: là quá dư thừa cho 1.000–3.000 mẫu; hãy thử cắt xuống 50–100 cây (hoặc
+                            - code [ref=f13e787]: HistGradientBoosting
+                            - text: nông hơn) để giảm latency ONNX từ ~40 µs xuống dưới ~15 µs, kết hợp mở rộng đồ thị Hà Nội (phương án B)
+                          - superscript [ref=f13e788]
+                          - text: để tỉ lệ overhead tụt xuống dưới 1%.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e792] [cursor=pointer]':
+                            - generic [ref=f13e793]:
+                              - generic [ref=f13e794]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e795]: + 1
+                    - heading "3. Bất đẳng thức tam giác bị phát biểu sai trên đồ thị có hướng" [level=3] [ref=f13e796]
+                    - list [ref=f13e797]:
+                      - listitem [ref=f13e798]:
+                        - paragraph [ref=f13e799]:
+                          - generic [ref=f13e800]:
+                            - text: Ở §7, bạn dùng
+                            - generic [ref=f13e802]:
+                              - math [ref=f13e804]:
+                                - generic [ref=f13e806]:
+                                  - generic [ref=f13e807]:
+                                    - generic [ref=f13e808]:
+                                      - generic [ref=f13e809]: max
+                                      - generic: ⁡
+                                    - generic [ref=f13e810]: k
+                                  - generic [ref=f13e811]: ∣
+                                  - generic [ref=f13e812]: d
+                                  - generic [ref=f13e813]: (
+                                  - generic [ref=f13e814]:
+                                    - generic [ref=f13e815]: L
+                                    - generic [ref=f13e816]: k
+                                  - generic [ref=f13e817]: ","
+                                  - generic [ref=f13e818]: s
+                                  - generic [ref=f13e819]: )
+                                  - generic [ref=f13e820]: −
+                                  - generic [ref=f13e821]: d
+                                  - generic [ref=f13e822]: (
+                                  - generic [ref=f13e823]:
+                                    - generic [ref=f13e824]: L
+                                    - generic [ref=f13e825]: k
+                                  - generic [ref=f13e826]: ","
+                                  - generic [ref=f13e827]: t
+                                  - generic [ref=f13e828]: )
+                                  - generic [ref=f13e829]: ∣
+                              - generic [aria-hidden] [ref=f13e830]:
+                                - generic [ref=f13e831]:
+                                  - generic [ref=f13e832]:
+                                    - text: max
+                                    - generic [ref=f13e833]: k
+                                  - text: ∣d(
+                                  - generic [ref=f13e841]:
+                                    - text: L
+                                    - generic [ref=f13e842]: k
+                                  - text: ", s) −"
+                                - generic [ref=f13e850]:
+                                  - text: d(
+                                  - generic [ref=f13e851]:
+                                    - text: L
+                                    - generic [ref=f13e852]: k
+                                  - text: ", t)∣"
+                            - text: và gọi đó là "cận dưới của khoảng cách thật (bất đẳng thức tam giác)"
+                          - superscript [ref=f13e860]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e864] [cursor=pointer]':
+                            - generic [ref=f13e865]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e867]:
+                        - paragraph [ref=f13e868]:
+                          - generic [ref=f13e869]: Trên đồ thị có hướng (đường một chiều
+                          - superscript [ref=f13e870]
+                          - generic [ref=f13e871]:
+                            - text: ), bất đẳng thức tam giác chỉ đảm bảo
+                            - generic [ref=f13e873]:
+                              - math [ref=f13e875]:
+                                - generic [ref=f13e877]:
+                                  - generic [ref=f13e878]: d
+                                  - generic [ref=f13e879]: (
+                                  - generic [ref=f13e880]:
+                                    - generic [ref=f13e881]: L
+                                    - generic [ref=f13e882]: k
+                                  - generic [ref=f13e883]: ","
+                                  - generic [ref=f13e884]: t
+                                  - generic [ref=f13e885]: )
+                                  - generic [ref=f13e886]: −
+                                  - generic [ref=f13e887]: d
+                                  - generic [ref=f13e888]: (
+                                  - generic [ref=f13e889]:
+                                    - generic [ref=f13e890]: L
+                                    - generic [ref=f13e891]: k
+                                  - generic [ref=f13e892]: ","
+                                  - generic [ref=f13e893]: s
+                                  - generic [ref=f13e894]: )
+                                  - generic [ref=f13e895]: ≤
+                                  - generic [ref=f13e896]: d
+                                  - generic [ref=f13e897]: (
+                                  - generic [ref=f13e898]: s
+                                  - generic [ref=f13e899]: ","
+                                  - generic [ref=f13e900]: t
+                                  - generic [ref=f13e901]: )
+                              - generic [aria-hidden] [ref=f13e902]:
+                                - generic [ref=f13e903]:
+                                  - text: d(
+                                  - generic [ref=f13e904]:
+                                    - text: L
+                                    - generic [ref=f13e905]: k
+                                  - text: ", t) −"
+                                - generic [ref=f13e913]:
+                                  - text: d(
+                                  - generic [ref=f13e914]:
+                                    - text: L
+                                    - generic [ref=f13e915]: k
+                                  - text: ", s) ≤"
+                                - generic [ref=f13e923]: d(s, t)
+                            - text: . Chiều ngược lại
+                            - generic [ref=f13e925]:
+                              - math [ref=f13e927]:
+                                - generic [ref=f13e929]:
+                                  - generic [ref=f13e930]: d
+                                  - generic [ref=f13e931]: (
+                                  - generic [ref=f13e932]:
+                                    - generic [ref=f13e933]: L
+                                    - generic [ref=f13e934]: k
+                                  - generic [ref=f13e935]: ","
+                                  - generic [ref=f13e936]: s
+                                  - generic [ref=f13e937]: )
+                                  - generic [ref=f13e938]: −
+                                  - generic [ref=f13e939]: d
+                                  - generic [ref=f13e940]: (
+                                  - generic [ref=f13e941]:
+                                    - generic [ref=f13e942]: L
+                                    - generic [ref=f13e943]: k
+                                  - generic [ref=f13e944]: ","
+                                  - generic [ref=f13e945]: t
+                                  - generic [ref=f13e946]: )
+                              - generic [aria-hidden] [ref=f13e947]:
+                                - generic [ref=f13e948]:
+                                  - text: d(
+                                  - generic [ref=f13e949]:
+                                    - text: L
+                                    - generic [ref=f13e950]: k
+                                  - text: ", s) −"
+                                - generic [ref=f13e958]:
+                                  - text: d(
+                                  - generic [ref=f13e959]:
+                                    - text: L
+                                    - generic [ref=f13e960]: k
+                                  - text: ", t)"
+                            - text: không phải cận dưới hợp lệ của
+                            - generic [ref=f13e969]:
+                              - math [ref=f13e971]:
+                                - generic [ref=f13e973]:
+                                  - generic [ref=f13e974]: d
+                                  - generic [ref=f13e975]: (
+                                  - generic [ref=f13e976]: s
+                                  - generic [ref=f13e977]: ","
+                                  - generic [ref=f13e978]: t
+                                  - generic [ref=f13e979]: )
+                              - generic [ref=f13e981]: d(s, t)
+                            - text: (muốn có cận dưới chiều ngược cần chạy Dijkstra trên đồ thị đảo cạnh để lấy
+                            - generic [ref=f13e983]:
+                              - math [ref=f13e985]:
+                                - generic [ref=f13e987]:
+                                  - generic [ref=f13e988]: d
+                                  - generic [ref=f13e989]: (
+                                  - generic [ref=f13e990]: s
+                                  - generic [ref=f13e991]: ","
+                                  - generic [ref=f13e992]:
+                                    - generic [ref=f13e993]: L
+                                    - generic [ref=f13e994]: k
+                                  - generic [ref=f13e995]: )
+                                  - generic [ref=f13e996]: −
+                                  - generic [ref=f13e997]: d
+                                  - generic [ref=f13e998]: (
+                                  - generic [ref=f13e999]: t
+                                  - generic [ref=f13e1000]: ","
+                                  - generic [ref=f13e1001]:
+                                    - generic [ref=f13e1002]: L
+                                    - generic [ref=f13e1003]: k
+                                  - generic [ref=f13e1004]: )
+                              - generic [aria-hidden] [ref=f13e1005]:
+                                - generic [ref=f13e1006]:
+                                  - text: d(s,
+                                  - generic [ref=f13e1007]:
+                                    - text: L
+                                    - generic [ref=f13e1008]: k
+                                  - text: ) −
+                                - generic [ref=f13e1016]:
+                                  - text: d(t,
+                                  - generic [ref=f13e1017]:
+                                    - text: L
+                                    - generic [ref=f13e1018]: k
+                                  - text: )
+                            - text: ).
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1029] [cursor=pointer]':
+                            - generic [ref=f13e1030]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e1032]:
+                        - paragraph [ref=f13e1033]:
+                          - text: "Cách sửa: Không cần bỏ đặc trưng này vì về mặt ML nó vẫn mang thông tin tốt, nhưng trong báo cáo phải diễn đạt chuẩn xác: tách riêng cận dưới hợp lệ"
+                          - generic [ref=f13e1035]:
+                            - math [ref=f13e1037]:
+                              - generic [ref=f13e1039]:
+                                - generic [ref=f13e1040]: max
+                                - generic: ⁡
+                                - generic [ref=f13e1041]: (
+                                - generic [ref=f13e1042]: "0"
+                                - generic [ref=f13e1043]: ","
+                                - generic [ref=f13e1044]: d
+                                - generic [ref=f13e1045]: (
+                                - generic [ref=f13e1046]:
+                                  - generic [ref=f13e1047]: L
+                                  - generic [ref=f13e1048]: k
+                                - generic [ref=f13e1049]: ","
+                                - generic [ref=f13e1050]: t
+                                - generic [ref=f13e1051]: )
+                                - generic [ref=f13e1052]: −
+                                - generic [ref=f13e1053]: d
+                                - generic [ref=f13e1054]: (
+                                - generic [ref=f13e1055]:
+                                  - generic [ref=f13e1056]: L
+                                  - generic [ref=f13e1057]: k
+                                - generic [ref=f13e1058]: ","
+                                - generic [ref=f13e1059]: s
+                                - generic [ref=f13e1060]: )
+                                - generic [ref=f13e1061]: )
+                            - generic [aria-hidden] [ref=f13e1062]:
+                              - generic [ref=f13e1063]:
+                                - text: max(0, d(
+                                - generic [ref=f13e1064]:
+                                  - text: L
+                                  - generic [ref=f13e1065]: k
+                                - text: ", t) −"
+                              - generic [ref=f13e1073]:
+                                - text: d(
+                                - generic [ref=f13e1074]:
+                                  - text: L
+                                  - generic [ref=f13e1075]: k
+                                - text: ", s))"
+                          - text: (hoặc thêm 8 lần Dijkstra ngược offline — chỉ tốn thêm vài trăm mili-giây) và gọi giá trị tuyệt đối là đặc trưng xấp xỉ khoảng cách landmark thay vì khẳng định đó là cận dưới toán học chặt.
+                    - heading "4. Lỗi mất bất biến hoán vị của landmark trong đánh giá Cross-city" [level=3] [ref=f13e1083]
+                    - list [ref=f13e1084]:
+                      - listitem [ref=f13e1085]:
+                        - paragraph [ref=f13e1086]:
+                          - generic [ref=f13e1087]:
+                            - text: Bạn đưa 8 giá trị
+                            - generic [ref=f13e1089]:
+                              - math [ref=f13e1091]:
+                                - generic [ref=f13e1093]:
+                                  - generic [ref=f13e1094]: ∣
+                                  - generic [ref=f13e1095]: d
+                                  - generic [ref=f13e1096]: (
+                                  - generic [ref=f13e1097]:
+                                    - generic [ref=f13e1098]: L
+                                    - generic [ref=f13e1099]: k
+                                  - generic [ref=f13e1100]: ","
+                                  - generic [ref=f13e1101]: s
+                                  - generic [ref=f13e1102]: )
+                                  - generic [ref=f13e1103]: −
+                                  - generic [ref=f13e1104]: d
+                                  - generic [ref=f13e1105]: (
+                                  - generic [ref=f13e1106]:
+                                    - generic [ref=f13e1107]: L
+                                    - generic [ref=f13e1108]: k
+                                  - generic [ref=f13e1109]: ","
+                                  - generic [ref=f13e1110]: t
+                                  - generic [ref=f13e1111]: )
+                                  - generic [ref=f13e1112]: ∣
+                              - generic [aria-hidden] [ref=f13e1113]:
+                                - generic [ref=f13e1114]:
+                                  - text: ∣d(
+                                  - generic [ref=f13e1115]:
+                                    - text: L
+                                    - generic [ref=f13e1116]: k
+                                  - text: ", s) −"
+                                - generic [ref=f13e1124]:
+                                  - text: d(
+                                  - generic [ref=f13e1125]:
+                                    - text: L
+                                    - generic [ref=f13e1126]: k
+                                  - text: ", t)∣"
+                            - text: của từng landmark riêng lẻ vào bộ 30 đặc trưng
+                          - superscript [ref=f13e1134]
+                          - text: . Landmark được chọn bằng farthest-point sampling từ đỉnh 0 của mỗi thành phố
+                          - superscript [ref=f13e1135]
+                          - generic [ref=f13e1136]:
+                            - text: ", tức là chỉ số"
+                            - code [ref=f13e1137]: k = 1..8
+                            - text: ở Đà Nẵng hoàn toàn không tương ứng với
+                            - code [ref=f13e1138]: k = 1..8
+                            - text: ở Hà Nội.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1142] [cursor=pointer]':
+                            - generic [ref=f13e1143]:
+                              - generic [ref=f13e1144]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e1145]: + 1
+                      - listitem [ref=f13e1146]:
+                        - paragraph [ref=f13e1147]:
+                          - text: Khi chuyển mô hình
+                          - code [ref=f13e1148]: ĐN → HN
+                          - text: hoặc
+                          - code [ref=f13e1149]: HN → ĐN
+                          - text: ", các nút rẽ nhánh trên cây quyết định kiểm tra"
+                          - code [ref=f13e1150]: landmark_3 > X
+                          - text: đang so sánh hai mốc địa lý ngẫu nhiên chẳng liên quan gì đến nhau!
+                      - listitem [ref=f13e1151]:
+                        - paragraph [ref=f13e1152]:
+                          - generic [ref=f13e1153]:
+                            - text: "Cách sửa: Sắp xếp 8 giá trị landmark giảm dần theo từng truy vấn ("
+                            - code [ref=f13e1154]: lm_top1 >= lm_top2 >= ... >= lm_top8
+                            - text: ) hoặc chỉ giữ nhóm thống kê bất biến hoán vị (
+                            - code [ref=f13e1155]: max
+                            - text: ","
+                            - code [ref=f13e1156]: mean
+                            - text: ","
+                            - code [ref=f13e1157]: std
+                            - text: ", các tỉ lệ với đường chim bay)"
+                          - superscript [ref=f13e1158]
+                          - text: . Nhiều khả năng chỉ một sửa đổi nhỏ này sẽ đẩy kết quả cross-city (nhất là chiều HN→ĐN
+                          - superscript [ref=f13e1159]
+                          - text: ) tăng lên đáng kể.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1163] [cursor=pointer]':
+                            - generic [ref=f13e1164]:
+                              - generic [ref=f13e1165]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e1166]: + 1
+                    - heading "5. Rủi ro ẩn ở trọng số Haversine sau bước gộp chuỗi bậc 2 (Trả lời câu hỏi 9)" [level=3] [ref=f13e1167]
+                    - list [ref=f13e1168]:
+                      - listitem [ref=f13e1169]:
+                        - paragraph [ref=f13e1170]:
+                          - generic [ref=f13e1171]: Trong §3 và §4, bạn ghi "gộp chuỗi bậc 2" và dùng "độ dài haversine giữa hai đầu mút (không dùng length của OSM)" để heuristic A* là admissible
+                          - superscript [ref=f13e1172]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1176] [cursor=pointer]':
+                            - generic [ref=f13e1177]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e1179]:
+                        - paragraph [ref=f13e1180]:
+                          - generic [ref=f13e1181]:
+                            - text: Kiểm tra ngay trong
+                            - code [ref=f13e1182]: build_graph.py
+                            - text: ":"
+                        - list [ref=f13e1183]:
+                          - listitem [ref=f13e1184]:
+                            - paragraph [ref=f13e1185]:
+                              - text: Nếu bạn tính Haversine cho từng đoạn cạnh gốc rồi cộng dồn khi gộp chuỗi bậc 2 → An toàn và rất thuyết phục. Trọng số phản ánh đúng độ dài đường gấp khúc (sát
+                              - code [ref=f13e1186]: length
+                              - text: của OSM), và vì tổng các đoạn gấp khúc luôn
+                              - generic [ref=f13e1188]:
+                                - math [ref=f13e1190]:
+                                  - generic [ref=f13e1191]: ≥
+                                - generic [ref=f13e1195]: ≥
+                              - text: đường chim bay nối hai đầu mút, tính admissible của A* được bảo toàn tuyệt đối.
+                          - listitem [ref=f13e1196]:
+                            - paragraph [ref=f13e1197]: Nếu bạn gộp chuỗi bậc 2 trước rồi mới tính Haversine thẳng giữa hai đầu mút cuối → Sai hình học nghiêm trọng (đường cong đèo/ven sông bị bóp thành đường thẳng), làm lệch nhãn tốc độ và mất tính thực tế. Nếu lỡ viết theo cách này, phải sửa ngay ở Ngày 1.
+                    - heading "6. Thiếu kiểm định thống kê cặp và chứng minh nguyên nhân Cross-city (Trả lời câu hỏi 3 & 7)" [level=3] [ref=f13e1198]
+                    - list [ref=f13e1199]:
+                      - listitem [ref=f13e1200]:
+                        - paragraph [ref=f13e1201]:
+                          - text: Hiện tại bạn mới có bootstrap CI trên trung bình và thiếu kiểm định cặp
+                          - superscript [ref=f13e1202]
+                          - generic [ref=f13e1203]:
+                            - text: . Hãy bổ sung Wilcoxon signed-rank test (kiểm định phi tham số, không cần giả định phân phối chuẩn của runtime) trên hiệu cặp
+                            - generic [ref=f13e1205]:
+                              - math [ref=f13e1207]:
+                                - generic [ref=f13e1209]:
+                                  - generic [ref=f13e1210]:
+                                    - generic [ref=f13e1211]: T
+                                    - generic [ref=f13e1212]: best_fixed
+                                  - generic [ref=f13e1213]: (
+                                  - generic [ref=f13e1214]:
+                                    - generic [ref=f13e1215]: x
+                                    - generic [ref=f13e1216]: i
+                                  - generic [ref=f13e1217]: )
+                                  - generic [ref=f13e1218]: −
+                                  - generic [ref=f13e1219]:
+                                    - generic [ref=f13e1220]: T
+                                    - generic [ref=f13e1221]: model+overhead
+                                  - generic [ref=f13e1222]: (
+                                  - generic [ref=f13e1223]:
+                                    - generic [ref=f13e1224]: x
+                                    - generic [ref=f13e1225]: i
+                                  - generic [ref=f13e1226]: )
+                              - generic [aria-hidden] [ref=f13e1227]:
+                                - generic [ref=f13e1228]:
+                                  - generic [ref=f13e1229]:
+                                    - text: T
+                                    - generic [ref=f13e1230]: best_fixed
+                                  - text: (
+                                  - generic [ref=f13e1240]:
+                                    - text: x
+                                    - generic [ref=f13e1241]: i
+                                  - text: ) −
+                                - generic [ref=f13e1249]:
+                                  - generic [ref=f13e1250]:
+                                    - text: T
+                                    - generic [ref=f13e1251]: model+overhead
+                                  - text: (
+                                  - generic [ref=f13e1261]:
+                                    - text: x
+                                    - generic [ref=f13e1262]: i
+                                  - text: )
+                            - text: cho từng thành phố và từng chiều cross-city, báo cáo p-value cùng tỉ lệ truy vấn thắng/hòa/thua.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1273] [cursor=pointer]':
+                            - generic [ref=f13e1274]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e1276]:
+                        - paragraph [ref=f13e1277]:
+                          - generic [ref=f13e1278]: Về Cross-city bất đối xứng (ĐN→HN đạt 1,118× còn HN→ĐN chỉ 1,073×
+                          - superscript [ref=f13e1279]
+                          - generic [ref=f13e1280]: "): giả thuyết \"tập ĐN đa dạng cả ven đô còn HN chỉ là lõi đô thị\""
+                          - superscript [ref=f13e1281]
+                          - text: rất hợp lý nhưng hiện chỉ là suy đoán
+                          - superscript [ref=f13e1282]
+                          - generic [ref=f13e1283]: ". Bạn có thể chứng minh nhân quả cực nhanh ngay khi làm Phương án B:"
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md, MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1287] [cursor=pointer]':
+                            - generic [ref=f13e1288]:
+                              - generic [ref=f13e1289]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e1290]: + 2
+                        - list [ref=f13e1291]:
+                          - listitem [ref=f13e1292]:
+                            - paragraph [ref=f13e1293]:
+                              - text: So sánh kết quả
+                              - code [ref=f13e1294]: HN_nhỏ (lõi) → ĐN
+                              - text: với
+                              - code [ref=f13e1295]: HN_lớn (lõi + ngoại thành) → ĐN
+                              - text: .
+                          - listitem [ref=f13e1296]:
+                            - paragraph [ref=f13e1297]:
+                              - text: So sánh phân bố tỉ lệ quanh co (
+                              - code [ref=f13e1298]: detour_ratio
+                              - text: hoặc
+                              - code [ref=f13e1299]: landmark_max / haversine
+                              - text: ) giữa hai đồ thị. Nếu mở rộng Hà Nội ra ngoại thành kéo HN→ĐN tăng sát lên mức ĐN→HN, bạn biến một giả thuyết thành kết luận có bằng chứng thực nghiệm.
+                    - heading "(d) Chiến lược kể chuyện & Cách trả lời khi bảo vệ" [level=2] [ref=f13e1300]
+                    - heading "1. Định vị độ mới (Trả lời câu hỏi 4)" [level=3] [ref=f13e1301]
+                    - paragraph [ref=f13e1302]: Hãy gọi đúng tên khoa học là "Per-query Algorithm Selection for Shortest-Path Routing" (chọn thuật toán tìm đường theo từng truy vấn), không dùng "workload-aware routing" vì hệ thống chưa mô hình hóa trạng thái tải hay hàng đợi theo thời gian thực.
+                    - list [ref=f13e1303]:
+                      - listitem [ref=f13e1304]:
+                        - paragraph [ref=f13e1305]:
+                          - text: Cách trả lời câu hỏi "Khác gì xAI-for-SPP?"
+                          - superscript [ref=f13e1306]
+                          - text: ": \"Các hướng per-graph như xAI-for-SPP chọn một thuật toán cố định cho cả đồ thị. Thực nghiệm của nhóm trên cùng một đồ thị thành phố cho thấy sự phân hóa cực mạnh theo từng cặp điểm: truy vấn dưới 0,8 km Dijkstra thắng 75–94%, dải trung bình A* cạnh tranh mạnh, còn trên 12 km Bidirectional thắng áp đảo ~60%"
+                          - superscript [ref=f13e1307]
+                          - text: . Chọn ở mức đồ thị chắc chắn bỏ lỡ phần lớn tiềm năng này — RoutePick giải bài toán ở độ mịn từng truy vấn với chi phí trích đặc trưng và suy luận chỉ ~40 µs
+                          - superscript [ref=f13e1308]
+                          - text: ."
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md, MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1312] [cursor=pointer]':
+                            - generic [ref=f13e1313]:
+                              - generic [ref=f13e1314]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e1315]: + 2
+                    - 'heading "2. Selective prediction: Calibration hay Cost-sensitive? (Trả lời câu hỏi 5)" [level=3] [ref=f13e1316]'
+                    - paragraph [ref=f13e1317]:
+                      - text: Với dữ liệu bạn đang có, ngưỡng theo kỳ vọng thời gian tiết kiệm (cost-sensitive) thuyết phục hội đồng hơn hẳn ngưỡng xác suất
+                      - generic [ref=f13e1319]:
+                        - math [ref=f13e1321]:
+                          - generic [ref=f13e1322]: τ
+                        - generic [ref=f13e1326]: τ
+                      - text: đơn thuần.
+                    - list [ref=f13e1327]:
+                      - listitem [ref=f13e1328]:
+                        - paragraph [ref=f13e1329]:
+                          - generic [ref=f13e1330]:
+                            - text: "Lý do: Với bài toán chọn thuật toán, đoán sai giữa hai thuật toán chênh nhau 2% gần như vô hại, còn đoán sai khi chênh 200% mới đáng ngại. Hơn nữa, Random Forest vốn cho xác suất \"mềm\" (under-confident) khiến coverage tụt nhanh khi tăng"
+                            - generic [ref=f13e1332]:
+                              - math [ref=f13e1334]:
+                                - generic [ref=f13e1335]: τ
+                              - generic [ref=f13e1339]: τ
+                          - superscript [ref=f13e1340]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1344] [cursor=pointer]':
+                            - generic [ref=f13e1345]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e1347]:
+                        - paragraph [ref=f13e1348]:
+                          - generic [ref=f13e1349]:
+                            - text: "Cách làm gọn nhất: Giữ RF nhưng thêm Isotonic Calibration để xác suất đáng tin hơn, đồng thời tính trọng số mẫu"
+                            - generic [ref=f13e1351]:
+                              - math [ref=f13e1353]:
+                                - generic [ref=f13e1355]:
+                                  - generic [ref=f13e1356]:
+                                    - generic [ref=f13e1357]: w
+                                    - generic [ref=f13e1358]: i
+                                  - generic [ref=f13e1359]: =
+                                  - generic [ref=f13e1360]:
+                                    - generic [ref=f13e1361]: T
+                                    - generic [ref=f13e1362]: second
+                                  - generic [ref=f13e1363]: (
+                                  - generic [ref=f13e1364]:
+                                    - generic [ref=f13e1365]: x
+                                    - generic [ref=f13e1366]: i
+                                  - generic [ref=f13e1367]: )
+                                  - generic [ref=f13e1368]: −
+                                  - generic [ref=f13e1369]:
+                                    - generic [ref=f13e1370]: T
+                                    - generic [ref=f13e1371]: best
+                                  - generic [ref=f13e1372]: (
+                                  - generic [ref=f13e1373]:
+                                    - generic [ref=f13e1374]: x
+                                    - generic [ref=f13e1375]: i
+                                  - generic [ref=f13e1376]: )
+                              - generic [aria-hidden] [ref=f13e1377]:
+                                - generic [ref=f13e1378]:
+                                  - generic [ref=f13e1379]:
+                                    - text: w
+                                    - generic [ref=f13e1380]: i
+                                  - text: =
+                                - generic [ref=f13e1388]:
+                                  - generic [ref=f13e1389]:
+                                    - text: T
+                                    - generic [ref=f13e1390]: second
+                                  - text: (
+                                  - generic [ref=f13e1400]:
+                                    - text: x
+                                    - generic [ref=f13e1401]: i
+                                  - text: ) −
+                                - generic [ref=f13e1409]:
+                                  - generic [ref=f13e1410]:
+                                    - text: T
+                                    - generic [ref=f13e1411]: best
+                                  - text: (
+                                  - generic [ref=f13e1421]:
+                                    - text: x
+                                    - generic [ref=f13e1422]: i
+                                  - text: )
+                            - text: lúc huấn luyện (để mô hình tập trung vào các truy vấn mà chọn sai sẽ "đau" nhất). Khi triển khai selective prediction, so sánh trực tiếp đường cong Risk–Coverage giữa fallback về thuật toán cố định tốt nhất (tránh lấy Dijkstra làm mốc so sánh speedup ảo như bạn đã tự nhận xét ở §9.4
+                          - superscript [ref=f13e1430]
+                          - text: ).
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1434] [cursor=pointer]':
+                            - generic [ref=f13e1435]: HO_SO_DU_AN_ROUTEPICK.md
+                    - heading "3. Xử lý con số Accuracy 60–64% (Trả lời câu hỏi 6)" [level=3] [ref=f13e1437]
+                    - paragraph [ref=f13e1438]:
+                      - generic [ref=f13e1439]: Không bao giờ đặt Accuracy 60–64%
+                      - superscript [ref=f13e1440]
+                      - generic [ref=f13e1441]:
+                        - text: làm tiêu đề hay con số mở màn. Đưa nó vào bảng đầy đủ (hoặc cột phụ) và chủ động "tiêm vắc-xin" cho hội đồng bằng biểu đồ độ lệch
+                        - code [ref=f13e1442]: best-vs-second
+                        - text: ":"
+                      - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1446] [cursor=pointer]':
+                        - generic [ref=f13e1447]: HO_SO_DU_AN_ROUTEPICK.md
+                    - blockquote [ref=f13e1449]:
+                      - paragraph [ref=f13e1450]:
+                        - text: "\"Khoảng 25% truy vấn có thời gian giữa thuật toán nhất và nhì chênh nhau dưới 10%"
+                        - superscript [ref=f13e1451]
+                        - text: — nằm sát ngưỡng nhiễu đo 7%
+                        - superscript [ref=f13e1452]
+                        - generic [ref=f13e1453]: . Ở những truy vấn này, chọn thuật toán nhất hay nhì hầu như không đổi thời gian chạy, nhưng accuracy vẫn phạt 0 điểm. Vì vậy, metric đánh giá đúng bản chất bài toán tối ưu hệ thống là Net Speedup và Regret, không phải classification accuracy."
+                        - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1457] [cursor=pointer]':
+                          - generic [ref=f13e1458]:
+                            - generic [ref=f13e1459]: HO_SO_DU_AN_ROUTEPICK.md
+                            - generic [ref=f13e1460]: + 1
+                    - 'heading "4. Trả lời câu hỏi sát sườn: \"1 ms thì tiết kiệm được gì?\" (Trả lời câu hỏi 8)" [level=3] [ref=f13e1461]'
+                    - paragraph [ref=f13e1462]: "Trả lời theo cấu trúc 2 lớp (Thực nghiệm quy mô + Bài toán batch thực tế):"
+                    - list [ref=f13e1463]:
+                      - listitem [ref=f13e1464]:
+                        - paragraph [ref=f13e1465]:
+                          - generic [ref=f13e1466]: "Chứng minh bằng Scaling Study (từ Phương án B): Trình bày biểu đồ thời gian tuyệt đối tiết kiệm được tăng lên rõ rệt khi đồ thị phình từ 25k (Đà Nẵng) → 50k (HN lõi) → 120k+ đỉnh (HN mở rộng)"
+                          - superscript [ref=f13e1467]
+                          - text: . Khẳng định bài toán chạy trên mạng đường cấp tỉnh/quốc gia (vài triệu đỉnh) sẽ khuếch đại lợi ích tuyệt đối lên hàng chục mili-giây mỗi truy vấn.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1471] [cursor=pointer]':
+                            - generic [ref=f13e1472]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e1474]:
+                        - paragraph [ref=f13e1475]:
+                          - generic [ref=f13e1476]:
+                            - text: "Nhân theo workload thực tế: Trong ứng dụng giao vận hoặc tìm điểm hẹn, một lần bấm của người dùng không gọi 1 truy vấn mà gọi ma trận khoảng cách"
+                            - generic [ref=f13e1478]:
+                              - math [ref=f13e1480]:
+                                - generic [ref=f13e1482]:
+                                  - generic [ref=f13e1483]: k
+                                  - generic [ref=f13e1484]: ×
+                                  - generic [ref=f13e1485]: m
+                              - generic [aria-hidden] [ref=f13e1486]:
+                                - generic [ref=f13e1487]: k ×
+                                - generic [ref=f13e1488]: m
+                            - text: (ví dụ 20 tài xế × 50 đơn hàng = 1.000 truy vấn)
+                          - superscript [ref=f13e1489]
+                          - text: . Tiết kiệm 12–17%
+                          - superscript [ref=f13e1490]
+                          - text: trên 1.000 truy vấn tương đương giảm trực tiếp hàng trăm mili-giây độ trễ cho mỗi request và giảm thẳng chi phí CPU ở quy mô hàng triệu truy vấn/ngày.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1494] [cursor=pointer]':
+                            - generic [ref=f13e1495]:
+                              - generic [ref=f13e1496]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e1497]: + 1
+                    - heading "5. Kịch bản 3 slide mở đầu phần kết quả (Trả lời câu hỏi 10)" [level=3] [ref=f13e1498]
+                    - list [ref=f13e1499]:
+                      - listitem [ref=f13e1500]:
+                        - paragraph [ref=f13e1501]:
+                          - generic [ref=f13e1502]: "Slide 1 — The Opportunity (Tại sao cần chọn theo từng truy vấn?): Biểu đồ cột chồng tỉ lệ thắng của 3 thuật toán theo 6 dải khoảng cách (<0,8 km đến >12 km)"
+                          - superscript [ref=f13e1503]
+                          - text: ", kèm hộp chú thích độ ổn định nhãn 92–93% (chia đôi 11 lần đo)"
+                          - superscript [ref=f13e1504]
+                          - text: và vùng 25% truy vấn chênh <10%
+                          - superscript [ref=f13e1505]
+                          - generic [ref=f13e1506]: ". Thông điệp: Dữ liệu sạch, không thuật toán nào thống trị mọi dải, và vì sao không dùng accuracy làm thước đo chính."
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md, MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1510] [cursor=pointer]':
+                            - generic [ref=f13e1511]:
+                              - generic [ref=f13e1512]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e1513]: + 2
+                      - listitem [ref=f13e1514]:
+                        - paragraph [ref=f13e1515]:
+                          - generic [ref=f13e1516]: "Slide 2 — End-to-End Speedup & Inference Cost (Mô hình làm được gì thực tế?): Biểu đồ so sánh Net Speedup (đã trừ overhead ONNX) giữa Best Fixed Baseline, mô hình tốt nhất (RF/HistGB) và Oracle trên cả Đà Nẵng và Hà Nội mở rộng, có đánh dấu p-value Wilcoxon. Góc dưới nhấn mạnh bước kỹ thuật \"đắt giá\": chuyển sklearn (28–70 ms) → ONNX (~40 µs, hoặc thấp hơn sau khi cắt số cây)"
+                          - superscript [ref=f13e1517]
+                          - generic [ref=f13e1518]: ". Thông điệp: Lợi ích là thật, có ý nghĩa thống kê và đã trừ sạch chi phí AI."
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1522] [cursor=pointer]':
+                            - generic [ref=f13e1523]: HO_SO_DU_AN_ROUTEPICK.md
+                      - listitem [ref=f13e1525]:
+                        - paragraph [ref=f13e1526]:
+                          - generic [ref=f13e1527]: "Slide 3 — What Drives Performance & Generalization (Vì sao mô hình hoạt động và có tổng quát không?): Ghép đôi hai biểu đồ nhỏ: trái là Feature Ablation (cho thấy Hình học + 8 Landmark ALT đã đạt đỉnh, cấu trúc cục bộ thậm chí gây nhiễu"
+                          - superscript [ref=f13e1528]
+                          - generic [ref=f13e1529]: "); phải là Cross-city ĐN ↔ HN (kèm bằng chứng scaling/phân bố lõi–ngoại thành sau khi sửa bất biến hoán vị landmark). Thông điệp: Nhóm hiểu cơ chế vật lý/giải thuật đằng sau mô hình (độ quanh co đo bằng ALT quyết định hiệu quả của A*"
+                          - superscript [ref=f13e1530]
+                          - text: ), không chạy ML hộp đen.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1534] [cursor=pointer]':
+                            - generic [ref=f13e1535]:
+                              - generic [ref=f13e1536]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e1537]: + 1
+                    - paragraph [ref=f13e1538]:
+                      - text: Nếu muốn, bạn có thể dán nhanh đoạn code tính
+                      - code [ref=f13e1539]: Speedup
+                      - text: trong
+                      - code [ref=f13e1540]: ml/policy.py
+                      - text: và đoạn gộp cạnh trong
+                      - code [ref=f13e1541]: pipeline/build_graph.py
+                      - text: để mình rà lỗi trực tiếp luôn trong hôm nay.
+                - generic [ref=f13e1545]:
+                  - button "Câu trả lời tốt" [ref=f13e1548] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1550]: thumb_up
+                  - button "Câu trả lời không tốt" [ref=f13e1554] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1556]: thumb_down
+                  - button "Sao chép" [ref=f13e1560] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1562]: copy
+                  - button "Hiện thêm tuỳ chọn" [ref=f13e1568] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1570]: more_horiz
+            - generic [ref=f13e1572]:
+              - generic [ref=f13e1576]:
+                - generic [ref=f13e1581]:
+                  - heading "Bạn đã nói Create a Doc from your last answer." [level=5]
+                  - paragraph [ref=f13e1582]: Create a Doc from your last answer.
+                - generic [ref=f13e1583]:
+                  - button "Sao chép câu lệnh" [ref=f13e1585] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1587]: copy
+                  - generic:
+                    - button "Chỉnh sửa" [disabled]:
+                      - generic:
+                        - img [aria-hidden]: edit
+              - generic [ref=f13e1597]:
+                - generic [ref=f13e1600]:
+                  - generic:
+                    - heading "Gemini đã nói" [level=6]
+                  - generic [ref=f13e1606]:
+                    - paragraph [ref=f13e1607]: "Created your Google Doc with the full RoutePick review, prioritized 6-day action plan, methodological warnings, and defense storytelling guide:"
+                    - paragraph [ref=f13e1608]:
+                      - link "RoutePick — Đánh giá phản biện & Kế hoạch cải thiện 6 ngày" [ref=f13e1611] [cursor=pointer]:
+                        - /url: https://docs.google.com/document/d/1A4hkMY0UdY_ShzhahGVWt7x2zfWbvk95VZdoVQVIu_4/edit
+                    - iframe [ref=f13e2452]
+                - generic [ref=f13e1615]:
+                  - button "Câu trả lời tốt" [ref=f13e1618] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1620]: thumb_up
+                  - button "Câu trả lời không tốt" [ref=f13e1624] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1626]: thumb_down
+                  - button "Sao chép" [ref=f13e1630] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1632]: copy
+                  - button "Hiện thêm tuỳ chọn" [ref=f13e1638] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e1640]: more_horiz
+            - generic [ref=f13e1642]:
+              - button "PHAN_BIEN_VONG_2.md" [ref=f13e1653] [cursor=pointer]:
+                - img "Biểu tượng MD" [ref=f13e1654]
+                - generic [ref=f13e1655]: PHAN_BIEN_VONG_2
+              - generic [ref=f13e1659]:
+                - generic [ref=f13e1662]:
+                  - generic:
+                    - heading "Gemini đã nói" [level=6]
+                  - generic [ref=f13e1668]:
+                    - paragraph [ref=f13e1669]:
+                      - generic [ref=f13e1670]: "Điểm đáng ghi nhận nhất sau vòng 1 là nhóm đã tự phản biện cực tốt bằng thực nghiệm: không chỉ sửa lỗi số liệu mà còn bác bỏ luôn một khuyến nghị của chính tôi (R2) ở vòng 1 — việc giảm số cây RF từ 400 xuống 50 không cứu được độ trễ vì tồn tại ngưỡng sàn ~27–30 µs của ONNX Runtime"
+                      - superscript [ref=f13e1671]
+                      - text: . Dưới đây là lập trường chốt cho 8 câu hỏi ở Phần 5, nêu thẳng chỗ đồng thuận và chỗ phản đối R1
+                      - superscript [ref=f13e1672]
+                      - text: .
+                      - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1676] [cursor=pointer]':
+                        - generic [ref=f13e1677]:
+                          - generic [ref=f13e1678]: PHAN_BIEN_VONG_2.md
+                          - generic [ref=f13e1679]: + 1
+                    - heading "1. Mức đạt hiện tại (thang 10) & thiếu gì để lên 9,0+ mà không thêm thuật toán" [level=3] [ref=f13e1680]
+                    - list [ref=f13e1681]:
+                      - listitem [ref=f13e1682]:
+                        - paragraph [ref=f13e1683]:
+                          - generic [ref=f13e1684]: "Điểm hiện tại: 8,5–8,7/10. Việc sửa sạch bộ metric chuẩn, chứng minh cận dưới landmark 2 chiều có độ chặt trung vị 95%"
+                          - superscript [ref=f13e1685]
+                          - text: ", thêm bất biến hoán vị"
+                          - superscript [ref=f13e1686]
+                          - text: ", và đặc biệt là phát hiện hai quy luật thực nghiệm sắc nét — lợi ích ròng tăng từ 0,992× → 1,017× → 1,130× theo quy mô và thuật toán cố định tốt nhất đổi từ Bidirectional sang A* tại 116k đỉnh"
+                          - superscript [ref=f13e1687]
+                          - text: — đã đẩy đồ án vượt hẳn mặt bằng chung.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md, MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1691] [cursor=pointer]':
+                            - generic [ref=f13e1692]:
+                              - generic [ref=f13e1693]: PHAN_BIEN_VONG_2.md
+                              - generic [ref=f13e1694]: + 2
+                      - listitem [ref=f13e1695]:
+                        - paragraph [ref=f13e1696]:
+                          - generic [ref=f13e1697]: Ba mảnh ghép tối thiểu để chốt 9,0+ trước hạn đóng băng 27/11
+                          - superscript [ref=f13e1698]
+                          - text: "(không cần thêm thuật toán):"
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1702] [cursor=pointer]':
+                            - generic [ref=f13e1703]: PHAN_BIEN_VONG_2.md
+                        - list [ref=f13e1705]:
+                          - listitem [ref=f13e1706]:
+                            - paragraph [ref=f13e1707]:
+                              - generic [ref=f13e1708]:
+                                - text: "Tách bạch HistGB và MLP trong bảng chính (lỗi nhỏ dễ bị bắt nhất hiện tại): Bảng 3.1 ghi chung"
+                                - code [ref=f13e1709]: HistGB/MLP = 1,130
+                              - superscript [ref=f13e1710]
+                              - generic [ref=f13e1711]: ", nhưng bảng 3.3 cho thấy HistGB (1,130) không xuất được ONNX còn mô hình thực sự triển khai được là MLP (1,122)"
+                              - superscript [ref=f13e1712]
+                              - generic [ref=f13e1713]: . Hội đồng sẽ lập tức hỏi "net 1,130 của HistGB đã trừ độ trễ thực thi của nó chưa, hay lấy nhầm 30 µs của ONNX?" — hãy chốt hẳn MLP (1,122) làm mô hình triển khai trong bảng chính và để HistGB (1,130) làm mốc tham chiếu offline (hoặc chỉ dùng HistGB nếu bạn xuất được qua LightGBM/treelite trong <30 phút).
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1717] [cursor=pointer]':
+                                - generic [ref=f13e1718]:
+                                  - generic [ref=f13e1719]: PHAN_BIEN_VONG_2.md
+                                  - generic [ref=f13e1720]: + 1
+                          - listitem [ref=f13e1721]:
+                            - paragraph [ref=f13e1722]:
+                              - generic [ref=f13e1723]: Thêm 1 tập kiểm tra độc lập (holdout) đo ở phiên riêng cho mốc 116k (và 297k nếu xong) — tôi hoàn toàn đồng thuận với R1 ở điểm này
+                              - superscript [ref=f13e1724]
+                              - text: .
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1728] [cursor=pointer]':
+                                - generic [ref=f13e1729]: PHAN_BIEN_VONG_2.md
+                          - listitem [ref=f13e1731]:
+                            - paragraph [ref=f13e1732]:
+                              - generic [ref=f13e1733]: Khép kín câu chuyện bằng mốc 297k đang chạy
+                              - superscript [ref=f13e1734]
+                              - text: và tận dụng số liệu batch 256 (0,6–9 µs/dòng) đã đo sẵn
+                              - superscript [ref=f13e1735]
+                              - text: để minh họa bối cảnh hệ thống thực.
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1739] [cursor=pointer]':
+                                - generic [ref=f13e1740]:
+                                  - generic [ref=f13e1741]: PHAN_BIEN_VONG_2.md
+                                  - generic [ref=f13e1742]: + 1
+                    - 'heading "2. D1 — ALT: Portfolio chính, phụ lục, hay bỏ?" [level=3] [ref=f13e1743]'
+                    - list [ref=f13e1744]:
+                      - listitem [ref=f13e1745]:
+                        - paragraph [ref=f13e1746]:
+                          - generic [ref=f13e1747]: "Chốt (đồng thuận tuyệt đối với R1): KHÔNG đưa ALT vào portfolio chính; chỉ đưa vào Phụ lục nếu chạy gọn trong ≤ 3 giờ trước 27/11, còn không thì bỏ hẳn"
+                          - superscript [ref=f13e1748]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1752] [cursor=pointer]':
+                            - generic [ref=f13e1753]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e1755]:
+                        - paragraph [ref=f13e1756]:
+                          - generic [ref=f13e1757]: "Lý do: Với 16 landmark 2 chiều đã đạt độ chặt trung vị tới 95%"
+                          - superscript [ref=f13e1758]
+                          - text: ", ALT gần như chắc chắn sẽ đè bẹp Dijkstra, A* và Bidirectional trên đa số truy vấn trung bình và dài"
+                          - superscript [ref=f13e1759]
+                          - text: . Đưa ALT vào portfolio chính sát hạn đóng băng 27/11 vừa phá toàn bộ hệ thống bảng biểu vừa có nguy cơ tự triệt tiêu biên lợi ích của bài toán chọn thuật toán
+                          - superscript [ref=f13e1760]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md, MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1764] [cursor=pointer]':
+                            - generic [ref=f13e1765]:
+                              - generic [ref=f13e1766]: PHAN_BIEN_VONG_2.md
+                              - generic [ref=f13e1767]: + 2
+                      - listitem [ref=f13e1768]:
+                        - paragraph [ref=f13e1769]:
+                          - text: Tiêu chí định lượng (nếu bạn đã viết xong code
+                          - superscript [ref=f13e1770]
+                          - text: "và muốn thử 1 lần trên 116k làm phụ lục):"
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1774] [cursor=pointer]':
+                            - generic [ref=f13e1775]: PHAN_BIEN_VONG_2.md
+                        - list [ref=f13e1777]:
+                          - listitem [ref=f13e1778]:
+                            - paragraph [ref=f13e1779]: Chỉ cân nhắc thảo luận như một portfolio mở rộng khả thi khi (a) ALT thắng < 75% truy vấn VÀ (b) Oracle tổng thời gian so với "Luôn ALT" vẫn ≥ 1,10× (headroom tối thiểu 10%).
+                          - listitem [ref=f13e1780]:
+                            - paragraph [ref=f13e1781]: "Nếu ALT thắng > 80% và Oracle vs ALT tụt xuống < 1,05×, hãy giữ đúng kết quả đó trong mục Phụ lục / Thảo luận với thông điệp khoa học rất đắt: \"Khi chấp nhận tiền xử lý nặng hơn để nâng cấp thuật toán đơn (ALT), biên lợi ích của algorithm selection co lại từ 19,3% xuống X% — minh họa đánh đổi trực tiếp giữa độ mạnh của portfolio và giá trị của bộ chọn.\""
+                    - heading "3. D2 — Mốc 297k / 500k" [level=3] [ref=f13e1782]
+                    - list [ref=f13e1783]:
+                      - listitem [ref=f13e1784]:
+                        - paragraph [ref=f13e1785]:
+                          - generic [ref=f13e1786]: Dừng ở 297k, KHÔNG chạy thêm 500k vì mốc đóng băng 27/11 đã quá sát
+                          - superscript [ref=f13e1787]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1791] [cursor=pointer]':
+                            - generic [ref=f13e1792]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e1794]:
+                        - paragraph [ref=f13e1795]:
+                          - generic [ref=f13e1796]: "Nếu 297k xấu hơn 116k: BẮT BUỘC báo cáo trung thực đủ cả 4 mốc (24k / 51k / 116k / 297k) trong cùng bảng scaling, tuyệt đối không giấu 297k xuống phụ lục"
+                          - superscript [ref=f13e1797]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1801] [cursor=pointer]':
+                            - generic [ref=f13e1802]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e1804]:
+                        - paragraph [ref=f13e1805]:
+                          - generic [ref=f13e1806]: "Cách lý giải nếu 297k tụt tốc: Mốc 297k là mạng liên tỉnh Bắc Bộ"
+                          - superscript [ref=f13e1807]
+                          - text: (đồ thị thưa hơn, nhiều tuyến quốc lộ nối giữa các cụm đô thị), khác hẳn về tô-pô với đại đô thị Hà Nội 116k dày đặc. Nếu Bidirectional lấy lại ưu thế ở 297k
+                          - superscript [ref=f13e1808]
+                          - generic [ref=f13e1809]:
+                            - text: ", đó lại là bằng chứng mạnh hơn cho luận điểm cốt lõi:"
+                            - generic [ref=f13e1810]:
+                              - text: hiệu quả không chỉ là hàm đơn điệu của số đỉnh
+                              - generic [ref=f13e1812]:
+                                - math [ref=f13e1814]:
+                                  - generic [ref=f13e1815]: "N"
+                                - generic [ref=f13e1819]: "N"
+                              - text: ", mà phụ thuộc vào cả quy mô lẫn cấu trúc hình thái mạng đường (đô thị dày vs liên tỉnh thưa)."
+                            - text: Dù 297k tăng tiếp hay chững lại, bạn đều có câu chuyện khoa học đứng vững — miễn là không chọn lọc dữ liệu (cherry-pick).
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1823] [cursor=pointer]':
+                            - generic [ref=f13e1824]:
+                              - generic [ref=f13e1825]: PHAN_BIEN_VONG_2.md
+                              - generic [ref=f13e1826]: + 1
+                    - heading "4. D3/D6 — Chọn metric headline & 1 câu mở đầu phần Kết quả" [level=3] [ref=f13e1827]
+                    - list [ref=f13e1828]:
+                      - listitem [ref=f13e1829]:
+                        - paragraph [ref=f13e1830]:
+                          - generic [ref=f13e1831]: "Chọn cặp metric làm headline: Net Total-time Speedup (thông lượng tổng) kết hợp với p95 Tail Latency, và công khai Median Δ ngay trong cùng bảng như một đánh đổi (trade-off) có lý giải"
+                          - superscript [ref=f13e1832]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1836] [cursor=pointer]':
+                            - generic [ref=f13e1837]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e1839]:
+                        - paragraph [ref=f13e1840]:
+                          - generic [ref=f13e1841]: "Vì sao cặp này mạnh nhất: Ở 116k, bộ chọn chấp nhận chậm hơn A* 3,2% ở truy vấn trung vị (chênh vài chục micro-giây trên các truy vấn dễ) để chặn các ca \"trượt đuôi\" nặng nhất của A*, giúp giảm 18,6% độ trễ p95 (9,70 vs 11,91 ms) và tăng 13,0% tổng thông lượng"
+                          - superscript [ref=f13e1842]
+                          - text: . Trong kỹ thuật hệ thống, cắt đuôi p95 và tăng tổng throughput luôn quan trọng hơn vài phần trăm ở median.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1846] [cursor=pointer]':
+                            - generic [ref=f13e1847]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e1849]:
+                        - paragraph [ref=f13e1850]:
+                          - generic [ref=f13e1851]: "Về trục Batch (D3): Chỉ dùng làm luận điểm bổ trợ (một dòng số liệu từ kết quả batch 256 đã có sẵn: hạ overhead từ 30 µs xuống 0,6–9 µs/dòng"
+                          - superscript [ref=f13e1852]
+                          - text: ), không nên dựng hẳn thành trục thứ hai để "cứu" đồ thị 24k vì ở 24k ngay cả Oracle tổng thời gian cũng chỉ là 1,095×
+                          - superscript [ref=f13e1853]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1857] [cursor=pointer]':
+                            - generic [ref=f13e1858]:
+                              - generic [ref=f13e1859]: PHAN_BIEN_VONG_2.md
+                              - generic [ref=f13e1860]: + 1
+                      - listitem [ref=f13e1861]:
+                        - paragraph [ref=f13e1862]:
+                          - generic [ref=f13e1863]:
+                            - text: Câu mở đầu đề xuất cho phần Kết quả (thay
+                            - code [ref=f13e1864]: 1,130×
+                            - text: bằng
+                            - code [ref=f13e1865]: 1,122×
+                            - text: và số p95 tương ứng của MLP nếu bạn chốt MLP làm mô hình triển khai
+                          - superscript [ref=f13e1866]
+                          - text: "):"
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1870] [cursor=pointer]':
+                            - generic [ref=f13e1871]: PHAN_BIEN_VONG_2.md
+                        - blockquote [ref=f13e1873]:
+                          - paragraph [ref=f13e1874]:
+                            - generic [ref=f13e1875]: "\"Trên ba quy mô mạng đường từ 24k đến 116k đỉnh, lợi ích ròng của bộ chọn theo từng truy vấn (sau khi trừ 30 µs chi phí suy luận ONNX) tăng rõ rệt theo quy mô — từ xấp xỉ hòa vốn ở mạng nhỏ (0,992× tại 24k và 1,017× tại 51k đỉnh) lên 1,130× tổng thông lượng (CI 95%: 1,108–1,152, lấp 67% khoảng cách tới oracle) và giảm 18,6% độ trễ p95 (9,70 vs 11,91 ms) tại 116k đỉnh, đổi lại chậm hơn 3,2% ở truy vấn trung vị.\""
+                            - superscript [ref=f13e1877]
+                            - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1881] [cursor=pointer]':
+                              - generic [ref=f13e1882]: PHAN_BIEN_VONG_2.md
+                    - heading "5. D5 — Đặt kết quả âm ở 24k–51k ở đâu & trả lời hội đồng thế nào" [level=3] [ref=f13e1884]
+                    - list [ref=f13e1885]:
+                      - listitem [ref=f13e1886]:
+                        - paragraph [ref=f13e1887]:
+                          - generic [ref=f13e1888]: Đặt ngay tại bảng/biểu đồ trung tâm của phần Kết quả và đóng khung như phát hiện về điểm hòa vốn (break-even point) — không đẩy xuống phần Hạn chế (Limitations)
+                          - superscript [ref=f13e1889]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1893] [cursor=pointer]':
+                            - generic [ref=f13e1894]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e1896]:
+                        - paragraph [ref=f13e1897]:
+                          - generic [ref=f13e1898]: "Cách trả lời khi bị hỏi \"Vậy với thành phố bình thường như Đà Nẵng (24k đỉnh) thì sao?\":"
+                        - blockquote [ref=f13e1899]:
+                          - paragraph [ref=f13e1900]:
+                            - text: "\"Đó chính là đóng góp thực nghiệm quan trọng nhất của đồ án: thay vì giả định ML luôn tốt hơn, bọn em đo được ngưỡng hòa vốn cụ thể. Do chi phí nền của ONNX Runtime là hằng số ~30 µs/truy vấn"
+                            - superscript [ref=f13e1901]
+                            - text: ", ở mạng nhỏ ~24k đỉnh (runtime trung vị dưới 1 ms), chi phí quyết định triệt tiêu toàn bộ lợi ích gộp (net 0,992×)"
+                            - superscript [ref=f13e1902]
+                            - text: . Do đó, khuyến nghị kỹ thuật cho mạng cỡ Đà Nẵng ở chế độ single-query là dùng cứng Bidirectional
+                            - superscript [ref=f13e1903]
+                            - text: ; chỉ nên bật RoutePick ở mạng đại đô thị (>100k đỉnh) hoặc khi chạy theo lô (batching) để chia nhỏ chi phí suy luận xuống 0,6–9 µs/dòng
+                            - superscript [ref=f13e1904]
+                            - text: ."
+                            - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md, MD: PHAN_BIEN_VONG_2.md, MD: PHAN_BIEN_VONG_2.md và các nguồn khác. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1908] [cursor=pointer]':
+                              - generic [ref=f13e1909]:
+                                - generic [ref=f13e1910]: PHAN_BIEN_VONG_2.md
+                                - generic [ref=f13e1911]: + 3
+                    - heading "6. Kiểm định thống kê & Tập kiểm tra độc lập (Bất đồng R1 vs R2)" [level=3] [ref=f13e1912]
+                    - list [ref=f13e1913]:
+                      - listitem [ref=f13e1914]:
+                        - paragraph [ref=f13e1915]:
+                          - generic [ref=f13e1916]: "Tôi rút lại khuyến nghị Wilcoxon ở vòng 1 và đồng thuận hoàn toàn với R1: chốt dùng Paired Bootstrap CI"
+                          - superscript [ref=f13e1917]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1921] [cursor=pointer]':
+                            - generic [ref=f13e1922]: PHAN_BIEN_VONG_2.md
+                        - list [ref=f13e1924]:
+                          - listitem [ref=f13e1925]:
+                            - paragraph [ref=f13e1926]:
+                              - generic [ref=f13e1927]: "Lý do toán học cốt lõi: Kiểm định Wilcoxon đo độ dịch chuyển của vị trí/trung vị hiệu cặp. Với dữ liệu 116k của bạn — nơi median Δ âm (−3,2%) nhưng tổng thời gian (+13,0%) và p95 (+18,6%) đều thắng áp đảo"
+                              - superscript [ref=f13e1928]
+                              - generic [ref=f13e1929]: — Wilcoxon rất dễ cho kết quả không có ý nghĩa hoặc âm có ý nghĩa, phản tác dụng hoàn toàn với câu chuyện hệ thống! Paired bootstrap CI tính trực tiếp trên đúng đại lượng mục tiêu (tỉ số tổng thời gian và hiệu p95) mới là kiểm định chuẩn xác
+                              - superscript [ref=f13e1930]
+                              - text: . Nếu cần thêm p-value, hãy tính bootstrap p-value một phía cho hiệu tổng thời gian ngay từ các mẫu bootstrap đã chạy (tốn 5 dòng code, không cần chạy lại benchmark).
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1934] [cursor=pointer]':
+                                - generic [ref=f13e1935]:
+                                  - generic [ref=f13e1936]: PHAN_BIEN_VONG_2.md
+                                  - generic [ref=f13e1937]: + 1
+                      - listitem [ref=f13e1938]:
+                        - paragraph [ref=f13e1939]:
+                          - generic [ref=f13e1940]: "Về tập kiểm tra độc lập vs CV lặp lại: Đồng thuận với R1 — nên đo 1 tập holdout độc lập 2.000 truy vấn ở một phiên riêng (ưu tiên chạy cho 116k, và 297k nếu kịp)"
+                          - superscript [ref=f13e1941]
+                          - text: . Đường cong học đã bão hòa ở 3.000 mẫu nên chạy thêm 10k–100k mẫu train là lãng phí
+                          - superscript [ref=f13e1942]
+                          - generic [ref=f13e1943]: ; nhưng một tập test độc lập ở phiên đo thứ hai sẽ bịt kín hoàn toàn hai lỗi dễ bị hội đồng bắt nhất là selection bias trên CV và session drift
+                          - superscript [ref=f13e1944]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md, MD: PHAN_BIEN_VONG_2.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1948] [cursor=pointer]':
+                            - generic [ref=f13e1949]:
+                              - generic [ref=f13e1950]: PHAN_BIEN_VONG_2.md
+                              - generic [ref=f13e1951]: + 2
+                    - heading [level=3] [ref=f13e1952]:
+                      - text: 7. Rủi ro
+                      - code [ref=f13e1953]: length
+                      - text: của
+                      - code [ref=f13e1954]: pyrosm
+                      - text: sau gộp bậc 2
+                    - list [ref=f13e1955]:
+                      - listitem [ref=f13e1956]:
+                        - paragraph [ref=f13e1957]:
+                          - generic [ref=f13e1958]:
+                            - text: "Về mặt hình học: Hoàn toàn đúng — cộng dồn"
+                            - code [ref=f13e1959]: length
+                            - text: của pyrosm dọc chuỗi bậc 2 bảo toàn chính xác độ dài các đoạn đường cong
+                          - superscript [ref=f13e1960]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e1964] [cursor=pointer]':
+                            - generic [ref=f13e1965]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e1967]:
+                        - paragraph [ref=f13e1968]:
+                          - text: "Về tính admissible của heuristic Haversine: Gần như an toàn, nhưng có một khe hở kỹ thuật nhỏ (~0,3–0,5%) mà giảng viên thuật toán có thể bắt bẻ:"
+                          - code [ref=f13e1969]: pyrosm
+                          - text: thường tính
+                          - code [ref=f13e1970]: length
+                          - text: trên ellipsoid WGS84 (hoặc hệ chiếu phẳng), trong khi C++ tính Haversine trên hình cầu bán kính cố định. Trên một cạnh hoàn toàn thẳng, Haversine hình cầu có thể nhỉnh hơn
+                          - code [ref=f13e1971]: length
+                          - text: ellipsoid vài phần nghìn, về lý thuyết vi phạm nhẹ bất đẳng thức
+                          - generic [ref=f13e1973]:
+                            - math [ref=f13e1975]:
+                              - generic [ref=f13e1977]:
+                                - generic [ref=f13e1978]: w
+                                - generic [ref=f13e1979]: (
+                                - generic [ref=f13e1980]: u
+                                - generic [ref=f13e1981]: ","
+                                - generic [ref=f13e1982]: v
+                                - generic [ref=f13e1983]: )
+                                - generic [ref=f13e1984]: ≥
+                                - generic [ref=f13e1985]: h
+                                - generic [ref=f13e1986]: (
+                                - generic [ref=f13e1987]: u
+                                - generic [ref=f13e1988]: ","
+                                - generic [ref=f13e1989]: v
+                                - generic [ref=f13e1990]: )
+                            - generic [aria-hidden] [ref=f13e1991]:
+                              - generic [ref=f13e1992]: w(u, v) ≥
+                              - generic [ref=f13e1993]: h(u, v)
+                          - text: .
+                      - listitem [ref=f13e1994]:
+                        - paragraph [ref=f13e1995]: "Cách vá miễn phí trong 5 phút (không cần chạy lại benchmark):"
+                        - list [ref=f13e1996]:
+                          - listitem [ref=f13e1997]:
+                            - paragraph [ref=f13e1998]:
+                              - text: Chạy 1 script nhỏ kiểm tra
+                              - generic [ref=f13e2000]:
+                                - math [ref=f13e2002]:
+                                  - generic [ref=f13e2004]:
+                                    - generic [ref=f13e2005]:
+                                      - generic [ref=f13e2006]: r
+                                      - generic [ref=f13e2007]: min
+                                      - generic: ⁡
+                                    - generic [ref=f13e2008]: =
+                                    - generic [ref=f13e2009]:
+                                      - generic [ref=f13e2010]:
+                                        - generic [ref=f13e2011]: min
+                                        - generic: ⁡
+                                      - generic [ref=f13e2012]:
+                                        - generic [ref=f13e2013]: (
+                                        - generic [ref=f13e2014]: u
+                                        - generic [ref=f13e2015]: ","
+                                        - generic [ref=f13e2016]: v
+                                        - generic [ref=f13e2017]: )
+                                        - generic [ref=f13e2018]: ∈
+                                        - generic [ref=f13e2019]: E
+                                    - generic [ref=f13e2020]:
+                                      - generic [ref=f13e2021]:
+                                        - generic [ref=f13e2022]: length
+                                        - generic [ref=f13e2023]: (
+                                        - generic [ref=f13e2024]: u
+                                        - generic [ref=f13e2025]: ","
+                                        - generic [ref=f13e2026]: v
+                                        - generic [ref=f13e2027]: )
+                                      - generic [ref=f13e2028]:
+                                        - generic [ref=f13e2029]: haversine
+                                        - generic [ref=f13e2030]: (
+                                        - generic [ref=f13e2031]: u
+                                        - generic [ref=f13e2032]: ","
+                                        - generic [ref=f13e2033]: v
+                                        - generic [ref=f13e2034]: )
+                                - generic [aria-hidden] [ref=f13e2035]:
+                                  - generic [ref=f13e2036]:
+                                    - generic [ref=f13e2037]:
+                                      - text: r
+                                      - generic [ref=f13e2038]: min
+                                    - text: =
+                                  - generic [ref=f13e2048]:
+                                    - generic [ref=f13e2049]:
+                                      - text: min
+                                      - generic [ref=f13e2050]: (u,v)∈E
+                                    - generic [ref=f13e2063]:
+                                      - generic [ref=f13e2065]:
+                                        - generic [ref=f13e2066]: haversine
+                                        - text: (u,v)
+                                      - generic [ref=f13e2069]:
+                                        - generic [ref=f13e2070]: length
+                                        - text: (u,v)
+                              - text: trên các file
+                              - code [ref=f13e2074]: edges.csv
+                              - text: .
+                          - listitem [ref=f13e2075]:
+                            - paragraph [ref=f13e2076]:
+                              - generic [ref=f13e2077]:
+                                - text: "Ghi rõ 2 dòng trong phần Phương pháp của báo cáo: (i) trọng số cạnh là tổng"
+                                - code [ref=f13e2078]: length
+                                - text: do pyrosm cộng dồn khi gộp chuỗi bậc 2 để bảo toàn hình học đường cong
+                              - superscript [ref=f13e2079]
+                              - generic [ref=f13e2080]:
+                                - text: ; (ii) báo cáo thẳng giá trị
+                                - generic [ref=f13e2082]:
+                                  - math [ref=f13e2084]:
+                                    - generic [ref=f13e2087]:
+                                      - generic [ref=f13e2088]: r
+                                      - generic [ref=f13e2089]: min
+                                      - generic: ⁡
+                                  - generic [ref=f13e2092]:
+                                    - text: r
+                                    - generic [ref=f13e2093]: min
+                                - text: đo được (nếu
+                                - generic [ref=f13e2104]:
+                                  - math [ref=f13e2106]:
+                                    - generic [ref=f13e2108]:
+                                      - generic [ref=f13e2109]:
+                                        - generic [ref=f13e2110]: r
+                                        - generic [ref=f13e2111]: min
+                                        - generic: ⁡
+                                      - generic [ref=f13e2112]: ≥
+                                      - generic [ref=f13e2113]: 1,0
+                                  - generic [aria-hidden] [ref=f13e2114]:
+                                    - generic [ref=f13e2115]:
+                                      - generic [ref=f13e2116]:
+                                        - text: r
+                                        - generic [ref=f13e2117]: min
+                                      - text: ≥
+                                    - generic [ref=f13e2127]:
+                                      - text: "1"
+                                      - generic [ref=f13e2128]: ","
+                                      - text: "0"
+                                - text: thì chứng minh chặt tính admissible; nếu
+                                - generic [ref=f13e2130]:
+                                  - math [ref=f13e2132]:
+                                    - generic [ref=f13e2134]:
+                                      - generic [ref=f13e2135]:
+                                        - generic [ref=f13e2136]: r
+                                        - generic [ref=f13e2137]: min
+                                        - generic: ⁡
+                                      - generic [ref=f13e2138]: ≈
+                                      - generic [ref=f13e2139]: 0,997
+                                  - generic [aria-hidden] [ref=f13e2140]:
+                                    - generic [ref=f13e2141]:
+                                      - generic [ref=f13e2142]:
+                                        - text: r
+                                        - generic [ref=f13e2143]: min
+                                      - text: ≈
+                                    - generic [ref=f13e2153]:
+                                      - text: "0"
+                                      - generic [ref=f13e2154]: ","
+                                      - text: "997"
+                                - text: ", nêu rõ sai số quy chiếu cầu–ellipsoid <0,3% và dẫn kết quả lệnh"
+                                - code [ref=f13e2155]: verify
+                                - text: xác nhận 0 sai lệch khoảng cách tối ưu trên toàn bộ tập truy vấn).
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e2159] [cursor=pointer]':
+                                - generic [ref=f13e2160]: PHAN_BIEN_VONG_2.md
+                    - heading "8. Bất đồng Calibration (R1 bỏ vs R2 làm isotonic)" [level=3] [ref=f13e2162]
+                    - list [ref=f13e2163]:
+                      - listitem [ref=f13e2164]:
+                        - paragraph [ref=f13e2165]:
+                          - generic [ref=f13e2166]: "Tôi nhượng bộ phần lớn về phía R1: KHÔNG đưa isotonic calibration vào mô hình triển khai hay demo"
+                          - superscript [ref=f13e2167]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e2171] [cursor=pointer]':
+                            - generic [ref=f13e2172]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e2174]:
+                        - paragraph [ref=f13e2175]:
+                          - generic [ref=f13e2176]: "Lý do đổi quan điểm so với vòng 1: Ở vòng 1, mô hình chính là RF có accuracy chỉ 60–64% với xác suất rất \"mềm\", khiến đường Risk–Coverage gãy sớm"
+                          - superscript [ref=f13e2177]
+                          - generic [ref=f13e2178]: . Sang vòng 2, accuracy ở 116k đã nhảy lên 86,1–86,4%
+                          - superscript [ref=f13e2179]
+                          - generic [ref=f13e2180]: ", bài toán triển khai chuyển sang MLP"
+                          - superscript [ref=f13e2181]
+                          - generic [ref=f13e2182]: ", và trọng tâm câu chuyện đã dời sang Scaling Study + Hybrid rule + Cắt đuôi p95"
+                          - superscript [ref=f13e2183]
+                          - text: . Thêm isotonic calibration vào pipeline triển khai lúc này không giải quyết nút thắt 30 µs mà chỉ tăng độ phức tạp không cần thiết
+                          - superscript [ref=f13e2184]
+                          - text: .
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md, MD: PHAN_BIEN_VONG_2.md, MD: PHAN_BIEN_VONG_2.md và các nguồn khác. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e2188] [cursor=pointer]':
+                            - generic [ref=f13e2189]:
+                              - generic [ref=f13e2190]: HO_SO_DU_AN_ROUTEPICK.md
+                              - generic [ref=f13e2191]: + 4
+                      - listitem [ref=f13e2192]:
+                        - paragraph [ref=f13e2193]:
+                          - generic [ref=f13e2194]: "Mức độ làm hợp lý (tận dụng dữ liệu out-of-fold có sẵn, mất ~30 phút): Không chạy thí nghiệm mới"
+                          - superscript [ref=f13e2195]
+                          - generic [ref=f13e2196]: ; nếu báo cáo vẫn giữ tiểu mục Selective Prediction, chỉ vẽ nhanh so sánh offline trên dự đoán ngoài fold giữa ngưỡng xác suất thô và ngưỡng có isotonic (hoặc ngưỡng theo kỳ vọng tiết kiệm thời gian) trên tập 116k. Nếu calibration không cải thiện rõ đường Risk–Coverage của MLP, cắt gọn mục Selective Prediction xuống nửa trang phụ trợ trong báo cáo và bỏ hẳn khỏi slide để dồn thời lượng thuyết trình cho Scaling Study và p95.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e2200] [cursor=pointer]':
+                            - generic [ref=f13e2201]: PHAN_BIEN_VONG_2.md
+                - generic [ref=f13e2206]:
+                  - button "Câu trả lời tốt" [ref=f13e2209] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2211]: thumb_up
+                  - button "Câu trả lời không tốt" [ref=f13e2215] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2217]: thumb_down
+                  - button "Sao chép" [ref=f13e2221] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2223]: copy
+                  - button "Hiện thêm tuỳ chọn" [ref=f13e2229] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2231]: more_horiz
+            - generic [ref=f13e2233]:
+              - generic [ref=f13e2237]:
+                - generic [ref=f13e2242]:
+                  - heading "Bạn đã nói Create a md from your last answer." [level=5]
+                  - paragraph [ref=f13e2243]: Create a md from your last answer.
+                - generic [ref=f13e2244]:
+                  - button "Sao chép câu lệnh" [ref=f13e2246] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2248]: copy
+                  - generic:
+                    - button "Chỉnh sửa" [disabled]:
+                      - generic:
+                        - img [aria-hidden]: edit
+              - generic [ref=f13e2258]:
+                - generic [ref=f13e2261]:
+                  - generic:
+                    - heading "Gemini đã nói" [level=6]
+                  - generic [ref=f13e2267]:
+                    - paragraph [ref=f13e2268]: I will now create a Markdown file with the complete Round 2 review and final recommendations for RoutePick so you can easily save, edit, or share it.
+                    - generic [ref=f13e2273]:
+                      - generic [ref=f13e2274]:
+                        - generic [ref=f13e2275]:
+                          - generic [ref=f13e2276]: RoutePick — Phản biện Vòng 2 (R2)
+                          - generic:
+                            - button "Đã lưu các thay đổi" [disabled]:
+                              - generic:
+                                - img [aria-hidden]: cloud_done
+                          - generic:
+                            - button "Phiên bản trước" [disabled]:
+                              - generic:
+                                - img [aria-hidden]: undo
+                          - generic:
+                            - button "Phiên bản tiếp theo" [disabled]:
+                              - generic:
+                                - img [aria-hidden]: redo
+                        - generic:
+                          - button "Xuất" [disabled]:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img [aria-hidden]: file_export
+                                - generic:
+                                  - generic:
+                                    - generic: Xuất
+                                    - generic:
+                                      - img [aria-hidden]: keyboard_arrow_down
+                        - generic:
+                          - button "Chia sẻ" [disabled]:
+                            - generic:
+                              - img [aria-hidden]: share_2
+                        - button "Toàn màn hình" [ref=f13e2301] [cursor=pointer]:
+                          - img [aria-hidden] [ref=f13e2303]: expand_content
+                        - button "Đóng" [ref=f13e2306] [cursor=pointer]:
+                          - img [aria-hidden] [ref=f13e2308]: close
+                      - generic "Trình chỉnh sửa Canvas" [ref=f13e2456]:
+                        - heading "RoutePick — Phản biện Vòng 2 (Chốt lập trường R2)" [level=1] [ref=f13e2457]
+                        - paragraph [ref=f13e2458]:
+                          - text: "Điểm đáng ghi nhận nhất sau vòng 1 là nhóm đã tự phản biện cực tốt bằng thực nghiệm: không chỉ sửa lỗi số liệu mà còn"
+                          - strong [ref=f13e2459]: bác bỏ luôn một khuyến nghị của chính tôi (R2) ở vòng 1
+                          - text: — việc giảm số cây RF từ 400 xuống 50 không cứu được độ trễ vì tồn tại ngưỡng sàn ~27–30
+                          - generic [ref=f13e2460]:
+                            - generic [ref=f13e2464] [cursor=pointer]:
+                              - text: μ
+                              - generic [ref=f13e2465]: s
+                            - text: $$
+                          - text: của ONNX Runtime. Dưới đây là lập trường chốt cho 8 câu hỏi ở Phần 5, nêu thẳng chỗ đồng thuận và chỗ phản đối R1.
+                        - heading "1. Mức đạt hiện tại (thang 10) & thiếu gì để lên 9,0+ mà không thêm thuật toán" [level=2] [ref=f13e2466]
+                        - list [ref=f13e2467]:
+                          - listitem [ref=f13e2468]:
+                            - paragraph [ref=f13e2469]:
+                              - strong [ref=f13e2470]: "Điểm hiện tại: 8,5–8,7/10."
+                              - text: Việc sửa sạch bộ metric chuẩn, chứng minh cận dưới landmark 2 chiều có độ chặt trung vị 95%, thêm bất biến hoán vị, và đặc biệt là phát hiện hai quy luật thực nghiệm sắc nét — lợi ích ròng tăng từ
+                              - generic [ref=f13e2471]:
+                                - generic [ref=f13e2472] [cursor=pointer]: 0, 992×
+                                - text: $$
+                              - text: lên
+                              - generic [ref=f13e2476]:
+                                - generic [ref=f13e2477] [cursor=pointer]: 1, 017×
+                                - text: $$
+                              - text: rồi
+                              - generic [ref=f13e2481]:
+                                - generic [ref=f13e2482] [cursor=pointer]: 1, 130×
+                                - text: $$
+                              - text: theo quy mô và thuật toán cố định tốt nhất đổi từ Bidirectional sang A* tại 116k đỉnh — đã đẩy đồ án vượt hẳn mặt bằng chung.
+                          - listitem [ref=f13e2486]:
+                            - paragraph [ref=f13e2487]:
+                              - strong [ref=f13e2488]: Ba mảnh ghép tối thiểu để chốt 9,0+ trước hạn đóng băng 27/11
+                              - text: "(không cần thêm thuật toán):"
+                            - list [ref=f13e2489]:
+                              - listitem [ref=f13e2490]:
+                                - paragraph [ref=f13e2491]:
+                                  - strong [ref=f13e2492]: "Tách bạch HistGB và MLP trong bảng chính (lỗi nhỏ dễ bị bắt nhất hiện tại):"
+                                  - text: Bảng 3.1 ghi chung
+                                  - code [ref=f13e2493]: HistGB/MLP = 1,130
+                                  - text: ", nhưng bảng 3.3 cho thấy HistGB (1,130)"
+                                  - emphasis [ref=f13e2494]: không xuất được ONNX
+                                  - text: còn mô hình thực sự triển khai được là MLP (1,122). Hội đồng sẽ lập tức hỏi
+                                  - emphasis [ref=f13e2495]: "\"net 1,130 của HistGB đã trừ độ trễ thực thi của nó chưa, hay lấy nhầm 30"
+                                  - generic [ref=f13e2496]:
+                                    - generic [ref=f13e2500] [cursor=pointer]:
+                                      - text: μ
+                                      - generic [ref=f13e2501]: s
+                                    - text: $$
+                                  - emphasis [ref=f13e2502]: của ONNX?"
+                                  - text: — hãy chốt hẳn
+                                  - strong [ref=f13e2503]: MLP (1,122)
+                                  - text: làm mô hình triển khai trong bảng chính và để HistGB (1,130) làm mốc tham chiếu offline (hoặc chỉ dùng HistGB nếu bạn xuất được qua LightGBM/treelite trong dưới 30 phút).
+                              - listitem [ref=f13e2504]:
+                                - paragraph [ref=f13e2505]:
+                                  - strong [ref=f13e2506]: Thêm 1 tập kiểm tra độc lập (holdout) đo ở phiên riêng
+                                  - text: cho mốc 116k (và 297k nếu xong) — tôi hoàn toàn đồng thuận với R1 ở điểm này.
+                              - listitem [ref=f13e2507]:
+                                - paragraph [ref=f13e2508]:
+                                  - strong [ref=f13e2509]: Khép kín câu chuyện bằng mốc 297k đang chạy
+                                  - text: và tận dụng số liệu batch 256 (0,6–9
+                                  - generic [ref=f13e2510]:
+                                    - generic [ref=f13e2514] [cursor=pointer]:
+                                      - text: μ
+                                      - generic [ref=f13e2515]: s
+                                    - text: $$
+                                  - text: /dòng) đã đo sẵn để minh họa bối cảnh hệ thống thực.
+                        - 'heading "2. D1 — ALT: Portfolio chính, phụ lục, hay bỏ?" [level=2] [ref=f13e2516]'
+                        - list [ref=f13e2517]:
+                          - listitem [ref=f13e2518]:
+                            - paragraph [ref=f13e2519]:
+                              - strong [ref=f13e2520]: "Chốt (đồng thuận tuyệt đối với R1): KHÔNG đưa ALT vào portfolio chính; chỉ đưa vào Phụ lục nếu chạy gọn trong"
+                              - generic [ref=f13e2521]:
+                                - generic [aria-hidden] [ref=f13e2524] [cursor=pointer]:
+                                  - generic [ref=f13e2525]: ≤
+                                  - generic [ref=f13e2526]: "3"
+                                - text: $$
+                              - strong [ref=f13e2527]: giờ trước 27/11, còn không thì bỏ hẳn.
+                          - listitem [ref=f13e2528]:
+                            - paragraph [ref=f13e2529]:
+                              - strong [ref=f13e2530]: "Lý do:"
+                              - text: Với 16 landmark 2 chiều đã đạt độ chặt trung vị tới 95%, ALT gần như chắc chắn sẽ đè bẹp Dijkstra, A* và Bidirectional trên đa số truy vấn trung bình và dài. Đưa ALT vào portfolio chính sát hạn đóng băng 27/11 vừa phá toàn bộ hệ thống bảng biểu vừa có nguy cơ tự triệt tiêu biên lợi ích của bài toán chọn thuật toán.
+                          - listitem [ref=f13e2531]:
+                            - paragraph [ref=f13e2532]:
+                              - strong [ref=f13e2533]: "Tiêu chí định lượng (nếu bạn đã viết xong code và muốn thử 1 lần trên 116k làm phụ lục):"
+                            - list [ref=f13e2534]:
+                              - listitem [ref=f13e2535]:
+                                - paragraph [ref=f13e2536]:
+                                  - text: Chỉ cân nhắc thảo luận như một portfolio mở rộng khả thi khi
+                                  - strong [ref=f13e2537]: (a) ALT thắng
+                                  - generic [ref=f13e2538]:
+                                    - generic [aria-hidden] [ref=f13e2541] [cursor=pointer]:
+                                      - generic [ref=f13e2542]: <
+                                      - generic [ref=f13e2543]: 75%
+                                    - text: $$
+                                  - strong [ref=f13e2544]: truy vấn
+                                  - text: VÀ
+                                  - strong [ref=f13e2545]: (b) Oracle tổng thời gian so với "Luôn ALT" vẫn
+                                  - generic [ref=f13e2546]:
+                                    - generic [aria-hidden] [ref=f13e2549] [cursor=pointer]:
+                                      - generic [ref=f13e2550]: ≥
+                                      - generic [ref=f13e2551]: 1, 10×
+                                    - text: $$
+                                  - text: (headroom tối thiểu 10%).
+                              - listitem [ref=f13e2552]:
+                                - paragraph [ref=f13e2553]:
+                                  - text: Nếu ALT thắng
+                                  - generic [ref=f13e2554]:
+                                    - generic [aria-hidden] [ref=f13e2557] [cursor=pointer]:
+                                      - generic [ref=f13e2558]: ">"
+                                      - generic [ref=f13e2559]: 80%
+                                    - text: $$
+                                  - text: và Oracle vs ALT tụt xuống
+                                  - generic [ref=f13e2560]:
+                                    - generic [aria-hidden] [ref=f13e2563] [cursor=pointer]:
+                                      - generic [ref=f13e2564]: <
+                                      - generic [ref=f13e2565]: 1, 05×
+                                    - text: $$
+                                  - text: ", hãy giữ đúng kết quả đó trong mục"
+                                  - strong [ref=f13e2566]: Phụ lục / Thảo luận
+                                  - text: "với thông điệp khoa học rất đắt:"
+                                  - emphasis [ref=f13e2567]: "\"Khi chấp nhận tiền xử lý nặng hơn để nâng cấp thuật toán đơn (ALT), biên lợi ích của algorithm selection co lại từ 19,3% xuống"
+                                  - generic [ref=f13e2568]:
+                                    - generic [ref=f13e2569] [cursor=pointer]: X%
+                                    - text: $$
+                                  - emphasis [ref=f13e2573]: — minh họa đánh đổi trực tiếp giữa độ mạnh của portfolio và giá trị của bộ chọn."
+                        - heading "3. D2 — Mốc 297k / 500k" [level=2] [ref=f13e2574]
+                        - list [ref=f13e2575]:
+                          - listitem [ref=f13e2576]:
+                            - paragraph [ref=f13e2577]:
+                              - strong [ref=f13e2578]: Dừng ở 297k, KHÔNG chạy thêm 500k
+                              - text: vì mốc đóng băng 27/11 đã quá sát.
+                          - listitem [ref=f13e2579]:
+                            - paragraph [ref=f13e2580]:
+                              - strong [ref=f13e2581]: "Nếu 297k xấu hơn 116k: BẮT BUỘC báo cáo trung thực đủ cả 4 mốc (24k / 51k / 116k / 297k) trong cùng bảng scaling"
+                              - text: ", tuyệt đối không giấu 297k xuống phụ lục."
+                          - listitem [ref=f13e2582]:
+                            - paragraph [ref=f13e2583]:
+                              - strong [ref=f13e2584]: "Cách lý giải nếu 297k tụt tốc:"
+                              - text: "Mốc 297k là mạng liên tỉnh Bắc Bộ (đồ thị thưa hơn, nhiều tuyến quốc lộ nối giữa các cụm đô thị), khác hẳn về tô-pô với đại đô thị Hà Nội 116k dày đặc. Nếu Bidirectional lấy lại ưu thế ở 297k, đó lại là bằng chứng mạnh hơn cho luận điểm cốt lõi:"
+                              - emphasis [ref=f13e2585]: hiệu quả không chỉ là hàm đơn điệu của số đỉnh
+                              - generic [ref=f13e2586]:
+                                - generic [ref=f13e2587] [cursor=pointer]: "N"
+                                - text: $$
+                              - emphasis [ref=f13e2591]: ", mà phụ thuộc vào cả quy mô lẫn cấu trúc hình thái mạng đường (đô thị dày vs liên tỉnh thưa)."
+                              - text: Dù 297k tăng tiếp hay chững lại, bạn đều có câu chuyện khoa học đứng vững — miễn là không chọn lọc dữ liệu (cherry-pick).
+                        - heading "4. D3/D6 — Chọn metric headline & 1 câu mở đầu phần Kết quả" [level=2] [ref=f13e2592]
+                        - list [ref=f13e2593]:
+                          - listitem [ref=f13e2594]:
+                            - paragraph [ref=f13e2595]:
+                              - strong [ref=f13e2596]: "Chọn cặp metric làm headline:"
+                              - strong [ref=f13e2597]: Net Total-time Speedup (thông lượng tổng)
+                              - text: kết hợp với
+                              - strong [ref=f13e2598]: p95 Tail Latency
+                              - text: ", và công khai"
+                              - strong [ref=f13e2599]: Median
+                              - generic [ref=f13e2600]:
+                                - generic [ref=f13e2601] [cursor=pointer]: Δ
+                                - text: $$
+                              - text: ngay trong cùng bảng như một đánh đổi (trade-off) có lý giải.
+                          - listitem [ref=f13e2605]:
+                            - paragraph [ref=f13e2606]:
+                              - strong [ref=f13e2607]: "Vì sao cặp này mạnh nhất:"
+                              - text: Ở 116k, bộ chọn chấp nhận chậm hơn A* 3,2% ở truy vấn trung vị (chênh vài chục micro-giây trên các truy vấn dễ) để
+                              - strong [ref=f13e2608]: chặn các ca "trượt đuôi" nặng nhất của A
+                              - text: "*, giúp giảm"
+                              - strong [ref=f13e2609]: 18,6% độ trễ p95
+                              - text: (9,70 vs 11,91 ms) và tăng
+                              - strong [ref=f13e2610]: 13,0% tổng thông lượng
+                              - text: . Trong kỹ thuật hệ thống, cắt đuôi p95 và tăng tổng throughput luôn quan trọng hơn vài phần trăm ở median.
+                          - listitem [ref=f13e2611]:
+                            - paragraph [ref=f13e2612]:
+                              - strong [ref=f13e2613]: "Về trục Batch (D3):"
+                              - text: Chỉ dùng làm
+                              - strong [ref=f13e2614]: luận điểm bổ trợ
+                              - text: "(một dòng số liệu từ kết quả batch 256 đã có sẵn: hạ overhead từ 30"
+                              - generic [ref=f13e2615]:
+                                - generic [ref=f13e2619] [cursor=pointer]:
+                                  - text: μ
+                                  - generic [ref=f13e2620]: s
+                                - text: $$
+                              - text: xuống 0,6–9
+                              - generic [ref=f13e2621]:
+                                - generic [ref=f13e2625] [cursor=pointer]:
+                                  - text: μ
+                                  - generic [ref=f13e2626]: s
+                                - text: $$
+                              - text: /dòng), không nên dựng hẳn thành trục thứ hai để "cứu" đồ thị 24k vì ở 24k ngay cả Oracle tổng thời gian cũng chỉ là
+                              - generic [ref=f13e2627]:
+                                - generic [ref=f13e2628] [cursor=pointer]: 1, 095×
+                                - text: $$
+                              - text: .
+                          - listitem [ref=f13e2632]:
+                            - paragraph [ref=f13e2633]:
+                              - strong [ref=f13e2634]: Câu mở đầu đề xuất cho phần Kết quả
+                              - text: (thay
+                              - generic [ref=f13e2635]:
+                                - generic [ref=f13e2636] [cursor=pointer]: 1, 130×
+                                - text: $$
+                              - text: bằng
+                              - generic [ref=f13e2640]:
+                                - generic [ref=f13e2641] [cursor=pointer]: 1, 122×
+                                - text: $$
+                              - text: "và số p95 tương ứng của MLP nếu bạn chốt MLP làm mô hình triển khai):"
+                        - blockquote [ref=f13e2645]:
+                          - paragraph [ref=f13e2646]:
+                            - emphasis [ref=f13e2647]: "\"Trên ba quy mô mạng đường từ 24k đến 116k đỉnh, lợi ích ròng của bộ chọn theo từng truy vấn (sau khi trừ 30"
+                            - generic [ref=f13e2648]:
+                              - generic [ref=f13e2652] [cursor=pointer]:
+                                - text: μ
+                                - generic [ref=f13e2653]: s
+                              - text: $$
+                            - emphasis [ref=f13e2654]: chi phí suy luận ONNX) tăng rõ rệt theo quy mô — từ xấp xỉ hòa vốn ở mạng nhỏ (
+                            - generic [ref=f13e2655]:
+                              - generic [ref=f13e2656] [cursor=pointer]: 0, 992×
+                              - text: $$
+                            - emphasis [ref=f13e2660]: tại 24k và
+                            - generic [ref=f13e2661]:
+                              - generic [ref=f13e2662] [cursor=pointer]: 1, 017×
+                              - text: $$
+                            - emphasis [ref=f13e2666]: tại 51k đỉnh) lên
+                            - generic [ref=f13e2667]:
+                              - generic [ref=f13e2668] [cursor=pointer]: 1, 130×
+                              - text: $$
+                            - emphasis [ref=f13e2672]:
+                              - strong [ref=f13e2673]: tổng thông lượng
+                              - text: "(CI 95%: 1,108–1,152, lấp 67% khoảng cách tới oracle) và"
+                              - strong [ref=f13e2674]: giảm 18,6% độ trễ p95
+                              - text: (9,70 vs 11,91 ms) tại 116k đỉnh, đổi lại chậm hơn 3,2% ở truy vấn trung vị."
+                        - heading "5. D5 — Đặt kết quả âm ở 24k–51k ở đâu & trả lời hội đồng thế nào" [level=2] [ref=f13e2675]
+                        - list [ref=f13e2676]:
+                          - listitem [ref=f13e2677]:
+                            - paragraph [ref=f13e2678]:
+                              - strong [ref=f13e2679]: Đặt ngay tại bảng/biểu đồ trung tâm của phần Kết quả
+                              - text: và đóng khung như
+                              - strong [ref=f13e2680]: phát hiện về điểm hòa vốn (break-even point)
+                              - text: — không đẩy xuống phần Hạn chế (Limitations).
+                          - listitem [ref=f13e2681]:
+                            - paragraph [ref=f13e2682]:
+                              - strong [ref=f13e2683]: Cách trả lời khi bị hỏi
+                              - emphasis [ref=f13e2684]:
+                                - strong [ref=f13e2685]: "\"Vậy với thành phố bình thường như Đà Nẵng (24k đỉnh) thì sao?\""
+                              - strong [ref=f13e2686]: ":"
+                        - blockquote [ref=f13e2687]:
+                          - paragraph [ref=f13e2688]:
+                            - emphasis [ref=f13e2689]: "\"Đó chính là đóng góp thực nghiệm quan trọng nhất của đồ án: thay vì giả định ML luôn tốt hơn, bọn em đo được ngưỡng hòa vốn cụ thể. Do chi phí nền của ONNX Runtime là hằng số ~30"
+                            - generic [ref=f13e2690]:
+                              - generic [ref=f13e2694] [cursor=pointer]:
+                                - text: μ
+                                - generic [ref=f13e2695]: s
+                              - text: $$
+                            - emphasis [ref=f13e2696]: /truy vấn, ở mạng nhỏ ~24k đỉnh (runtime trung vị dưới 1 ms), chi phí quyết định triệt tiêu toàn bộ lợi ích gộp (net
+                            - generic [ref=f13e2697]:
+                              - generic [ref=f13e2698] [cursor=pointer]: 0, 992×
+                              - text: $$
+                            - emphasis [ref=f13e2702]: ). Do đó, khuyến nghị kỹ thuật cho mạng cỡ Đà Nẵng ở chế độ single-query là dùng cứng Bidirectional; chỉ nên bật RoutePick ở mạng đại đô thị (
+                            - generic [ref=f13e2703]:
+                              - generic [aria-hidden] [ref=f13e2706] [cursor=pointer]:
+                                - generic [ref=f13e2707]: ">"
+                                - generic [ref=f13e2708]:
+                                  - text: "100"
+                                  - generic [ref=f13e2709]: k
+                              - text: $$
+                            - emphasis [ref=f13e2710]: đỉnh) hoặc khi chạy theo lô (batching) để chia nhỏ chi phí suy luận xuống 0,6–9
+                            - generic [ref=f13e2711]:
+                              - generic [ref=f13e2715] [cursor=pointer]:
+                                - text: μ
+                                - generic [ref=f13e2716]: s
+                              - text: $$
+                            - emphasis [ref=f13e2717]: /dòng."
+                        - heading "6. Kiểm định thống kê & Tập kiểm tra độc lập (Bất đồng R1 vs R2)" [level=2] [ref=f13e2718]
+                        - list [ref=f13e2719]:
+                          - listitem [ref=f13e2720]:
+                            - paragraph [ref=f13e2721]:
+                              - strong [ref=f13e2722]: "Tôi rút lại khuyến nghị Wilcoxon ở vòng 1 và đồng thuận hoàn toàn với R1: chốt dùng Paired Bootstrap CI."
+                            - list [ref=f13e2723]:
+                              - listitem [ref=f13e2724]:
+                                - paragraph [ref=f13e2725]:
+                                  - strong [ref=f13e2726]: "Lý do toán học cốt lõi:"
+                                  - text: Kiểm định Wilcoxon đo độ dịch chuyển của
+                                  - emphasis [ref=f13e2727]: vị trí/trung vị
+                                  - text: hiệu cặp. Với dữ liệu 116k của bạn — nơi
+                                  - strong [ref=f13e2728]: median
+                                  - generic [ref=f13e2729]:
+                                    - generic [ref=f13e2730] [cursor=pointer]: Δ
+                                    - text: $$
+                                  - strong [ref=f13e2734]: âm (
+                                  - generic [ref=f13e2735]:
+                                    - generic [ref=f13e2736] [cursor=pointer]: −3, 2%
+                                    - text: $$
+                                  - strong [ref=f13e2740]: )
+                                  - text: nhưng
+                                  - strong [ref=f13e2741]: tổng thời gian (
+                                  - generic [ref=f13e2742]:
+                                    - generic [ref=f13e2743] [cursor=pointer]: +13, 0%
+                                    - text: $$
+                                  - strong [ref=f13e2747]: ) và p95 (
+                                  - generic [ref=f13e2748]:
+                                    - generic [ref=f13e2749] [cursor=pointer]: +18, 6%
+                                    - text: $$
+                                  - strong [ref=f13e2753]: ) đều thắng áp đảo
+                                  - text: — Wilcoxon rất dễ cho kết quả không có ý nghĩa hoặc
+                                  - emphasis [ref=f13e2754]: âm có ý nghĩa
+                                  - text: ", phản tác dụng hoàn toàn với câu chuyện hệ thống. Paired bootstrap CI tính trực tiếp trên đúng đại lượng mục tiêu (tỉ số tổng thời gian và hiệu p95) mới là kiểm định chuẩn xác. Nếu cần thêm p-value, hãy tính bootstrap p-value một phía cho hiệu tổng thời gian ngay từ các mẫu bootstrap đã chạy (tốn 5 dòng code, không cần chạy lại benchmark)."
+                          - listitem [ref=f13e2755]:
+                            - paragraph [ref=f13e2756]:
+                              - strong [ref=f13e2757]: "Về tập kiểm tra độc lập vs CV lặp lại:"
+                              - strong [ref=f13e2758]: Đồng thuận với R1 — nên đo 1 tập holdout độc lập 2.000 truy vấn ở một phiên riêng
+                              - text: (ưu tiên chạy cho 116k, và 297k nếu kịp). Đường cong học đã bão hòa ở 3.000 mẫu nên chạy thêm 10k–100k mẫu train là lãng phí; nhưng một tập test độc lập ở phiên đo thứ hai sẽ bịt kín hoàn toàn hai lỗi dễ bị hội đồng bắt nhất là
+                              - emphasis [ref=f13e2759]: selection bias
+                              - text: trên CV và
+                              - emphasis [ref=f13e2760]: session drift
+                              - text: .
+                        - heading [level=2] [ref=f13e2761]:
+                          - text: 7. Rủi ro
+                          - code [ref=f13e2762]: length
+                          - text: của
+                          - code [ref=f13e2763]: pyrosm
+                          - text: sau gộp bậc 2
+                        - list [ref=f13e2764]:
+                          - listitem [ref=f13e2765]:
+                            - paragraph [ref=f13e2766]:
+                              - strong [ref=f13e2767]: "Về mặt hình học:"
+                              - strong [ref=f13e2768]: Hoàn toàn đúng
+                              - text: — cộng dồn
+                              - code [ref=f13e2769]: length
+                              - text: của
+                              - code [ref=f13e2770]: pyrosm
+                              - text: dọc chuỗi bậc 2 bảo toàn chính xác độ dài các đoạn đường cong.
+                          - listitem [ref=f13e2771]:
+                            - paragraph [ref=f13e2772]:
+                              - strong [ref=f13e2773]: "Về tính admissible của heuristic Haversine:"
+                              - text: "Gần như an toàn, nhưng có một khe hở kỹ thuật nhỏ (~0,3–0,5%) mà giảng viên thuật toán có thể bắt bẻ:"
+                              - code [ref=f13e2774]: pyrosm
+                              - text: thường tính
+                              - code [ref=f13e2775]: length
+                              - text: trên ellipsoid WGS84 (hoặc hệ chiếu phẳng), trong khi C++ tính Haversine trên hình cầu bán kính cố định. Trên một cạnh hoàn toàn thẳng, Haversine hình cầu có thể nhỉnh hơn
+                              - code [ref=f13e2776]: length
+                              - text: ellipsoid vài phần nghìn, về lý thuyết vi phạm nhẹ bất đẳng thức
+                              - generic [ref=f13e2777]:
+                                - generic [aria-hidden] [ref=f13e2780] [cursor=pointer]:
+                                  - generic [ref=f13e2781]: w(u, v) ≥
+                                  - generic [ref=f13e2782]: h(u, v)
+                                - text: $$
+                              - text: .
+                          - listitem [ref=f13e2783]:
+                            - paragraph [ref=f13e2784]:
+                              - strong [ref=f13e2785]: "Cách vá miễn phí trong 5 phút (không cần chạy lại benchmark):"
+                            - list [ref=f13e2786]:
+                              - listitem [ref=f13e2787]:
+                                - paragraph [ref=f13e2788]:
+                                  - text: Chạy 1 script nhỏ kiểm tra
+                                  - generic [ref=f13e2789]:
+                                    - generic [aria-hidden] [ref=f13e2792] [cursor=pointer]:
+                                      - generic [ref=f13e2793]:
+                                        - generic [ref=f13e2794]:
+                                          - text: r
+                                          - generic [ref=f13e2795]: min
+                                        - text: =
+                                      - generic [ref=f13e2805]:
+                                        - generic [ref=f13e2806]:
+                                          - generic [ref=f13e2807]: min
+                                          - generic [ref=f13e2808]: (u,v)∈E
+                                        - generic [ref=f13e2821]:
+                                          - generic [ref=f13e2823]:
+                                            - generic [ref=f13e2824]: haversine
+                                            - text: (u,v)
+                                          - generic [ref=f13e2827]:
+                                            - generic [ref=f13e2828]: length
+                                            - text: (u,v)
+                                    - text: $$
+                                  - text: trên các file
+                                  - code [ref=f13e2832]: edges.csv
+                                  - text: .
+                              - listitem [ref=f13e2833]:
+                                - paragraph [ref=f13e2834]:
+                                  - text: "Ghi rõ 2 dòng trong phần Phương pháp của báo cáo:"
+                                  - emphasis [ref=f13e2835]: (i)
+                                  - text: trọng số cạnh là tổng
+                                  - code [ref=f13e2836]: length
+                                  - text: do
+                                  - code [ref=f13e2837]: pyrosm
+                                  - text: cộng dồn khi gộp chuỗi bậc 2 để bảo toàn hình học đường cong;
+                                  - emphasis [ref=f13e2838]: (ii)
+                                  - text: báo cáo thẳng giá trị
+                                  - generic [ref=f13e2839]:
+                                    - generic [ref=f13e2844] [cursor=pointer]:
+                                      - text: r
+                                      - generic [ref=f13e2845]: min
+                                    - text: $$
+                                  - text: đo được (nếu
+                                  - generic [ref=f13e2855]:
+                                    - generic [aria-hidden] [ref=f13e2858] [cursor=pointer]:
+                                      - generic [ref=f13e2859]:
+                                        - generic [ref=f13e2860]:
+                                          - text: r
+                                          - generic [ref=f13e2861]: min
+                                        - text: ≥
+                                      - generic [ref=f13e2871]: 1, 0
+                                    - text: $$
+                                  - text: thì chứng minh chặt tính admissible; nếu
+                                  - generic [ref=f13e2872]:
+                                    - generic [aria-hidden] [ref=f13e2875] [cursor=pointer]:
+                                      - generic [ref=f13e2876]:
+                                        - generic [ref=f13e2877]:
+                                          - text: r
+                                          - generic [ref=f13e2878]: min
+                                        - text: ≈
+                                      - generic [ref=f13e2888]: 0, 997
+                                    - text: $$
+                                  - text: ", nêu rõ sai số quy chiếu cầu–ellipsoid"
+                                  - generic [ref=f13e2889]:
+                                    - generic [aria-hidden] [ref=f13e2892] [cursor=pointer]:
+                                      - generic [ref=f13e2893]: <
+                                      - generic [ref=f13e2894]: 0, 3%
+                                    - text: $$
+                                  - text: và dẫn kết quả lệnh
+                                  - code [ref=f13e2895]: verify
+                                  - text: xác nhận
+                                  - strong [ref=f13e2896]: 0 sai lệch khoảng cách tối ưu
+                                  - text: trên toàn bộ tập truy vấn).
+                        - heading "8. Bất đồng Calibration (R1 bỏ vs R2 làm isotonic)" [level=2] [ref=f13e2897]
+                        - list [ref=f13e2898]:
+                          - listitem [ref=f13e2899]:
+                            - paragraph [ref=f13e2900]:
+                              - strong [ref=f13e2901]: "Tôi nhượng bộ phần lớn về phía R1: KHÔNG đưa isotonic calibration vào mô hình triển khai hay demo."
+                          - listitem [ref=f13e2902]:
+                            - paragraph [ref=f13e2903]:
+                              - strong [ref=f13e2904]: "Lý do đổi quan điểm so với vòng 1:"
+                              - text: Ở vòng 1, mô hình chính là RF có accuracy chỉ 60–64% với xác suất rất "mềm", khiến đường Risk–Coverage gãy sớm. Sang vòng 2, accuracy ở 116k đã nhảy lên
+                              - strong [ref=f13e2905]: 86,1–86,4%
+                              - text: ", bài toán triển khai chuyển sang"
+                              - strong [ref=f13e2906]: MLP
+                              - text: ", và trọng tâm câu chuyện đã dời sang"
+                              - strong [ref=f13e2907]: Scaling Study + Hybrid rule + Cắt đuôi p95
+                              - text: . Thêm isotonic calibration vào pipeline triển khai lúc này không giải quyết nút thắt 30
+                              - generic [ref=f13e2908]:
+                                - generic [ref=f13e2912] [cursor=pointer]:
+                                  - text: μ
+                                  - generic [ref=f13e2913]: s
+                                - text: $$
+                              - text: mà chỉ tăng độ phức tạp không cần thiết.
+                          - listitem [ref=f13e2914]:
+                            - paragraph [ref=f13e2915]:
+                              - strong [ref=f13e2916]: "Mức độ làm hợp lý (tận dụng dữ liệu out-of-fold có sẵn, mất ~30 phút):"
+                              - text: Không chạy thí nghiệm mới; nếu báo cáo vẫn giữ tiểu mục
+                              - emphasis [ref=f13e2917]: Selective Prediction
+                              - text: ", chỉ vẽ nhanh so sánh offline trên dự đoán ngoài fold giữa ngưỡng xác suất thô và ngưỡng có isotonic (hoặc ngưỡng theo kỳ vọng tiết kiệm thời gian) trên tập 116k. Nếu calibration không cải thiện rõ đường Risk–Coverage của MLP,"
+                              - strong [ref=f13e2918]: cắt gọn mục Selective Prediction xuống nửa trang phụ trợ trong báo cáo và bỏ hẳn khỏi slide
+                              - text: để dồn thời lượng thuyết trình cho Scaling Study và p95.
+                    - paragraph [ref=f13e2312]:
+                      - text: I have created
+                      - code [ref=f13e2313]: PHAN_BIEN_VONG_2_R2.md
+                      - text: with all 8 Round 2 responses cleanly formatted in Markdown. Let me know if you would like to add a quick summary table at the top or adjust anything before sharing it with the other reviewer.
+                - generic [ref=f13e2317]:
+                  - button "Câu trả lời tốt" [ref=f13e2320] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2322]: thumb_up
+                  - button "Câu trả lời không tốt" [ref=f13e2326] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2328]: thumb_down
+                  - button "Sao chép" [ref=f13e2332] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2334]: copy
+                  - button "Hiện thêm tuỳ chọn" [ref=f13e2340] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e2342]: more_horiz
+            - generic [ref=f13e2984]:
+              - generic [ref=f13e2988]:
+                - generic [ref=f13e2991] [cursor=pointer]:
+                  - generic [ref=f13e2993]:
+                    - heading "Bạn đã nói Đã áp dụng đúng 8 câu trả lời của bạn (và bản R1 của bên kia). Số thay đổi đáng kể vì chi phí quyết …" [level=5]
+                    - paragraph [ref=f13e2994]: Đã áp dụng đúng 8 câu trả lời của bạn (và bản R1 của bên kia). Số thay đổi đáng kể vì chi phí quyết định đo thật là 48,1 µs ONNX + 3 µs trích đặc trưng = 51 µs (không phải 30 µs), và tôi chốt MỘT pipeline MLP cho mọi mốc.
+                    - paragraph [ref=f13e2995]
+                    - paragraph [ref=f13e2996]: "Số cuối (tổng thời gian, net, baseline = thuật toán cố định tốt nhất từng dataset):"
+                    - paragraph [ref=f13e2997]: "- 24k: net 0,928 (−7,7%), median −3,6%, p95 −4,0%, oracle 1,095"
+                    - paragraph [ref=f13e2998]: "- 51k: net 0,973 (−2,8%), median −7,2%, p95 −1,9%, oracle 1,108"
+                    - paragraph [ref=f13e2999]: "- 116k: net 1,107 (+9,7%), median −9,5%, p95 +16,4%, oracle 1,193 → ăn 55% headroom"
+                    - paragraph [ref=f13e3000]: "- 297k (mốc mới): net 1,057 (+5,4%), median −2,7%, p95 +9,5%, oracle 1,109 → ăn 52%"
+                    - paragraph [ref=f13e3001]
+                    - paragraph [ref=f13e3002]: "297k KHÔNG đơn điệu: headroom co lại (oracle 1,109 vs 1,193) vì mạng liên tỉnh dài và A* đã gần tối ưu. Tôi báo cáo đủ 4 mốc như R1 yêu cầu."
+                    - paragraph [ref=f13e3003]
+                    - paragraph [ref=f13e3004]: "Phát hiện mới: median bị chậm đúng bằng chi phí quyết định. Nếu chỉ gọi model cho truy vấn >10 km (coverage 30% ở 116k): 116k còn net 1,099 (−9,0% tổng), p95 +14,6%, median chỉ −0,7%; 297k net 1,056, median −0,9%."
+                    - paragraph [ref=f13e3005]
+                    - paragraph [ref=f13e3006]: "Haversine: r_min = 0,9994 trên mọi cạnh (22% cạnh lệch <0,06% do ellipsoid vs cầu), verify 0 sai lệch trên 12.000 truy vấn."
+                    - paragraph [ref=f13e3007]
+                    - paragraph [ref=f13e3008]: "Ba câu cần bạn chốt:"
+                    - paragraph [ref=f13e3009]: 1) Headline nên là 1,107 với median −9,5%, hay bản gated 1,099 với median −0,7%?
+                    - paragraph [ref=f13e3010]: 2) Với chi phí 51 µs, 24k/51k thành 0,93/0,97 — gọi là "hoà vốn" hay đổi framing thành "chỉ đáng dùng cho đồ thị lớn"?
+                    - paragraph [ref=f13e3011]: "3) 4 ngày còn lại: ưu tiên holdout 2.000/dataset + ALT phụ lục + đồng bộ demo, hay cố cải thiện 116k (LightGBM export, thêm đặc trưng)?"
+                  - button "Mở rộng" [ref=f13e3012]:
+                    - img [aria-hidden] [ref=f13e3015]: expand_more
+                - generic [ref=f13e3018]:
+                  - button "Sao chép câu lệnh" [ref=f13e3020] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e3022]: copy
+                  - generic:
+                    - button "Chỉnh sửa" [disabled]:
+                      - generic:
+                        - img [aria-hidden]: edit
+              - generic [ref=f13e3032]:
+                - generic [ref=f13e3035]:
+                  - generic:
+                    - heading "Gemini đã nói" [level=6]
+                  - generic [ref=f13e3041]:
+                    - paragraph [ref=f13e3042]:
+                      - text: Bộ số mới lần này rất đáng tin cậy — đặc biệt là phát hiện chi phí quyết định 51 µs chính là nguyên nhân làm chậm median và kết quả kiểm tra Haversine (
+                      - generic [ref=f13e3044]:
+                        - math [ref=f13e3046]:
+                          - generic [ref=f13e3048]:
+                            - generic [ref=f13e3049]:
+                              - generic [ref=f13e3050]: r
+                              - generic [ref=f13e3051]: min
+                              - generic: ⁡
+                            - generic [ref=f13e3052]: =
+                            - generic [ref=f13e3053]: 0,9994
+                        - generic [aria-hidden] [ref=f13e3054]:
+                          - generic [ref=f13e3055]:
+                            - generic [ref=f13e3056]:
+                              - text: r
+                              - generic [ref=f13e3057]: min
+                            - text: =
+                          - generic [ref=f13e3067]:
+                            - text: "0"
+                            - generic [ref=f13e3068]: ","
+                            - text: "9994"
+                      - text: ", 0 sai lệch trên 12.000 truy vấn) đã bịt kín hoàn toàn khe hở hình học. Dưới đây là phương án chốt gọn cho 3 câu hỏi của bạn:"
+                    - heading [level=3] [ref=f13e3069]:
+                      - text: "1. Chốt Headline: Chọn bản Gated ("
+                      - code [ref=f13e3070]: 1,099
+                      - text: ", median"
+                      - code [ref=f13e3071]: −0,7%
+                      - text: ) làm cấu hình chính
+                    - paragraph [ref=f13e3072]:
+                      - text: Hãy đưa bản Gated (>10 km) làm cấu hình triển khai và con số headline, đồng thời đặt
+                      - generic [ref=f13e3073]:
+                        - text: bản Ungated (
+                        - code [ref=f13e3074]: 1,107
+                        - text: )
+                      - text: "ngay cạnh trong bảng so sánh chính sách (như một bước tinh chỉnh kỹ thuật có chủ đích):"
+                    - list [ref=f13e3075]:
+                      - listitem [ref=f13e3076]:
+                        - paragraph [ref=f13e3077]:
+                          - text: "Đánh đổi quá hời về mặt hệ thống: Ở 116k, bạn chỉ đổi 0,8 điểm phần trăm tổng tốc độ ("
+                          - code [ref=f13e3078]: 1,107
+                          - text: →
+                          - code [ref=f13e3079]: 1,099
+                          - text: ; và ở 297k gần như không đổi
+                          - code [ref=f13e3080]: 1,057
+                          - text: →
+                          - code [ref=f13e3081]: 1,056
+                          - text: ) để xóa gần sạch tác dụng phụ trên truy vấn thông thường (
+                          - code [ref=f13e3082]: median −9,5%
+                          - text: →
+                          - code [ref=f13e3083]: −0,7%
+                          - text: ", tương đương nằm gọn trong nhiễu đo). Với bản ungated, hội đồng sẽ lập tức hỏi \"vì sao đa số người dùng lại bị chậm đi gần 10%?\" — còn với bản gated, câu trả lời trở nên cực kỳ thuyết phục: không làm chậm ca phổ biến, cắt 14,6% độ trễ đuôi p95 và giảm 9,0% tổng thời gian chạy."
+                      - listitem [ref=f13e3084]:
+                        - paragraph [ref=f13e3085]: "Nâng tầm giá trị kỹ thuật: Phát hiện \"median chậm đúng bằng 51 µs gọi ONNX → áp dụng distance gating >10 km chỉ gọi ML trên 30% truy vấn nặng\" cho thấy bạn làm kỹ thuật hệ thống thực sự chứ không chỉ gắn model ML lên đồ thị."
+                      - listitem [ref=f13e3086]:
+                        - paragraph [ref=f13e3087]:
+                          - text: "Lưu ý nhỏ để không bị bắt lỗi chọn ngưỡng: Đừng tune ngưỡng"
+                          - code [ref=f13e3088]: 10 km
+                          - text: quá sát trên tập test; hãy gọi nó là một ngưỡng chọn thô theo miền (hoặc chọn trên tập train) và
+                          - generic [ref=f13e3089]:
+                            - text: kiểm chứng nguyên ngưỡng
+                            - code [ref=f13e3090]: 10 km
+                            - text: đó trên tập holdout 2.000 truy vấn
+                          - text: . Ngoài ra, bạn nên thử áp luôn bản gated
+                          - code [ref=f13e3091]: ">10 km"
+                          - text: lên hai mốc 24k và 51k — khả năng cao mức âm ở hai mốc này sẽ co lại rất đáng kể vì 70% truy vấn ngắn không còn gánh 51 µs nữa.
+                    - heading [level=3] [ref=f13e3092]:
+                      - text: 2. Framing cho 24k (
+                      - code [ref=f13e3093]: 0,928
+                      - text: ) & 51k (
+                      - code [ref=f13e3094]: 0,973
+                      - text: "): Bỏ chữ \"hòa vốn\", dùng khung \"ngưỡng quy mô & cấu trúc\""
+                    - paragraph [ref=f13e3095]:
+                      - text: Tuyệt đối không gọi
+                      - code [ref=f13e3096]: 0,928
+                      - text: "(−7,7%) là \"hòa vốn\" — một giảng viên kỹ tính sẽ phản bác ngay rằng chậm hơn gần 8% không thể gọi là hòa. Thay vào đó, hãy định khung thẳng thắn và chính xác hơn nữa, tận dụng luôn kết quả không đơn điệu của mốc 297k:"
+                    - list [ref=f13e3097]:
+                      - listitem [ref=f13e3098]:
+                        - paragraph [ref=f13e3099]:
+                          - generic [ref=f13e3100]:
+                            - text: Gọi 24k (
+                            - code [ref=f13e3101]: 0,928
+                            - text: ) và 51k (
+                            - code [ref=f13e3102]: 0,973
+                            - text: ") là vùng chi phối bởi chi phí quyết định (overhead-dominated regime):"
+                          - text: thời gian tìm đường quá ngắn nên 51 µs chi phí suy luận lớn hơn phần thời gian tiết kiệm được.
+                      - listitem [ref=f13e3103]:
+                        - paragraph [ref=f13e3104]:
+                          - generic [ref=f13e3105]: "Khung kết luận chuẩn xác hơn câu \"chỉ đáng dùng cho đồ thị lớn\":"
+                          - text: Vì mốc 297k (
+                          - code [ref=f13e3106]: 1,056
+                          - text: ", oracle"
+                          - code [ref=f13e3107]: 1,109
+                          - text: ) có biên lợi ích hẹp hơn 116k (
+                          - code [ref=f13e3108]: 1,099
+                          - text: ", oracle"
+                          - code [ref=f13e3109]: 1,193
+                          - text: "), bạn không nên khẳng định \"đồ thị càng lớn càng lãi\". Hãy phát biểu thành một quy luật 2 điều kiện rất đẹp:"
+                        - blockquote [ref=f13e3110]:
+                          - paragraph [ref=f13e3111]:
+                            - generic [ref=f13e3112]: "\"Per-query algorithm selection chỉ mang lại lợi ích ròng dương khi thỏa đồng thời hai điều kiện: (1) chi phí truy vấn đủ lớn so với ngưỡng sàn 51 µs của ONNX (đồ thị >100k đỉnh hoặc các truy vấn dài >10 km), và (2) cấu trúc mạng đủ phức tạp để không một thuật toán cố định nào thống trị tuyệt đối (đô thị dày đặc 116k có headroom 19,3%, cao hơn mạng liên tỉnh thưa 297k vốn có nhiều tuyến thẳng dài phù hợp sẵn với A"
+                            - text: — headroom 10,9%)."*
+                    - 'heading "3. Ưu tiên 4 ngày tới mốc đóng băng 27/11: Chọn dứt khoát Nhánh 1" [level=3] [ref=f13e3113]'
+                    - paragraph [ref=f13e3114]: "Hãy dồn toàn lực cho Holdout 2.000/dataset + ALT phụ lục (nếu gọn) + Đồng bộ demo/báo cáo, và bỏ qua việc ép LightGBM export hay thêm đặc trưng cho 116k:"
+                    - list [ref=f13e3115]:
+                      - listitem [ref=f13e3116]:
+                        - paragraph [ref=f13e3117]:
+                          - generic [ref=f13e3118]: "Vì sao không nên cố cày thêm 116k: MLP đã ăn 55% headroom ở 116k và 52% headroom ở 297k — đây là mức khai thác rất vững trên một pipeline duy nhất thống nhất cho cả 4 mốc. Cố thêm đặc trưng hoặc debug export LightGBM trong lúc sát hạn đóng băng 27/11"
+                          - superscript [ref=f13e3259]
+                          - text: vừa rủi ro vỡ tính đồng nhất của hệ thống, vừa chỉ thêm được tối đa 1–2% — không hề làm thay đổi điểm hội đồng.
+                          - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e3263] [cursor=pointer]':
+                            - generic [ref=f13e3264]: PHAN_BIEN_VONG_2.md
+                      - listitem [ref=f13e3126]:
+                        - paragraph [ref=f13e3127]: "Thứ tự làm an toàn cho 4 ngày trước 27/11:"
+                        - list [ref=f13e3128]:
+                          - listitem [ref=f13e3129]:
+                            - paragraph [ref=f13e3130]:
+                              - generic [ref=f13e3131]:
+                                - text: "Ngày 1 (23–24/11) — Tập Holdout độc lập 2.000 truy vấn (đo phiên riêng): Chạy 116k và 297k trước (hai mốc mang lại lợi ích dương, cần bằng chứng ngoài phiên đo mạnh nhất); còn 24k và 51k chạy sau nếu kịp giờ máy. Đánh giá thẳng đúng bộ MLP + ngưỡng gated"
+                                - code [ref=f13e3132]: ">10 km"
+                                - text: đã chốt trên holdout để bịt kín lỗi selection bias và session drift
+                              - superscript [ref=f13e3266]
+                              - text: .
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e3270] [cursor=pointer]':
+                                - generic [ref=f13e3271]: PHAN_BIEN_VONG_2.md
+                          - listitem [ref=f13e3140]:
+                            - paragraph [ref=f13e3141]: "Ngày 2 (25/11) — ALT phụ lục (giới hạn cứng ≤ 3 giờ): Chỉ cần benchmark ALT trên đúng mốc 116k để có một tiểu mục phụ lục sắc nét trả lời câu hỏi \"Nếu thay bằng ALT thì sao?\" — quá 3 giờ mà phát sinh lỗi thì dừng ngay, không cố."
+                          - listitem [ref=f13e3142]:
+                            - paragraph [ref=f13e3143]:
+                              - generic [ref=f13e3144]:
+                                - text: "Ngày 3 (26/11) — Đồng bộ Demo & Pipeline: Cập nhật đúng model MLP ONNX + luật gated"
+                                - code [ref=f13e3145]: ">10 km"
+                                - text: vào FastAPI/demo (và tăng số lần đo live lên 9 lấy median như kế hoạch trước
+                              - superscript [ref=f13e3273]
+                              - text: ). Chạy thử toàn bộ luồng demo offline một lượt.
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: HO_SO_DU_AN_ROUTEPICK.md và MD: PHAN_BIEN_VONG_2.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e3277] [cursor=pointer]':
+                                - generic [ref=f13e3278]:
+                                  - generic [ref=f13e3279]: HO_SO_DU_AN_ROUTEPICK.md
+                                  - generic [ref=f13e3280]: + 1
+                          - listitem [ref=f13e3154]:
+                            - paragraph [ref=f13e3155]:
+                              - generic [ref=f13e3156]: "Ngày 4 (27/11) — Đóng băng thí nghiệm & Quét sạch số cũ: Xuất lại toàn bộ hình/bảng từ bộ kết quả mới nhất để sẵn sàng 3 ngày cuối (28–30/11)"
+                              - superscript [ref=f13e3281]
+                              - text: viết/rà báo cáo và 15 slide tiếng Anh
+                              - superscript [ref=f13e3282]
+                              - generic [ref=f13e3159]:
+                                - text: ", chắc chắn không còn sót bất kỳ con số cũ nào ("
+                                - code [ref=f13e3160]: 1,123
+                                - text: ","
+                                - code [ref=f13e3161]: 30 µs
+                                - text: ", hay mô tả chưa trừ overhead)."
+                              - 'button "Xem thông tin chi tiết từ nguồn trích dẫn: MD: PHAN_BIEN_VONG_2.md và MD: HO_SO_DU_AN_ROUTEPICK.md. Nhấn phím Enter để mở hộp thoại nguồn." [ref=f13e3286] [cursor=pointer]':
+                                - generic [ref=f13e3287]:
+                                  - generic [ref=f13e3288]: PHAN_BIEN_VONG_2.md
+                                  - generic [ref=f13e3289]: + 1
+                    - paragraph [ref=f13e3169]:
+                      - text: "Về phần Haversine, bạn chỉ cần ghi gọn 2 câu trong mục Phương pháp: trọng số cạnh dùng"
+                      - code [ref=f13e3170]: length
+                      - text: cộng dồn từ
+                      - code [ref=f13e3171]: pyrosm
+                      - text: để giữ hình học đường cong, kiểm tra toàn bộ cạnh cho
+                      - generic [ref=f13e3173]:
+                        - math [ref=f13e3175]:
+                          - generic [ref=f13e3177]:
+                            - generic [ref=f13e3178]:
+                              - generic [ref=f13e3179]: r
+                              - generic [ref=f13e3180]: min
+                              - generic: ⁡
+                            - generic [ref=f13e3181]: =
+                            - generic [ref=f13e3182]: min
+                            - generic: ⁡
+                            - generic [ref=f13e3183]: (
+                            - generic [ref=f13e3184]: length
+                            - generic [ref=f13e3185]: /
+                            - generic [ref=f13e3186]: haversine
+                            - generic [ref=f13e3187]: )
+                            - generic [ref=f13e3188]: =
+                            - generic [ref=f13e3189]: 0,9994
+                        - generic [aria-hidden] [ref=f13e3190]:
+                          - generic [ref=f13e3191]:
+                            - generic [ref=f13e3192]:
+                              - text: r
+                              - generic [ref=f13e3193]: min
+                            - text: =
+                          - generic [ref=f13e3203]:
+                            - text: min(
+                            - generic [ref=f13e3204]: length
+                            - text: /
+                            - generic [ref=f13e3205]: haversine
+                            - text: ) =
+                          - generic [ref=f13e3206]:
+                            - text: "0"
+                            - generic [ref=f13e3207]: ","
+                            - text: "9994"
+                      - text: (sai lệch cầu–ellipsoid <0,06% trên 22% cạnh) và lệnh
+                      - code [ref=f13e3208]: verify
+                      - text: xác nhận 0 sai lệch độ dài đường đi tối ưu trên toàn bộ 12.000 truy vấn — vừa trung thực tuyệt đối, vừa không để lại bất kỳ điểm hở nào. Nếu bạn cần mình rà nhanh bảng số holdout hoặc viết lại câu chữ cho 3 slide kết quả sau khi chạy xong ngày 25–26/11, cứ gửi lên nhé.
+                - generic [ref=f13e3212]:
+                  - button "Câu trả lời tốt" [ref=f13e3215] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e3217]: thumb_up
+                  - button "Câu trả lời không tốt" [ref=f13e3221] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e3223]: thumb_down
+                  - button "Sao chép" [ref=f13e3234] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e3236]: copy
+                  - button "Hiện thêm tuỳ chọn" [ref=f13e3242] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f13e3244]: more_horiz
+            - generic [ref=f13e3294]:
+              - generic [ref=f13e3297] [cursor=pointer]:
+                - generic [ref=f13e3299]:
+                  - 'heading "Bạn đã nói Đã chốt theo bạn và R1: dùng bản GATED (>10 km) làm headline, giữ bản ungated làm hàng đối chứng, fr…" [level=5]'
+                  - paragraph [ref=f13e3300]: "Đã chốt theo bạn và R1: dùng bản GATED (>10 km) làm headline, giữ bản ungated làm hàng đối chứng, freeze 10 km cho mọi dataset, holdout chỉ chấm một cấu hình."
+                  - paragraph [ref=f13e3301]
+                  - paragraph [ref=f13e3302]: "Một dữ kiện mới đáng chú ý — ALT đã đo xong ở 116k (verify khớp 100% trên 1.000 truy vấn):"
+                  - paragraph [ref=f13e3303]: "- Tổng thời gian: ALT 1.566 ms vs A* 8.011 ms vs Bidirectional 8.554 ms (ALT nhanh 5,1× so với A*)."
+                  - paragraph [ref=f13e3304]: "- ALT thắng 97,6% truy vấn; median ALT/A* = 0,316."
+                  - paragraph [ref=f13e3305]: "- Oracle 4 thuật toán = 1.560 ms → **oracle4 / always-ALT = 1,004**, tức headroom sụp từ 19,3% xuống **0,4%**."
+                  - paragraph [ref=f13e3306]
+                  - paragraph [ref=f13e3307]: "Đúng như hai bạn cảnh báo: thêm ALT là bài toán chọn gần như biến mất. Tôi sẽ để ALT ở phụ lục với thông điệp \"giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio\", không đưa vào portfolio chính."
+                  - paragraph [ref=f13e3308]
+                  - paragraph [ref=f13e3309]: Holdout 2.000 truy vấn/dataset (seed 2027) đang đo ở phiên riêng. File đóng băng đã ghi trước khi sinh; tôi sẽ cập nhật nó sang cấu hình gated 10 km TRƯỚC khi mở kết quả holdout. Nếu có gì cần chốt thêm trước lúc đó, nói ngay.
+                - button "Mở rộng" [ref=f13e3310]:
+                  - img [aria-hidden] [ref=f13e3313]: expand_more
+              - generic [ref=f13e3316]:
+                - button "Sao chép câu lệnh" [ref=f13e3318] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f13e3320]: copy
+                - generic:
+                  - button "Chỉnh sửa" [disabled]:
+                    - generic:
+                      - img [aria-hidden]: edit
+        - generic:
+          - status [ref=f13e2344]
+          - generic [ref=f13e2345]:
+            - button [aria-hidden]:
+              - generic:
+                - img [aria-hidden]: arrow_downward
+          - generic [ref=f13e2352]:
+            - button "Nội dung tải lên và công cụ" [ref=f13e2358] [cursor=pointer]:
+              - img [aria-hidden] [ref=f13e2360]: plus
+            - textbox "Nhập câu lệnh cho Gemini" [active] [ref=f13e2367]:
+              - text: Hỏi Gemini
+              - paragraph [ref=f13e3340]
+            - generic [ref=f13e2369]:
+              - group [ref=f13e2372]:
+                - button "Mở công cụ chọn chế độ, hiện tại là Neon Cao" [ref=f13e2373]:
+                  - generic [ref=f13e2375]:
+                    - generic [ref=f13e2376]: Neon
+                    - generic [ref=f13e2377]: Cao
+                    - img [aria-hidden] [ref=f13e2379]: keyboard_arrow_down
+              - generic [ref=f13e2382]:
+                - text: mic
+                - button "Ngừng tạo câu trả lời" [ref=f13e3343] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f13e3345]: stop
+          - paragraph [ref=f13e2393]: Gemini là một AI và có thể mắc sai sót.
+    - generic [ref=f13e2397]:
+      - generic: play_arrow
+      - button "Mở trình đơn thao tác đối với cuộc trò chuyện." [ref=f13e2400] [cursor=pointer]:
+        - img [aria-hidden] [ref=f13e2402]: more_vert
+  - generic [ref=f13e2404]: Gemini đang soạn câu trả lời
