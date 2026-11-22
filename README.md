@@ -87,7 +87,21 @@ cd web; npm install; npm run dev
 ```
 
 Mở http://localhost:5173 — click hai điểm A/B trên bản đồ rồi bấm "Chạy và so sánh".
-Thêm `?demo=1` để tự chạy một truy vấn mẫu, `?city=ha_noi` để đổi thành phố.
+Thêm `?demo=1` để tự chạy một truy vấn mẫu, `?city=ha_noi` để đổi thành phố,
+`?demo=1&q=643` để chạy đúng một truy vấn trong bộ benchmark (dùng khi rehearsal).
+
+![Demo RoutePick](docs/figures/demo_da_nang.png)
+
+## Giao diện
+
+Giao diện demo đi theo hướng **institutional / editorial** thay vì dashboard tối:
+nền giấy ấm `#faf8f3`, mực `#1a1d23`, navy `#1e3a5f` cho dữ liệu chính và terracotta
+`#a16207` cho điểm nhấn; tiêu đề serif (Lora), nội dung Be Vietnam Pro, số dùng
+IBM Plex Mono với `tabular-nums`. Font được **tự host** trong `web/public/fonts`
+(kèm subset tiếng Việt) nên bảo vệ offline không bị lỗi dấu.
+
+Design system được chốt bằng skill `ui-ux-pro-max` và lưu tại
+[`design-system/routepick/MASTER.md`](design-system/routepick/MASTER.md).
 
 ## Ghi chú kỹ thuật
 
@@ -101,7 +115,9 @@ Thêm `?demo=1` để tự chạy một truy vấn mẫu, `?city=ha_noi` để �
 
 ## Tài liệu
 
-- [`docs/BAO_CAO_RoutePick.md`](docs/BAO_CAO_RoutePick.md) – báo cáo đầy đủ (20+ trang khi in).
+- [`docs/BAO_CAO_RoutePick.md`](docs/BAO_CAO_RoutePick.md) – báo cáo đầy đủ (nguồn Markdown).
+- [`docs/BAO_CAO_RoutePick.docx`](docs/BAO_CAO_RoutePick.docx) / [`docs/BAO_CAO_RoutePick.pdf`](docs/BAO_CAO_RoutePick.pdf) – bản nộp (31 trang, có bìa, mục lục, số trang).
+- [`docs/SLIDES_RoutePick.html`](docs/SLIDES_RoutePick.html) – 15 slide tiếng Anh, tự chứa, mở offline.
 - [`docs/experiments.md`](docs/experiments.md) – nhật ký thí nghiệm E1–E7.
 - [`DE_TAI_RoutePick.md`](DE_TAI_RoutePick.md) – đề tài chi tiết + Q&A bảo vệ.
 - [`KE_HOACH_RoutePick.md`](KE_HOACH_RoutePick.md) – kế hoạch triển khai.
