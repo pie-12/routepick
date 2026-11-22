@@ -1,0 +1,85 @@
+{
+  "n": 1000,
+  "accuracy": 0.585,
+  "macro_f1": 0.5811405013074352,
+  "balanced_accuracy": 0.5588623857416568,
+  "best_fixed": "bidir",
+  "mean_speedup_vs_best_fixed": 1.1176496491518246,
+  "mean_regret": 0.16272477460392082,
+  "mean_regret_pct": 16.272477460392082,
+  "win_rate_vs_best_fixed": 0.279,
+  "worst_slowdown_vs_best_fixed": 2.425663909447105,
+  "oracle_speedup_vs_best_fixed": 1.2656874294235063,
+  "predicted_mix": {
+    "dijkstra": 91,
+    "astar": 306,
+    "bidir": 603
+  },
+  "mean_speedup_vs_dijkstra": 1.5537446191228659,
+  "mean_speedup_vs_astar": 1.1096745234124146,
+  "mean_speedup_vs_bidir": 1.1176496491518246,
+  "speedup_ci95": [
+    1.096586716126132,
+    1.1398451577412796
+  ],
+  "regret_ci95": [
+    0.1421125127216212,
+    0.1844594205446448
+  ],
+  "per_bucket": {
+    "far": {
+      "accuracy": 0.5733333333333334,
+      "mean_speedup_vs_best_fixed": 1.0269227250090482,
+      "mean_regret": 0.18177671707660495
+    },
+    "mid": {
+      "accuracy": 0.595,
+      "mean_speedup_vs_best_fixed": 1.0895882446525398,
+      "mean_regret": 0.15920149845564727
+    },
+    "near": {
+      "accuracy": 0.5833333333333334,
+      "mean_speedup_vs_best_fixed": 1.0923101025614448,
+      "mean_regret": 0.1483705336622682
+    }
+  },
+  "baselines": {
+    "always_dijkstra": {
+      "mean_speedup_vs_best_fixed": 0.8263193934640725,
+      "mean_regret": 0.7559006118369598
+    },
+    "always_astar": {
+      "mean_speedup_vs_best_fixed": 1.1091887129396314,
+      "mean_regret": 0.22565569336849217
+    },
+    "always_bidir": {
+      "mean_speedup_vs_best_fixed": 1.0,
+      "mean_regret": 0.26568742942350637
+    }
+  },
+  "model_dir": "ml\\models\\da_nang",
+  "features_file": "data/processed/ha_noi_features.csv",
+  "label": "Da Nang -> Ha Noi",
+  "true_mix": {
+    "dijkstra": 154,
+    "astar": 407,
+    "bidir": 439
+  },
+  "confusion": {
+    "astar": {
+      "astar": 179,
+      "bidir": 103,
+      "dijkstra": 24
+    },
+    "bidir": {
+      "astar": 215,
+      "bidir": 332,
+      "dijkstra": 56
+    },
+    "dijkstra": {
+      "astar": 13,
+      "bidir": 4,
+      "dijkstra": 74
+    }
+  }
+}

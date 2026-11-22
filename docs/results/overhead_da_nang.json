@@ -1,0 +1,10 @@
+{
+  "city": "da_nang",
+  "n_queries": 300,
+  "feature_extraction_us_per_query": 31.333666665886994,
+  "model_predict_us_per_query": 457.6973333314527,
+  "total_overhead_us_per_query": 489.0309999973397,
+  "median_search_ms": 0.7013,
+  "best_fixed_median_ms": 0.67085,
+  "overhead_pct_of_search": 69.73206901430767
+}

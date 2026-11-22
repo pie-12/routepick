@@ -1,0 +1,12 @@
+{
+  "city": "da_nang",
+  "model": "rf",
+  "n_features": 30,
+  "sklearn_single_row_us": 64560.32733333511,
+  "onnx_single_row_us": 39.75499999796739,
+  "speedup_x": 1623.9549072226382,
+  "agreement_onnx_vs_sklearn": 1.0,
+  "median_search_ms": 0.7013,
+  "onnx_overhead_pct_of_search": 5.668758020528645,
+  "sklearn_overhead_pct_of_search": 9205.807405295182
+}

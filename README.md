@@ -2,131 +2,106 @@
 
 **Query-level algorithm selection for shortest paths on Vietnamese road networks.**
 
-RoutePick là một nền tảng benchmark + chọn thuật toán tìm đường theo từng truy vấn:
-với mỗi cặp điểm đi–đến, hệ thống dự đoán thuật toán nào (Dijkstra, A*, Bidirectional Dijkstra)
-sẽ trả lời nhanh nhất, chạy thử, và hiển thị bằng chứng thời gian.
+Với mỗi cặp điểm đi–đến, RoutePick dự đoán thuật toán nào (Dijkstra, A*, Bidirectional Dijkstra)
+trả lời nhanh nhất, chạy thật cả ba thuật toán, và hiển thị bằng chứng thời gian cùng độ tin cậy
+của mô hình. Sản phẩm là một nền tảng benchmark + demo, không phải ứng dụng dẫn đường.
 
-> Đây là **scaffold ban đầu**. Phần thuật toán, benchmark và model sẽ được triển khai theo
-> `KE_HOACH_RoutePick.md`.
+## Kết quả hiện tại
+
+| | Đà Nẵng | Hà Nội |
+|---|---:|---:|
+| Đỉnh / cạnh | 24.576 / 64.210 | 50.909 / 124.787 |
+| Truy vấn benchmark | 1.000 (11 lần đo mỗi truy vấn) | 1.000 |
+| Runtime trung vị (Dijkstra / A* / Bidirectional) | 0,98 / 0,58 / 0,67 ms | 1,33 / 0,75 / 0,75 ms |
+| **Speedup của mô hình so với thuật toán cố định tốt nhất** | **1,123×** | **1,166×** |
+| Oracle (cận trên) | 1,244× | 1,266× |
+| Cross-city (train thành phố kia) | 1,073× | 1,118× |
+| Chi phí suy luận (ONNX, 1 dòng) | 39,8 µs | 41,6 µs |
+
+Kiểm chứng: ba thuật toán cho cùng khoảng cách trên toàn bộ 2.000 truy vấn (0 sai lệch);
+nhãn ổn định 92–93% khi chia đôi số lần đo.
 
 ## Trạng thái
 
-- [x] Khởi tạo cấu trúc repo
-- [x] Skeleton pipeline / ML / API / web
-- [ ] Tải graph OSM
-- [ ] Implement 3 thuật toán + benchmark
-- [ ] Train model + cross-city
-- [ ] Web demo hoàn chỉnh
-- [ ] Báo cáo + slide
+- [x] Pipeline OSM PBF → graph (pyrosm, largest SCC, trọng số haversine)
+- [x] Sinh truy vấn phân tầng (gần / trung bình / xa)
+- [x] Benchmark C++17: Dijkstra, A*, Bidirectional, verify, landmark, solve, nearest
+- [x] Trích đặc trưng (hình học, cấu trúc, landmark ALT)
+- [x] Huấn luyện + 5-fold CV + cross-city + ablation + selective prediction
+- [x] API FastAPI + SQLite + web demo MapLibre (bản đồ offline)
+- [x] Báo cáo, hình, log thí nghiệm
+- [ ] Slide tiếng Anh, video demo (đang hoàn thiện)
 
 ## Cấu trúc
 
 ```text
-.
-├─ README.md
-├─ requirements.txt
-├─ .gitignore
-├─ data/
-│  ├─ raw/                 # OSM pbf/graphml (không commit)
-│  ├─ processed/           # graph đã clean, queries
-│  └─ benchmarks/          # CSV/Parquet kết quả đo
-├─ benchmark/
-│  ├─ src/                 # C++ algorithms + CLI
-│  ├─ CMakeLists.txt
-│  └─ README.md
-├─ pipeline/
-│  ├─ build_graph.py
-│  ├─ generate_queries.py
-│  └─ extract_features.py
-├─ ml/
-│  ├─ train.py
-│  ├─ evaluate.py
-│  ├─ selective.py
-│  └─ models/
-├─ api/
-│  ├─ main.py
-│  └─ schemas.py
-├─ web/
-│  ├─ src/
-│  └─ package.json
-├─ notebooks/
-│  └─ 01_eda.ipynb
-├─ docs/
-│  ├─ proposal.md
-│  ├─ experiments.md
-│  └─ figures/
-└─ scripts/
-   ├─ run_benchmark.sh
-   └─ setup.ps1
+pipeline/   build_graph.py, generate_queries.py, extract_features.py, features.py,
+            export_web_geojson.py, build_db.py
+benchmark/  src/{graph,algorithms,main}.cpp — CLI: bench / verify / landmarks / solve / nearest
+ml/         train.py, evaluate.py, selective.py, ablation.py, policy.py
+api/        main.py, schemas.py — FastAPI (ONNX hoặc joblib)
+web/        React + Vite + MapLibre, bản đồ vẽ từ GeoJSON (không cần tile server)
+scripts/    build_bench.ps1, make_figures.py, export_onnx.py, measure_overhead.py
+docs/       BAO_CAO_RoutePick.md, experiments.md, figures/, results/
+data/       raw/ (PBF, không commit), processed/, benchmarks/
 ```
 
 ## Quickstart
 
-### 1. Python
-
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+python -m pip install onnxruntime skl2onnx   # cho serving nhanh
+
+# 1. Graph từ OSM PBF (tải vietnam-latest.osm.pbf từ Geofabrik vào data/raw/)
+python pipeline/build_graph.py --pbf data/raw/vietnam-latest.osm.pbf --city da_nang `
+  --bbox 107.90,15.95,108.35,16.15 --out-dir data/processed
+
+# 2. Truy vấn
+python pipeline/generate_queries.py --city da_nang `
+  --out data/processed/da_nang_queries.csv --n 1000
+
+# 3. Build + benchmark
+.\scripts\build_bench.ps1
+.\benchmark\build\routepick_bench.exe verify --city da_nang `
+  --queries data/processed/da_nang_queries.csv
+.\benchmark\build\routepick_bench.exe bench --city da_nang `
+  --queries data/processed/da_nang_queries.csv `
+  --out data/benchmarks/da_nang_runs.csv --repeat 11
+.\benchmark\build\routepick_bench.exe landmarks --city da_nang --k 8 `
+  --out data/processed/da_nang_landmarks.csv
+
+# 4. Đặc trưng + huấn luyện + export
+python pipeline/extract_features.py --city da_nang `
+  --queries data/processed/da_nang_queries.csv --runs data/benchmarks/da_nang_runs.csv `
+  --out data/processed/da_nang_features.csv
+python ml/train.py --features data/processed/da_nang_features.csv --out-dir ml/models/da_nang
+python scripts/export_onnx.py --city da_nang
+
+# 5. Dữ liệu cho web + DB
+python pipeline/export_web_geojson.py --city da_nang --out web/public/da_nang.geojson
+python pipeline/build_db.py
+
+# 6. Chạy API + web
+uvicorn api.main:app --port 8000
+cd web; npm install; npm run dev
 ```
 
-Hoặc:
+Mở http://localhost:5173 — click hai điểm A/B trên bản đồ rồi bấm "Chạy và so sánh".
+Thêm `?demo=1` để tự chạy một truy vấn mẫu, `?city=ha_noi` để đổi thành phố.
 
-```powershell
-.\scripts\setup.ps1
-```
+## Ghi chú kỹ thuật
 
-### 2. Tải graph OSM
-
-```powershell
-python pipeline/build_graph.py --place "Da Nang, Vietnam" --out data/raw/da_nang.graphml
-python pipeline/build_graph.py --place "Hanoi, Vietnam" --out data/raw/ha_noi.graphml
-```
-
-### 3. Sinh truy vấn
-
-```powershell
-python pipeline/generate_queries.py `
-  --graph data/raw/da_nang.graphml `
-  --out data/processed/da_nang_queries.csv `
-  --n 1000
-```
-
-### 4. Benchmark (sau khi implement C++)
-
-```powershell
-cmake -S benchmark -B benchmark/build
-cmake --build benchmark/build --config Release
-.\benchmark\build\Release\routepick_bench.exe --help
-```
-
-### 5. API
-
-```powershell
-uvicorn api.main:app --reload
-```
-
-### 6. Web
-
-```powershell
-cd web
-npm install
-npm run dev
-```
+- **Không dùng Overpass/Nominatim** (bị chặn trong môi trường làm bài): graph lấy từ Geofabrik PBF,
+  xử lý bằng pyrosm. Nhờ vậy pipeline chạy offline sau khi tải PBF một lần.
+- **Đường dẫn có dấu tiếng Việt**: GNU ld trên Windows không link được khi thư mục chứa ký tự ngoài ASCII,
+  nên `scripts/build_bench.ps1` build ra thư mục tạm ASCII rồi copy vào repo.
+- **Serving**: scikit-learn dự đoán từng dòng rất chậm (hàng chục ms do overhead gọi hàm);
+  API dùng ONNX Runtime (~40 µs/truy vấn) và tự fallback về joblib nếu thiếu onnxruntime.
+- **Dữ liệu OSM**: © OpenStreetMap contributors, ODbL. Không commit graph/OSM/model vào git.
 
 ## Tài liệu
 
-- `DE_TAI_RoutePick.md` – đề tài chi tiết + Q&A bảo vệ.
-- `KE_HOACH_RoutePick.md` – kế hoạch triển khai 4,5 tuần.
-- `docs/proposal.md` – đề cương 1 trang gửi GVHD.
-- `docs/de_cuong_VKU_ban_chi_tiet.md` – bản chi tiết tham khảo (14 trang).
-- `docs/DE_CUONG_RoutePick.docx` – đề cương VKU 4 trang (bản Word).
-- `docs/DE_CUONG_RoutePick.pdf` – đề cương VKU 4 trang (bản PDF).
-- `scripts/build_de_cuong_vku.py` – script tạo đề cương VKU.
-- `docs/experiments.md` – nhật ký thí nghiệm.
-
-## Ghi chú dữ liệu
-
-- Không commit graph/OSM lớn, model, benchmark CSV.
-- OSM data: © OpenStreetMap contributors, ODbL. Ghi attribution trong báo cáo.
-- Không commit `.env`, API key, hay dữ liệu cá nhân.
+- [`docs/BAO_CAO_RoutePick.md`](docs/BAO_CAO_RoutePick.md) – báo cáo đầy đủ (20+ trang khi in).
+- [`docs/experiments.md`](docs/experiments.md) – nhật ký thí nghiệm E1–E7.
+- [`DE_TAI_RoutePick.md`](DE_TAI_RoutePick.md) – đề tài chi tiết + Q&A bảo vệ.
+- [`KE_HOACH_RoutePick.md`](KE_HOACH_RoutePick.md) – kế hoạch triển khai.

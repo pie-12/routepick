@@ -1,0 +1,12 @@
+{
+  "city": "ha_noi",
+  "model": "rf",
+  "n_features": 30,
+  "sklearn_single_row_us": 64195.386666663886,
+  "onnx_single_row_us": 41.642333332371585,
+  "speedup_x": 1541.5895683434287,
+  "agreement_onnx_vs_sklearn": 1.0,
+  "median_search_ms": 0.8946000000000001,
+  "onnx_overhead_pct_of_search": 4.654855056156,
+  "sklearn_overhead_pct_of_search": 7175.875996720756
+}

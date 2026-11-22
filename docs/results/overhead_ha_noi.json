@@ -1,0 +1,10 @@
+{
+  "city": "ha_noi",
+  "n_queries": 300,
+  "feature_extraction_us_per_query": 26.308000002851866,
+  "model_predict_us_per_query": 362.5889999966603,
+  "total_overhead_us_per_query": 388.89699999951216,
+  "median_search_ms": 0.8946000000000001,
+  "best_fixed_median_ms": 0.7517,
+  "overhead_pct_of_search": 43.471607422257115
+}
