@@ -195,7 +195,9 @@ LATEX_SIMPLE = {
     r"\tau": "τ", r"\phi": "φ", r"\cdot": "·", r"\mid": " | ",
     r"\hat a": "â", r"\hat": "", r"\mathbb{1}": "1", r"\left": "", r"\right": "",
     r"\log": "log", r"\dfrac": "", r"\big(": "(", r"\big)": ")", r"\big": "",
-    r"\Rightarrow": " ⇒ ", r"\dots": "…", r"\text{": "{", r"\;": " ",
+    r"\Rightarrow": " ⇒ ", r"\Rightarrow": " ⇒ ", r"\dots": "…", r"\text{": "{", r"\;": " ",
+    r"\varphi": "φ", r"\rho": "ρ", r"\phi": "φ", r"\iff": " ⇔ ", r"\qquad": "   ",
+    r"\bar": "", r"\%": "%",
 }
 
 # Windows paths in the appendix must survive the LaTeX stripping.
@@ -259,7 +261,7 @@ def add_table(doc: Document, header: list[str], rows: list[list[str]]) -> None:
     for i, text in enumerate(header):
         hdr[i].text = ""
         p = hdr[i].paragraphs[0]
-        run = p.add_run(text.replace("**", "").strip())
+        run = p.add_run(latex_to_text(text.replace("**", "")).strip())
         run.bold = True
         run.font.size = Pt(body_pt)
         set_cell_shading(hdr[i], "E8E3D6")

@@ -295,7 +295,7 @@ SLIDES = [
             <ul>
               <li>ALT is <b>5.1&times;</b> faster than A* and wins <b>97.6%</b> of queries.</li>
               <li>Headroom collapses from <b>19.3%</b> to <b>0.4%</b>.</li>
-              <li>Even a perfect oracle over the 4 algorithms, plus 51 &micro;s, gives 1,566 / (1,560 + 0.051) = <b>0.972</b> &mdash; a loss.</li>
+              <li>Even a perfect oracle over the 4 algorithms, paying 51 &micro;s per call, gives <b>0.914</b> (no gate) or <b>0.973</b> (gated) &mdash; a loss either way.</li>
             </ul>
             <p class="muted">So the result is stronger than &ldquo;headroom shrinks&rdquo;: on a portfolio that contains ALT,
             selection <i>cannot</i> pay. Its value is bounded by portfolio headroom and is zero once one algorithm dominates.</p>

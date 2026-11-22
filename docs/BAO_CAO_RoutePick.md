@@ -18,7 +18,7 @@ cùng một biểu diễn CSR, đo 3.000 truy vấn huấn luyện và 2.000 tru
 11 lần lặp, và huấn luyện một MLP 64–32 trên 38 đặc trưng hình học, cấu trúc và landmark. Kết quả
 chính, **trong portfolio ba thuật toán cơ bản**: mô hình đạt net speedup **1,089×** ở 116.073 đỉnh
 và **1,066×** ở 297.114 đỉnh trên tập holdout độc lập (giảm 8,2% và 6,2% tổng thời gian, cải thiện p95 12,3% và 9,2%), nhưng chỉ hoà ở
-hai đồ thị nhỏ (0,991× và 1,005×). Nhóm xác định nguyên nhân: lợi ích phụ thuộc *headroom* của
+hai đồ thị nhỏ: lỗ nhỏ 0,9% ở 24k và hoà ở 51k. Nhóm xác định nguyên nhân: lợi ích phụ thuộc *headroom* của
 portfolio và độ đắt của truy vấn, không phải riêng số đỉnh; chi phí quyết định 51 µs là hằng số nên
 ăn hết phần lợi ở truy vấn ~1 ms. Một cổng 10 km giữ median gần như không đổi trong khi vẫn giữ
 phần lớn lợi ích ở đuôi. Thêm ALT làm headroom sụp từ 19,3% xuống 0,4% — đến mức ngay cả một oracle hoàn hảo trên portfolio
@@ -360,6 +360,34 @@ Kết quả **không tăng đơn điệu** theo số đỉnh: 0,991 → 1,005 �
 - Ở 116k, oracle là 1,211: A* thắng 55% nhưng thua rất đậm ở một số truy vấn, nên còn nhiều đất để chọn.
 - Ở 297k, oracle chỉ còn 1,122: mạng liên tỉnh có đường dài, ít lựa chọn thay thế, A* đã gần tối ưu. Bộ chọn vẫn khai thác 54% headroom nhưng headroom nhỏ hơn nên lợi ích tuyệt đối nhỏ hơn.
 
+**Phân rã định lượng.** Gọi $h = 1 - \text{oracle}/\text{baseline}$ là headroom (theo thời gian),
+$\varphi$ là tỉ lệ headroom mà chính sách lấy được, và $\rho = c \cdot \text{coverage} / \bar{T}_{\text{base}}$
+là chi phí quyết định tính theo tỉ lệ thời gian trung bình. Khi đó
+
+$$\text{net} = \frac{1}{1 - \varphi h + \rho}, \qquad \text{net} > 1 \iff \varphi h > \rho.$$
+
+**Bảng 4.5.** Phân rã trên tập holdout ($c = 51$ µs).
+
+| Đồ thị | $h$ | $\varphi$ | $\rho$ | $\varphi h - \rho$ | net |
+|---|---:|---:|---:|---:|---:|
+| Đà Nẵng (24k) | 9,44% | 0,10 | 1,80% | −0,86% | 0,991 |
+| Hà Nội (51k) | 9,46% | 0,18 | 1,24% | +0,46% | 1,005 |
+| Hà Nội mở rộng (116k) | 17,43% | 0,51 | 0,67% | +8,2% | 1,089 |
+| Bắc Bộ (297k) | 10,86% | 0,60 | 0,31% | +6,2% | 1,066 |
+
+Từ đây suy ra ngưỡng thực dụng: chỉ nên cài bộ chọn khi thời gian truy vấn trung bình
+$\bar{T}_{\text{base}} > \dfrac{c \cdot \text{coverage}}{\varphi h}$. Với $c = 51$ µs và
+$\varphi \approx 0{,}1$–$0{,}6$ đo được, ngưỡng lần lượt là **1,62 ms** (Đà Nẵng, thực tế 0,85 ms →
+lỗ), **0,90 ms** (Hà Nội, thực tế 1,23 ms → lãi nhẹ), **0,17 ms** (116k, thực tế 2,28 ms → lãi rõ) và
+**0,38 ms** (297k, thực tế 8,08 ms → lãi). Với ALT, $h = 0{,}41\%$ nên ngưỡng là ~12 ms mỗi truy vấn
+— lớn hơn thời gian ALT thực tế (0,52 ms) hơn 20 lần, tức không thể hoà vốn.
+
+Cách đọc: $\varphi$ tăng theo quy mô (0,10 → 0,18 → 0,51 → 0,60) vì mô hình dự đoán tốt hơn khi
+truy vấn đắt và tín hiệu landmark rõ hơn; $\rho$ giảm vì chi phí 51 µs chia cho thời gian truy vấn
+lớn hơn. Ở 24k, $\varphi h = 0{,}94\%$ nhỏ hơn $\rho = 1{,}80\%$ nên lỗ; ở 116k, $\varphi h = 8{,}9\%$
+lớn hơn nhiều lần $\rho = 0{,}67\%$ nên lãi. Đây là **phân rã giải thích**, không phải định luật:
+$\varphi$ đo được chứ chưa dự đoán được trước khi huấn luyện.
+
 Nói cách khác, giá trị của việc chọn phụ thuộc **headroom × độ đắt của truy vấn**, không phải riêng $|V|$. Ở hai đồ thị nhỏ, truy vấn chỉ tốn ~1 ms nên 51 µs chi phí quyết định ăn hết phần lợi; ở hai đồ thị lớn, truy vấn đắt hơn nhiều lần nên chi phí đó không đáng kể.
 
 Một điểm cần nói rõ: giữa bốn đồ thị không chỉ khác số đỉnh mà còn khác vùng địa lý và độ dài truy vấn. Ba đồ thị Hà Nội lồng nhau nên chuỗi 51k → 116k → 297k tách được phần nào ảnh hưởng quy mô; Đà Nẵng là thành phố khác nên chỉ dùng làm bản lặp, không nối vào cùng một đường xu hướng.
@@ -379,7 +407,7 @@ Một điểm cần nói rõ: giữa bốn đồ thị không chỉ khác số �
 
 ### 4.7. Chuyển giao giữa các thành phố
 
-**Bảng 4.5.** Huấn luyện trên một đồ thị, chấm trên đồ thị khác, cùng giao thức net và 51 µs.
+**Bảng 4.6.** Huấn luyện trên một đồ thị, chấm trên đồ thị khác, cùng giao thức net và 51 µs.
 
 | Hướng | Accuracy | Net speedup | CI 95% | Tổng thời gian giảm |
 |---|---:|---:|---|---:|
@@ -390,11 +418,11 @@ Một điểm cần nói rõ: giữa bốn đồ thị không chỉ khác số �
 
 **Kết quả trung thực là: mô hình không chuyển giao được.** Ở mọi hướng, net speedup dưới 1,0; hướng tệ nhất mất 22% tổng thời gian. Nguyên nhân là phân bố nhãn và độ trễ tương đối giữa các thuật toán khác nhau theo thành phố: A* chiếm ưu thế ở Hà Nội mở rộng nhưng chỉ ngang Bidirectional ở Đà Nẵng, nên mô hình học "thiên vị" của thành phố nguồn sẽ chọn sai ở thành phố đích.
 
-Đây là lý do nhóm **không** đưa chuyển giao vào kết quả chính. Bộ chọn phải được huấn luyện lại cho từng đồ thị; cái chuyển giao được là **quy trình**, không phải trọng số mô hình.
+Đây là lý do nhóm **không** đưa chuyển giao vào kết quả chính. Bộ chọn phải được huấn luyện lại cho từng đồ thị; cái chuyển giao được là **quy trình**, không phải trọng số mô hình. Chi phí cho mỗi đồ thị mới là một lần chạy benchmark 3.000 truy vấn (khoảng 10 phút ở 116k, 25 phút ở 297k trên máy thử) cộng vài giây huấn luyện — rẻ hơn nhiều so với việc triển khai một mô hình sai.
 
 ### 4.8. Ablation đặc trưng
 
-**Bảng 4.6.** Bỏ bớt nhóm đặc trưng, 5-fold CV trên 116k (metric speedup trung bình so với baseline).
+**Bảng 4.7.** Bỏ bớt nhóm đặc trưng, 5-fold CV trên 116k (metric speedup trung bình so với baseline).
 
 | Nhóm đặc trưng | Số chiều | Accuracy | Speedup |
 |---|---:|---:|---:|
@@ -413,7 +441,7 @@ Nhóm landmark đóng góp nhiều nhất: chỉ 6 chiều landmark đã cho spe
 
 Nhóm cài thêm **ALT** (A* với heuristic landmark hai chiều ở Mục 3.5) để trả lời câu hỏi "sao không dùng thuật toán mạnh hơn?". ALT được kiểm chứng đúng đắn (0 sai lệch trên 1.000 truy vấn) và đo trên 116k.
 
-**Bảng 4.7.** Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT.
+**Bảng 4.8.** Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT.
 
 | Thuật toán | Tổng thời gian | Ghi chú |
 |---|---:|---|
@@ -426,7 +454,9 @@ Nhóm cài thêm **ALT** (A* với heuristic landmark hai chiều ở Mục 3.5)
 
 Khi thêm ALT, oracle của portfolio 4 thuật toán là 1.560 ms, tức **oracle / luôn-ALT = 1,004**: headroom sụp từ **19,3% xuống 0,4%**. Vì oracle lấy giá trị nhỏ nhất trên các lần đo có nhiễu nên nó hơi lạc quan; headroom thật còn thấp hơn 0,4%.
 
-Điều này dẫn tới một kết luận mạnh hơn "headroom co lại": **trên portfolio có ALT, bộ chọn không thể có lãi**. Ngay cả một oracle hoàn hảo trên bốn thuật toán, cộng 51 µs chi phí quyết định, cũng chỉ đạt $1.566/(1.560+0,051) = 0{,}972$, tức lỗ 2,8%; bản có cổng 10 km cũng chỉ khoảng 0,994. Không có mô hình nào, dù hoàn hảo, cứu được bài toán.
+Điều này dẫn tới một kết luận mạnh hơn "headroom co lại": **trên portfolio có ALT, bộ chọn không thể có lãi**. Ngay cả một oracle hoàn hảo trên bốn thuật toán, trừ 51 µs cho **mỗi** lần gọi, cũng chỉ đạt
+$1.566/(1.560 + 0{,}051\times3.000) = 0{,}914$ khi gọi model mọi truy vấn, và $0{,}973$ khi dùng cổng
+10 km. Không có mô hình nào, dù hoàn hảo, cứu được bài toán.
 
 Bài học có cơ chế: **giá trị của algorithm selection bị chặn bởi headroom của portfolio, và bằng 0 khi có một thuật toán thống trị**. Một portfolio "đa dạng" nhưng có ALT vẫn không có headroom. Ba thuật toán giáo trình tuy yếu hơn ALT nhưng tương đối ngang sức, nên chọn đúng giữa chúng có ý nghĩa.
 
@@ -438,7 +468,7 @@ Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối, hãy
 
 Chi phí quyết định đo trực tiếp trên ONNX Runtime, một dòng, CPU đơn luồng, trung vị của 7 vòng × 300 lần:
 
-**Bảng 4.8.** Độ trễ suy luận một dòng (µs).
+**Bảng 4.9.** Độ trễ suy luận một dòng (µs).
 
 | Mô hình | ONNX một dòng | Batch 256 dòng / dòng |
 |---|---:|---:|
@@ -472,7 +502,7 @@ Kết quả cho phép phát biểu một quy tắc định lượng:
 2. **Truy vấn đắt vừa (2–10 ms):** headroom lớn, chi phí quyết định nhỏ tương đối. Chọn thuật toán có lãi rõ. Đây là trường hợp của Hà Nội mở rộng: +8,2% tổng thời gian, +12,3% p95.
 3. **Truy vấn rất đắt nhưng ít lựa chọn (>10 ms):** chi phí quyết định không đáng kể, nhưng headroom co lại vì một thuật toán đã gần tối ưu. Vẫn có lãi nhưng ít hơn: Bắc Bộ +6,2%.
 
-Quy tắc này giải thích vì sao đường cong không đơn điệu, và cho người thiết kế hệ thống một tiêu chí đo được trước khi quyết định có cài bộ chọn hay không: **đo headroom và thời gian truy vấn trung bình trước, rồi so với chi phí quyết định**.
+Quy tắc này giải thích vì sao đường cong không đơn điệu, và cho người thiết kế hệ thống một tiêu chí đo được trước khi quyết định có cài bộ chọn hay không: **đo headroom $h$ và chi phí quyết định tương đối $\rho$ trước; chỉ cài bộ chọn nếu $\varphi h > \rho$, với $\varphi \approx 0{,}5$ là mức khai thác thực nghiệm trên dữ liệu này**. Ở 297k, $\varphi h = 6{,}5\%$ vẫn lớn hơn $\rho = 0{,}31\%$ nên vẫn có lãi.
 
 ### 5.2. Vì sao lợi ích khiêm tốn ở quy mô nhỏ
 
@@ -514,7 +544,8 @@ Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phươ
 
 1. **Bộ benchmark tái lập** cho ba thuật toán trên bốn đồ thị OSM Việt Nam, 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout mỗi đồ thị, 11 lần đo, 0 sai lệch khoảng cách trên 20.000 truy vấn.
 2. **Mô hình chọn thuật toán** (MLP 64–32, 38 đặc trưng) đạt net speedup **1,089×** ở 116k và **1,066×** ở 297k trên tập holdout độc lập, tương ứng giảm **8,2%** và **6,2%** tổng thời gian, cải thiện p95 **12,3%** và **9,2%**, khai thác **42%** và **54%** headroom oracle.
-3. **Ở quy mô nhỏ, bộ chọn hoà** (0,991× và 1,005×), không có lãi – và báo cáo nói thẳng điều đó.
+3. **Ở quy mô nhỏ, bộ chọn không có lãi**: lỗ nhỏ 0,9% ở 24k (CI 95% [0,984; 0,999] không chứa 1,0,
+nên đây là lỗ thật chứ không phải hoà) và hoà ở 51k ([0,996; 1,014]). Báo cáo nói thẳng điều đó.
 4. **Cổng quyết định 10 km** là cơ chế then chốt: nó giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn giữ phần lớn lợi ích ở đuôi.
 5. **Chuyển giao thất bại** (0,82–0,96×), nên mô hình phải huấn luyện theo từng đồ thị; đóng góp có thể chuyển giao là quy trình, không phải trọng số.
 6. **ALT nhanh hơn 5,1×** nhưng làm headroom sụp từ 19,3% xuống 0,4%; ngay cả oracle bốn thuật toán cộng 51 µs cũng chỉ đạt 0,972. Giá trị của algorithm selection bị chặn bởi headroom và bằng 0 khi có một thuật toán thống trị.

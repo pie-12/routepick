@@ -40,6 +40,21 @@ không mất gì); toàn bộ lợi ích nằm ở tầng xa:
 
 Mọi lệch ≤ 0,016, dưới ngưỡng 0,02 đặt trước → **không có dấu hiệu selection bias trên CV**.
 
+## 3b. Phân rã định lượng (bổ sung sau phản biện vòng 3)
+
+$\text{net} = 1/(1 - \varphi h + \rho)$, với $h = 1 - \text{oracle}/\text{baseline}$,
+$\rho = c \cdot \text{coverage}/\bar{T}_{\text{base}}$, $c = 51$ µs. Net > 1 khi $\varphi h > \rho$.
+
+| Đồ thị | h | φ | ρ | φh − ρ | net | Ngưỡng ms | Thời gian TB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Đà Nẵng 24k | 9,44% | 0,10 | 1,80% | −0,86% | 0,991 | 1,62 | 0,85 |
+| Hà Nội 51k | 9,46% | 0,18 | 1,24% | +0,46% | 1,005 | 0,90 | 1,23 |
+| Hà Nội mở rộng 116k | 17,43% | 0,51 | 0,67% | +8,2% | 1,089 | 0,17 | 2,28 |
+| Bắc Bộ 297k | 10,86% | 0,60 | 0,31% | +6,2% | 1,066 | 0,38 | 8,08 |
+
+Ngưỡng = $c \cdot \text{coverage}/(\varphi h)$: chỉ cài bộ chọn khi thời gian truy vấn trung bình
+vượt ngưỡng. Với ALT ($h = 0,41\%$) ngưỡng là ~12 ms, lớn hơn thực tế 0,52 ms hơn 20 lần → không thể hoà vốn.
+
 ## 4. Bốn kết luận
 
 1. **Chỉ có lãi khi truy vấn đủ đắt.** 24k–51k đỉnh: 0,99–1,005, tức hoà (không mất, không được).
@@ -64,6 +79,8 @@ Mọi lệch ≤ 0,016, dưới ngưỡng 0,02 đặt trước → **không có 
 
 - Oracle 3 thuật toán = 6.713 ms; oracle 4 thuật toán = 1.560 ms.
 - **Oracle 4 / luôn-ALT = 1,004** → headroom sụp từ 19,3% xuống **0,4%**.
+- **Ngay cả oracle cũng lỗ**: trả 51 µs mỗi lần gọi, oracle 4 thuật toán chỉ đạt **0,914** (không cổng)
+  và **0,973** (cổng 10 km) so với luôn-ALT.
 - Kết luận: *giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio*; một thuật toán
   áp đảo (ALT với landmark 16 điểm, độ chặt 95%) làm bài toán chọn gần như biến mất.
 - Verify ALT: khớp khoảng cách 100% trên 1.000 truy vấn.
