@@ -56,3 +56,8 @@ data/*.db
 web/public/*.geojson
 web/public/*.meta.json
 *.onnx
+
+# Playwright scratch
+.playwright-mcp/
+claude-reply.txt
+

@@ -75,13 +75,14 @@ SLIDES = [
               <li><b>Bidirectional</b> &mdash; two fronts, wins on mid-range</li>
             </ul>
             <div class="big-row">
-              <div class="big"><span>15%</span>Dijkstra wins</div>
-              <div class="big"><span>35%</span>A* wins</div>
-              <div class="big"><span>50%</span>Bidirectional</div>
+              <div class="big"><span>2%</span>Dijkstra wins</div>
+              <div class="big"><span>55%</span>A* wins</div>
+              <div class="big"><span>43%</span>Bidirectional</div>
             </div>
-            <p class="muted">1,000 queries, Da Nang, median of 11 runs each.</p>
+            <p class="muted">3,000 queries, Ha Noi extended (116k nodes), median of 11 runs each.
+            The winner mix shifts with graph size &mdash; and so does the best fixed algorithm.</p>
           </div>
-          <div class="fig">{img("label_share_da_nang.png", "label share")}</div>
+          <div class="fig">{img("label_share_ha_noi_big.png", "label share")}</div>
         </div>
         """,
     ),
@@ -91,11 +92,11 @@ SLIDES = [
         html="""
         <ol class="rq">
           <li><b>Does per-query selection pay off?</b><br>
-              Can a light model beat the best fixed algorithm on average?</li>
+              Can a light model beat the best fixed algorithm, net of its own cost?</li>
           <li><b>What drives the choice?</b><br>
               Query geometry, local graph structure, or landmark lower bounds?</li>
           <li><b>Does it transfer?</b><br>
-              Train in one city, deploy in another &mdash; and can abstention bound the damage?</li>
+              Train on one graph, deploy on another &mdash; and we measured it instead of assuming it does.</li>
         </ol>
         """,
     ),
@@ -106,13 +107,13 @@ SLIDES = [
         <div class="flow">
           <div class="step"><b>OSM PBF</b><span>Geofabrik, ODbL</span></div>
           <div class="arrow">&rarr;</div>
-          <div class="step"><b>Graph</b><span>pyrosm, largest SCC, length weights</span></div>
+          <div class="step"><b>4 graphs</b><span>24k &rarr; 297k nodes</span></div>
           <div class="arrow">&rarr;</div>
-          <div class="step"><b>1,000 queries</b><span>near / mid / far</span></div>
+          <div class="step"><b>3k + 2k queries</b><span>train / holdout</span></div>
           <div class="arrow">&rarr;</div>
-          <div class="step"><b>C++ benchmark</b><span>3 algorithms, 11 runs, median</span></div>
+          <div class="step"><b>C++ benchmark</b><span>11 runs, median, rotated</span></div>
           <div class="arrow">&rarr;</div>
-          <div class="step"><b>Features + model</b><span>5-fold CV, ONNX export</span></div>
+          <div class="step"><b>Features + model</b><span>5-fold CV, ONNX</span></div>
           <div class="arrow">&rarr;</div>
           <div class="step"><b>Live demo</b><span>FastAPI + MapLibre</span></div>
         </div>
@@ -121,18 +122,18 @@ SLIDES = [
     ),
     # 5 -------------------------------------------------------------------
     dict(
-        title="Data and measurement protocol",
+        title="Four graphs, one frozen protocol",
         html="""
         <table class="tbl">
-          <tr><th></th><th>Da Nang</th><th>Ha Noi</th></tr>
-          <tr><td>Bounding box</td><td colspan="2" class="muted">107.90&ndash;108.35, 15.95&ndash;16.15 &nbsp;|&nbsp; 105.70&ndash;105.95, 20.90&ndash;21.15</td></tr>
-          <tr><td>Nodes / directed edges</td><td>24,576 / 64,210</td><td>50,909 / 124,787</td></tr>
-          <tr><td>Queries</td><td>300 near / 400 mid / 300 far</td><td>300 / 400 / 300</td></tr>
-          <tr><td>Runs per query per algorithm</td><td colspan="2">1 warm-up + 11 timed, median, rotated order</td></tr>
-          <tr><td>Distance check</td><td colspan="2" class="good">0 mismatches on 2,000 queries</td></tr>
-          <tr><td>Label stability (split-half)</td><td>92.3%</td><td>93.4%</td></tr>
-          <tr><td>Median gap best vs second</td><td>22.3%</td><td>24.9%</td></tr>
+          <tr><th></th><th>Da Nang</th><th>Ha Noi</th><th>Ha Noi ext.</th><th>Northern VN</th></tr>
+          <tr><td>Nodes / directed edges</td><td>24,576 / 64,210</td><td>50,909 / 124,787</td><td>116,073 / 288,443</td><td>297,114 / 733,879</td></tr>
+          <tr><td>Nesting</td><td class="muted">separate city</td><td colspan="2" class="muted">Ha Noi &sub; Ha Noi ext.</td><td class="muted">&sub; Northern VN</td></tr>
+          <tr><td>Queries</td><td colspan="4">3,000 train (seed 42) + 2,000 independent holdout (seed 2027), 30/40/30 near/mid/far</td></tr>
+          <tr><td>Runs per query per algorithm</td><td colspan="4">1 warm-up + 11 timed, median, rotated order</td></tr>
+          <tr><td>Distance check</td><td colspan="4" class="good">0 mismatches on 20,000 queries</td></tr>
+          <tr><td>Decision cost measured</td><td colspan="4">3 &micro;s features + 48.1 &micro;s ONNX = <b>51 &micro;s</b> per model call</td></tr>
         </table>
+        <p class="center muted">The holdout protocol was frozen in a file <i>before</i> the holdout queries were generated.</p>
         """,
     ),
     # 6 -------------------------------------------------------------------
@@ -140,203 +141,206 @@ SLIDES = [
         title="Features must be cheap and causal",
         html="""
         <div class="three">
-          <div class="card"><h3>Geometry</h3><p>great-circle distance, east/north components, log distance</p><div class="muted">O(1)</div></div>
-          <div class="card"><h3>Local structure</h3><p>source/target degree, neighbour degree, mean edge length, hop estimate</p><div class="muted">lookup</div></div>
-          <div class="card"><h3>Landmarks (ALT)</h3><p>for 8 landmarks: |d(L,s) &minus; d(L,t)|, max / mean / std, ratios</p><div class="muted">8 offline Dijkstras</div></div>
+          <div class="card"><h3>Geometry</h3><p>great-circle distance, east/north components, log distance</p><div class="muted">6 dims, O(1)</div></div>
+          <div class="card"><h3>Local structure</h3><p>source/target degree, neighbour degree, mean edge length, hop estimate</p><div class="muted">10 dims, lookup</div></div>
+          <div class="card"><h3>Landmarks (ALT)</h3><p>16 two-sided bounds, sorted descending, plus invariant stats</p><div class="muted">22 dims, 32 offline Dijkstras</div></div>
         </div>
-        <p class="center">The landmark term is a <b>lower bound</b> on the true distance by triangle inequality &mdash;
-        its tightness tells A* how good its heuristic is, <i>before</i> running anything.</p>
+        <p class="center">On a directed graph the valid bound is
+        <b>max(0, d(L,t)&minus;d(L,s), d(s,L)&minus;d(t,L))</b>, not |d(L,s)&minus;d(L,t)|.
+        Sorting the values makes the vector permutation-invariant across cities.</p>
         """,
     ),
     # 7 -------------------------------------------------------------------
     dict(
-        title="Models and baselines",
+        title="Models, baselines, and one metric",
         html="""
         <div class="two">
           <div>
-            <h3>Models</h3>
+            <h3>Models compared</h3>
             <ul>
               <li>Logistic Regression (scaled, balanced)</li>
-              <li>Random Forest (400 trees)</li>
+              <li>Random Forest (50&ndash;400 trees)</li>
               <li>HistGradientBoosting (300 rounds)</li>
-              <li>MLP (64&ndash;32)</li>
+              <li>MLP (64&ndash;32) &mdash; <b>deployed</b>, same family at every scale</li>
               <li>Cost regression: log runtime per algorithm, pick argmin</li>
             </ul>
           </div>
           <div>
-            <h3>Baselines</h3>
+            <h3>Baseline and metric</h3>
             <ul>
-              <li>Always Dijkstra / A* / Bidirectional</li>
-              <li>Distance rule: far &rarr; A*, else Bidirectional</li>
-              <li>Oracle: the fastest algorithm (upper bound)</li>
+              <li>Baseline = the fixed algorithm with the <b>lowest total time</b> on that graph</li>
+              <li>Metric = <b>net speedup of total time</b>, with 51 &micro;s charged per decision</li>
+              <li>Reported as time reduction: 1 &minus; 1/speedup, plus median and p95</li>
+              <li>Bootstrap CI, paired, 2,000 resamples</li>
+              <li>Mean-of-ratios is reported nowhere: it ignores cost</li>
             </ul>
-            <p class="muted">5-fold stratified CV; every reported number uses out-of-fold predictions.</p>
           </div>
         </div>
         """,
     ),
     # 8 -------------------------------------------------------------------
     dict(
-        title="Within-city: the selector beats every fixed choice",
-        html=f"""
-        <div class="two">
-          <div>
-            <div class="hero">
-              <div><span>1.123&times;</span>Da Nang</div>
-              <div><span>1.166&times;</span>Ha Noi</div>
-            </div>
-            <table class="tbl small">
-              <tr><th></th><th>Da Nang</th><th>Ha Noi</th></tr>
-              <tr><td>Best fixed</td><td>1.000</td><td>1.000</td></tr>
-              <tr><td>Distance rule</td><td>1.001</td><td>0.988</td></tr>
-              <tr><td>Logistic Regression</td><td>1.106</td><td>1.131</td></tr>
-              <tr><td><b>Random Forest</b></td><td><b>1.123</b></td><td><b>1.166</b></td></tr>
-              <tr><td>HistGradientBoosting</td><td>1.120</td><td>1.149</td></tr>
-              <tr><td>Oracle</td><td>1.244</td><td>1.266</td></tr>
-            </table>
-            <p class="muted">Top-1 accuracy 60.4% / 64.5%; mean regret 14.1% / 11.5%.</p>
-          </div>
-          <div class="fig">{img("speedup_da_nang.png", "speedup")}</div>
-        </div>
+        title="Holdout: the selector pays on large graphs only",
+        html="""
+        <table class="tbl">
+          <tr><th>Graph</th><th>Best fixed</th><th>Net speedup</th><th>95% CI</th><th>Total time</th><th>Median</th><th>p95</th><th>Oracle</th></tr>
+          <tr><td>Da Nang &middot; 24k</td><td>Bidirectional</td><td>0.991</td><td>[0.984; 0.999]</td><td>&minus;0.9%</td><td>+0.5%</td><td>&minus;2.9%</td><td>1.104</td></tr>
+          <tr><td>Ha Noi &middot; 51k</td><td>Bidirectional</td><td>1.005</td><td>[0.996; 1.014]</td><td>+0.5%</td><td>+3.0%</td><td>&minus;2.2%</td><td>1.104</td></tr>
+          <tr><td>Ha Noi ext. &middot; 116k</td><td>A*</td><td class="good"><b>1.089</b></td><td>[1.063; 1.115]</td><td class="good"><b>+8.2%</b></td><td>&minus;0.4%</td><td class="good"><b>+12.3%</b></td><td>1.211</td></tr>
+          <tr><td>Northern VN &middot; 297k</td><td>A*</td><td class="good"><b>1.066</b></td><td>[1.046; 1.087]</td><td class="good"><b>+6.2%</b></td><td>&minus;0.1%</td><td class="good"><b>+9.2%</b></td><td>1.122</td></tr>
+        </table>
+        <p class="muted">2,000 independent queries per graph; the configuration was frozen before the queries were generated.
+        Cross-validation (3,000 queries) differs by at most 0.016 &mdash; no sign of selection bias.</p>
+        <p class="center"><b>Verdict:</b> a learned selector is worth installing only where the query is expensive enough to pay for the decision.</p>
         """,
     ),
     # 9 -------------------------------------------------------------------
     dict(
-        title="Where the signal comes from",
+        title="Where the selector pays: headroom, not node count",
         html=f"""
-        <div class="two">
-          <div>
-            <table class="tbl">
-              <tr><th>Feature group</th><th>Da Nang</th><th>Ha Noi</th></tr>
-              <tr><td>Geometry</td><td>1.072</td><td>1.106</td></tr>
-              <tr><td>Local structure</td><td>1.073</td><td>1.102</td></tr>
-              <tr><td>Landmarks</td><td>1.089</td><td>1.141</td></tr>
-              <tr><td>Geometry + structure</td><td>1.082</td><td>1.102</td></tr>
-              <tr><td><b>Geometry + landmarks</b></td><td><b>1.121</b></td><td><b>1.158</b></td></tr>
-              <tr><td>All 30</td><td>1.120</td><td>1.149</td></tr>
-            </table>
-            <p class="muted">Landmark features alone beat every other single group.
-            Eight offline Dijkstras are enough &mdash; no graph-feature engineering needed.</p>
-          </div>
-          <div class="fig">{img("importance_ha_noi.png", "importance")}</div>
+        <div class="fig wide" style="flex:1">{img("scaling.png", "scaling")}</div>
+        <div class="three">
+          <div class="card"><h3>24k &ndash; 51k</h3><p>A query costs ~1 ms, so 51 &micro;s is 5&ndash;10% of it. No payoff: 0.991 and 1.005.</p></div>
+          <div class="card"><h3>116k</h3><p>Headroom 1.211, queries 2&ndash;3 ms. Net <b>1.089</b>, p95 <b>+12.3%</b>.</p></div>
+          <div class="card"><h3>297k</h3><p>Headroom shrinks to 1.122 (A* is near-optimal on long routes). Net still <b>1.066</b>.</p></div>
         </div>
+        <p class="center muted">Value = headroom &times; query cost, not node count. We report all four points, including the ones that look worse.</p>
         """,
     ),
     # 10 ------------------------------------------------------------------
     dict(
-        title="Cross-city: it transfers, asymmetrically",
-        html=f"""
+        title="The cost of deciding is constant &mdash; so only pay it when it pays",
+        html="""
         <div class="two">
           <div>
-            <table class="tbl">
-              <tr><th>Direction</th><th>Speedup</th><th>95% CI</th></tr>
-              <tr><td>Da Nang &rarr; Ha Noi</td><td class="good">1.118</td><td>1.097 &ndash; 1.140</td></tr>
-              <tr><td>Ha Noi &rarr; Da Nang</td><td class="good">1.073</td><td>1.043 &ndash; 1.106</td></tr>
-            </table>
+            <h3>No gate (model on every query)</h3>
             <ul>
-              <li>Da Nang covers a wide, varied box &rarr; transfers almost losslessly.</li>
-              <li>Ha Noi model specialises on dense urban short trips &rarr; drops to 1.012 on far queries.</li>
+              <li>116k: net 1.107, but median <b>&minus;9.5%</b></li>
+              <li>The median penalty equals 51 &micro;s on a 0.54 ms query</li>
             </ul>
-            <p class="muted">Both directions stay above the best fixed algorithm with a CI that excludes 1.0.</p>
+            <h3>Gate at 10 km (deployed)</h3>
+            <ul>
+              <li>Below 10 km: best fixed algorithm, model <b>not called</b> (3 &micro;s)</li>
+              <li>116k: net <b>1.089</b>, median <b>&minus;0.4%</b>, p95 <b>+12.3%</b></li>
+              <li>297k: net 1.066, median &minus;0.1%, p95 +9.2%</li>
+            </ul>
           </div>
-          <div class="fig">{img("confusion_da_nang.png", "confusion")}</div>
+          <div>
+            <table class="tbl small">
+              <tr><th>Inference cost</th><th>1 row</th><th>batch 256</th></tr>
+              <tr><td>Logistic</td><td>29.1 &micro;s</td><td>0.9 &micro;s/row</td></tr>
+              <tr><td>RF 50</td><td>28.2 &micro;s</td><td>1.6 &micro;s/row</td></tr>
+              <tr><td>RF 400</td><td>43.7 &micro;s</td><td>6.3 &micro;s/row</td></tr>
+              <tr><td><b>MLP (deployed)</b></td><td><b>48.1 &micro;s</b></td><td><b>1.8 &micro;s/row</b></td></tr>
+            </table>
+            <p class="muted">Runtime call overhead (~30 &micro;s) dominates model size, so cutting trees from 400 to 50 does not rescue latency &mdash; we tested it.</p>
+          </div>
+        </div>
+        <div class="big-row">
+          <div class="big"><span>51</span>microseconds per decision, measured</div>
+          <div class="big"><span>&minus;9.5% &rarr; &minus;0.4%</span>median, ungated &rarr; gated</div>
+          <div class="big"><span>1.089</span>net at 116k, holdout</div>
         </div>
         """,
     ),
     # 11 ------------------------------------------------------------------
     dict(
-        title="Selective prediction: abstain when unsure",
-        html=f"""
+        title="The gain lives in the tail, not in the typical query",
+        html="""
         <div class="two">
           <div>
             <table class="tbl small">
-              <tr><th>Fallback</th><th>&tau;</th><th>Coverage</th><th>Speedup</th><th>Regret</th></tr>
-              <tr><td>Dijkstra</td><td>0.40</td><td>96.0%</td><td>1.493</td><td>15.3%</td></tr>
-              <tr><td>Dijkstra</td><td>0.50</td><td>65.5%</td><td>1.366</td><td>26.9%</td></tr>
-              <tr><td>Bidirectional</td><td>0.40</td><td>96.0%</td><td>1.122</td><td>14.0%</td></tr>
-              <tr><td>Bidirectional</td><td>0.50</td><td>65.5%</td><td>1.115</td><td>13.8%</td></tr>
+              <tr><th>Graph</th><th>Far tier net</th><th>Far tier time</th><th>Far median</th></tr>
+              <tr><td>Da Nang</td><td>0.987</td><td>&minus;1.3%</td><td>&minus;2.2%</td></tr>
+              <tr><td>Ha Noi</td><td>1.007</td><td>+0.7%</td><td>&minus;0.7%</td></tr>
+              <tr><td>Ha Noi ext.</td><td class="good"><b>1.110</b></td><td class="good"><b>+9.9%</b></td><td>&minus;0.7%</td></tr>
+              <tr><td>Northern VN</td><td class="good"><b>1.073</b></td><td class="good"><b>+6.8%</b></td><td>&minus;0.7%</td></tr>
             </table>
-            <p class="muted">Random Forest is under-confident: few probabilities exceed 0.9.
-            A Dijkstra fallback looks safe but is 17&ndash;21% slower than Bidirectional.</p>
+            <p class="muted">Near and mid queries never call the model, so they are exactly the baseline.
+            All the gain, and all the risk, sits in the long-distance tier.</p>
           </div>
-          <div class="fig">{img("risk_coverage_da_nang.png", "risk coverage")}</div>
+          <div>
+            <div class="big-row">
+              <div class="big"><span>+12.3%</span>p95 at 116k</div>
+              <div class="big"><span>&minus;0.4%</span>median at 116k</div>
+            </div>
+            <p>Selling point: keep the common case untouched, remove the multi-millisecond tail.
+            A speedup that costs median latency is not a win for a map service.</p>
+          </div>
         </div>
         """,
     ),
     # 12 ------------------------------------------------------------------
     dict(
-        title="Inference must cost less than it saves",
+        title="Cross-city: it does not transfer (and we say so)",
         html="""
-        <div class="three">
-          <div class="card"><h3>Features</h3><div class="num-big">3 &micro;s</div><p>lookup only, no search</p></div>
-          <div class="card bad"><h3>sklearn, one row</h3><div class="num-big">28&ndash;70 ms</div><p>per-call overhead, not tree work</p></div>
-          <div class="card good"><h3>ONNX Runtime</h3><div class="num-big">40 &micro;s</div><p>100% agreement with sklearn</p></div>
-        </div>
-        <p class="center">Overhead = <b>5.5&ndash;5.7%</b> of the 0.7 ms median search &mdash; small, but not free.
-        Serving with plain scikit-learn per row would erase the entire gain.</p>
+        <table class="tbl">
+          <tr><th>Direction</th><th>Accuracy</th><th>Net speedup</th><th>95% CI</th><th>Total time</th></tr>
+          <tr><td>Da Nang &rarr; Ha Noi</td><td>0.565</td><td>0.962</td><td>[0.956; 0.968]</td><td>&minus;3.9%</td></tr>
+          <tr><td>Ha Noi &rarr; Da Nang</td><td>0.470</td><td>0.820</td><td>[0.806; 0.834]</td><td>&minus;22.0%</td></tr>
+          <tr><td>Da Nang &rarr; Ha Noi ext.</td><td>0.316</td><td>0.937</td><td>[0.912; 0.960]</td><td>&minus;6.7%</td></tr>
+          <tr><td>Ha Noi ext. &rarr; Ha Noi</td><td>0.428</td><td>0.883</td><td>[0.868; 0.898]</td><td>&minus;13.3%</td></tr>
+        </table>
+        <p class="center muted">Every direction is below 1.0. The label mix is a property of the graph, not of the model:
+        A* dominates at 116k but only ties Bidirectional at 24k. <b>What transfers is the procedure, not the weights.</b></p>
         """,
     ),
     # 13 ------------------------------------------------------------------
     dict(
-        title="Live demo",
-        body_cls="dark",
+        title="Adding ALT: the selection problem disappears",
         html=f"""
-        <div class="fig wide">{img("demo_da_nang.png", "demo")}</div>
-        <p class="center muted">Pick A/B &rarr; run three algorithms &rarr; model choice, confidence, fallback, route.</p>
+        <div class="two">
+          <div class="fig">{img("alt_portfolio.png", "ALT portfolio")}</div>
+          <div>
+            <ul>
+              <li>ALT (A* + 16 two-sided landmark bounds) is <b>5.1&times;</b> faster than A* and wins <b>97.6%</b> of queries.</li>
+              <li>Oracle of the 4-algorithm portfolio / always-ALT = <b>1.004</b>.</li>
+              <li>Headroom collapses from <b>19.3%</b> to <b>0.4%</b>.</li>
+            </ul>
+            <p class="muted">The value of algorithm selection scales with the <i>diversity</i> of the portfolio.
+            One dominant algorithm makes the question trivial &mdash; that is a finding, not a failure.</p>
+          </div>
+        </div>
         """,
     ),
     # 14 ------------------------------------------------------------------
     dict(
-        title="Limitations &mdash; and why not Google Maps",
+        title="Live demo: both branches of the policy",
+        html=f"""
+        <div class="two">
+          <div class="fig">{img("demo_gated.png", "gated demo")}</div>
+          <div class="fig">{img("demo_ha_noi.png", "model demo")}</div>
+        </div>
+        <p class="center muted">Left: 8.30 km &lt; gate &mdash; no model call, Bidirectional, ~3 &micro;s.
+        Right: 18.58 km &ge; gate &mdash; MLP picks A* at 77%, A* wins (1.16 ms vs 10.6 ms for Dijkstra).</p>
+        """,
+    ),
+    # 15 ------------------------------------------------------------------
+    dict(
+        title="Limitations and what we would do next",
         html="""
         <div class="two">
           <div>
             <h3>Limitations</h3>
             <ul>
-              <li>Three basic algorithms; no ALT or CH</li>
-              <li>Length weights, no travel time or traffic</li>
-              <li>Ha Noi is a 0.25&deg; core box</li>
-              <li>~1 ms searches: small absolute savings</li>
-              <li>Label noise ~7% even with 11 runs</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Not a navigation app</h3>
-            <ul>
-              <li>Google Maps ships a closed, end-to-end product</li>
-              <li>RoutePick is an open measurement layer for routing engines</li>
-              <li>We do not claim "nobody has done this"</li>
-              <li>Value = reproducible evidence + a deployable selector</li>
-            </ul>
-          </div>
-        </div>
-        """,
-    ),
-    # 15 ------------------------------------------------------------------
-    dict(
-        title="Conclusion &amp; future work",
-        html="""
-        <div class="two">
-          <div>
-            <h3>What we built</h3>
-            <ul>
-              <li>Reproducible benchmark: 2 cities, 2,000 queries, 3 algorithms</li>
-              <li>Per-query selector: <b>1.12&times; / 1.17&times;</b> vs best fixed, 50&ndash;55% of oracle</li>
-              <li>Cross-city: 1.118&times; / 1.073&times;</li>
-              <li>Selective fallback + ONNX serving (~40 &micro;s)</li>
+              <li>Portfolio is three textbook algorithms; ALT beats it by 5.1&times; but removes the selection problem</li>
+              <li>Weights are distance, not travel time &mdash; no rush hour, no road classes</li>
+              <li>Single machine, single thread; absolute numbers are machine-specific</li>
+              <li>Query mix is our design (30/40/30) and moves the aggregate result</li>
+              <li>No commercial baseline (OSRM, GraphHopper) in the same harness</li>
             </ul>
           </div>
           <div>
             <h3>Next</h3>
             <ul>
-              <li>Add ALT / Contraction Hierarchies to the portfolio</li>
-              <li>Travel-time weights, larger graphs</li>
-              <li>Group meetup workload: k &times; m queries per request</li>
-              <li>Cost-sensitive abstention</li>
+              <li>Travel-time weights and peak-hour profiles</li>
+              <li>Gate on predicted cost in ms instead of distance</li>
+              <li>A portfolio with ALT only for very long queries &mdash; selection becomes meaningful again</li>
+              <li>Batched k &times; m serving, where a decision costs 1&ndash;2 &micro;s</li>
             </ul>
+            <p class="muted">Rule of thumb from the data: below ~1 ms per query, do not install a learned selector; above ~2 ms with real headroom, install one and gate it.</p>
           </div>
         </div>
-        <div class="thanks">Thank you &mdash; questions?</div>
         """,
     ),
 ]
@@ -369,7 +373,7 @@ h3 { font-family:var(--sans); font-size:11px; text-transform:uppercase; letter-s
 .muted { color:var(--muted); }
 ul, ol { margin:0; padding-left:20px; font-size:20px; line-height:1.55; }
 li { margin-bottom:9px; }
-.two { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; flex:1; min-height:0; }
+.two { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:start; flex:1; min-height:0; padding-top:14px; }
 .three { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:22px 0; }
 .card { background:var(--surface); border:1px solid var(--rule-strong); padding:18px; }
 .card.good { border-color:var(--olive); }
@@ -383,8 +387,8 @@ li { margin-bottom:9px; }
 .hero { display:flex; gap:34px; margin:8px 0 22px; }
 .hero div { font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
 .hero span { display:block; font-family:var(--serif); font-size:56px; font-weight:600; color:var(--navy); letter-spacing:-0.02em; }
-.tbl { width:100%; border-collapse:collapse; font-size:16px; }
-.tbl.small { font-size:14px; }
+.tbl { width:100%; border-collapse:collapse; font-size:17px; }
+.tbl.small { font-size:15px; }
 .tbl th { text-align:left; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; border-bottom:1px solid var(--rule-strong); padding:8px 10px 8px 0; }
 .tbl td { padding:8px 10px 8px 0; border-bottom:1px solid var(--rule); }
 .tbl td:last-child, .tbl th:last-child { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
