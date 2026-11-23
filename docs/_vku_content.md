@@ -18,7 +18,11 @@ Các thư viện định tuyến phổ biến như OSRM, GraphHopper hay pgRouti
 - Kiểm tra chuyển giao giữa các thành phố và đo ảnh hưởng của việc thêm ALT vào portfolio.
 - Xây dựng web demo, cơ sở dữ liệu benchmark, báo cáo và slide.
 
-## 3. Đóng góp
+## 3. Đối tượng và phạm vi nghiên cứu
+
+Đối tượng nghiên cứu là ba thuật toán tìm đường một nguồn–một đích (Dijkstra, A*, Bidirectional Dijkstra) và bài toán chọn thuật toán theo từng truy vấn trên đồ thị đường bộ. Phạm vi dữ liệu gồm bốn đồ thị OpenStreetMap của Việt Nam, từ 24.576 đến 297.114 đỉnh, với trọng số là chiều dài cạnh; báo cáo chưa xét thời gian đi theo giờ hay theo loại đường. Phạm vi hệ thống gồm benchmark C++17, pipeline đặc trưng và huấn luyện bằng Python, API FastAPI và demo web; ALT chỉ dùng cho thí nghiệm phụ lục. Các thuật toán tiền xử lý nặng như CH, MLD hay CRP và so sánh với engine thương mại nằm ngoài phạm vi.
+
+## 4. Đóng góp
 
 1. Bộ benchmark tái lập cho ba thuật toán tìm đường trên bốn đồ thị OSM Việt Nam (24.576 → 297.114 đỉnh), với 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout mỗi đồ thị, 11 lần đo mỗi truy vấn, và kiểm tra chéo khoảng cách 0 sai lệch trên 20.000 truy vấn.
 2. Mô hình chọn thuật toán theo từng truy vấn dùng đặc trưng hình học, cấu trúc cục bộ và 16 landmark hai chiều; so sánh năm họ mô hình và một phương án hồi quy chi phí, chốt một pipeline duy nhất cho mọi quy mô.
@@ -27,11 +31,11 @@ Các thư viện định tuyến phổ biến như OSRM, GraphHopper hay pgRouti
 5. Kết quả chuyển giao trung thực (0,82–0,96×, không chuyển giao được) và thí nghiệm ALT cho thấy headroom của portfolio sụp từ 19,3% xuống 0,4% – tức giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio.
 6. Nền tảng demo chạy thật ba thuật toán trên bản đồ offline, áp đúng cấu hình đóng băng (MLP ONNX, cổng 10 km, 51 µs) và hiển thị cả hai nhánh quyết định.
 
-## 4. Bố cục báo cáo
+## 5. Bố cục báo cáo
 
-Báo cáo gồm năm chương: Chương 1 trình bày cơ sở lý thuyết; Chương 2 tổng quan công trình liên quan; Chương 3 mô tả bài toán, dữ liệu và phương pháp; Chương 4 trình bày thực nghiệm và kết quả; Chương 5 thảo luận, hạn chế và hướng phát triển.
+Báo cáo gồm bốn chương. Chương 1 trình bày tổng quan và cơ sở lý thuyết, bao gồm cả công trình liên quan. Chương 2 mô tả bài toán, dữ liệu, phương pháp, cùng phần triển khai và kiểm thử hệ thống. Chương 3 trình bày thực nghiệm và kết quả. Chương 4 thảo luận, hạn chế và hướng phát triển.
 
-# CHƯƠNG 1. CƠ SỞ LÝ THUYẾT
+# CHƯƠNG 1. TỔNG QUAN VÀ CƠ SỞ LÝ THUYẾT
 
 ## 1.1. Bài toán tìm đường ngắn nhất
 
@@ -72,7 +76,24 @@ Hai họ tiếp cận phổ biến:
 
 Đề tài đi theo họ thứ hai. Với mỗi truy vấn x = (G, s, t), gọi T(a, x) là thời gian chạy của thuật toán a. Nhãn huấn luyện là a^ = _a ∈ A T(a, x), và mục tiêu của mô hình là dự đoán a^\ từ các đặc trưng tính được trước khi chạy bất kỳ thuật toán nào.
 
-## 1.4. Selective prediction
+Algorithm selection có nền tảng lý thuyết từ Rice [1] và được hệ thống hóa trong khảo sát của Kerschke và cộng sự [2]. Các hệ thống nổi bật gồm SATzilla [4] cho bài toán SAT và ASlib [5] – một thư viện chuẩn hóa việc đánh giá algorithm selection. Điểm chung của các hệ thống này là xây dựng portfolio, trích đặc trưng instance, huấn luyện mô hình dự đoán và đánh giá bằng chi phí thực tế thay vì chỉ bằng độ chính xác phân loại.
+
+## 1.4. Học máy cho bài toán tìm đường
+Hướng dùng học máy cho bài toán tìm đường được chia làm hai nhánh: chọn thuật toán trong một portfolio, hoặc thay đổi bên trong thuật toán. Đề tài đi theo nhánh thứ nhất.
+
+- xAI-for-SPP (2025) benchmark chín thuật toán tìm đường trên đồ thị ngẫu nhiên, hình học và thực tế, sau đó dùng SHAP và học máy để chọn thuật toán cho cả đồ thị dựa trên đặc trưng của đồ thị [11].
+- Dùng ML để tăng tốc Dijkstra: một số nghiên cứu dự đoán khoảng cách hoặc cắt tỉa cạnh bằng mô hình học, tức thay đổi bên trong thuật toán thay vì chọn trong portfolio.
+- MAPFAST dùng học máy chọn thuật toán cho Multi-Agent Path Finding – cùng tinh thần nhưng khác bài toán và khác đặc trưng.
+
+## 1.5. Engine định tuyến trong công nghiệp
+
+OSRM dùng Contraction Hierarchies hoặc Multi-Level Dijkstra; GraphHopper dùng CH/ALT; pgRouting cung cấp Dijkstra, A*, Bidirectional Dijkstra như các hàm SQL [9][10][12]. Các engine này chọn một cấu hình cố định cho toàn hệ thống, không dùng mô hình học để chọn thuật toán theo từng truy vấn, và không công bố benchmark per-query trên dữ liệu Việt Nam.
+
+## 1.6. Truy vấn nhóm và điểm hẹn
+
+Bài toán tìm điểm hẹn cho nhiều người là một dạng group nearest neighbor (GNN), được nghiên cứu từ đầu những năm 2000 [13]: cho một tập điểm truy vấn (vị trí của từng người) và một tập ứng viên (địa điểm), tìm ứng viên tối thiểu hóa tổng hoặc cực đại khoảng cách. Biến thể "công bằng" tối thiểu hóa thời gian của người thiệt nhất. Với k người và m ứng viên, một lần gợi ý cần k × m truy vấn tìm đường – đây là workload mà chọn thuật toán theo từng truy vấn có thể có lợi, và là hướng mở rộng của demo.
+
+## 1.7. Chi phí quyết định và cổng gọi mô hình
 
 Mô hình có thể sai. Trong định tuyến, một lựa chọn sai không làm kết quả sai (cả ba thuật toán đều đúng) nhưng làm truy vấn chậm hơn. Có hai cách giới hạn rủi ro này.
 
@@ -80,50 +101,13 @@ Cách thứ nhất là từ chối theo độ tin cậy (selective prediction) [
 
 Cách thứ hai – được dùng trong kết quả chính – là cổng theo chi phí: chỉ gọi mô hình khi truy vấn đủ đắt để 51 µs chi phí quyết định là đáng kể. Cổng này không cần xác suất hiệu chuẩn, chỉ cần một đại lượng đo trước khi chạy (khoảng cách chim bay), và trực tiếp bảo vệ độ trễ của các truy vấn phổ biến.
 
-## 1.5. Độ đo
-
-Với N truy vấn, gọi t_i(a) là thời gian chạy thuật toán a trên truy vấn i, t_i^\* = min_a t_i(a) và â_i là thuật toán được chọn:
-
-- Top-1 accuracy: tỉ lệ truy vấn mà mô hình chọn đúng thuật toán nhanh nhất – chỉ dùng để chẩn đoán, không dùng làm metric chính.
-- Net speedup trên tổng thời gian: tổng thời gian của baseline chia cho tổng thời gian của chính sách cộng chi phí quyết định trên từng truy vấn. Đây là metric chính vì nó phản ánh đúng chi phí hệ thống.
-- Phần trăm thời gian giảm: 1 - 1/net speedup, dùng thống nhất cho tổng, median và p95.
-- Regret: trung bình tỉ lệ chênh lệch giữa thời gian đã chọn và thời gian của thuật toán nhanh nhất.
-- Win rate: tỉ lệ truy vấn mà lựa chọn nhanh hơn baseline cố định.
-
-Nhóm không dùng trung bình tỉ số 1/NΣ_i t_i(b)/t_i(â_i) làm metric chính, vì nó cho trọng số bằng nhau giữa một truy vấn 50 µs và một truy vấn 50 ms và bỏ qua chi phí quyết định.
-- Coverage: tỉ lệ truy vấn mô hình dám quyết định.
-- Worst-case slowdown: max_i t_i(â_i)/t_i(b).
-- Inference overhead: thời gian trích đặc trưng và dự đoán cho một truy vấn.
-
-Ngoài ra, oracle (luôn chọn thuật toán nhanh nhất) là cận trên không đạt được trong thực tế, dùng để đo mô hình đã khai thác bao nhiêu phần tiềm năng.
-
-# CHƯƠNG 2. CÔNG TRÌNH LIÊN QUAN
-
-## 2.1. Algorithm selection
-
-Algorithm selection có nền tảng lý thuyết từ Rice [1] và được hệ thống hóa trong khảo sát của Kerschke và cộng sự [2]. Các hệ thống nổi bật gồm SATzilla [4] cho bài toán SAT và ASlib [5] – một thư viện chuẩn hóa việc đánh giá algorithm selection. Điểm chung của các hệ thống này là xây dựng portfolio, trích đặc trưng instance, huấn luyện mô hình dự đoán và đánh giá bằng chi phí thực tế thay vì chỉ bằng độ chính xác phân loại.
-
-## 2.2. Học máy cho bài toán tìm đường
-
-- xAI-for-SPP (2025) benchmark chín thuật toán tìm đường trên đồ thị ngẫu nhiên, hình học và thực tế, sau đó dùng SHAP và học máy để chọn thuật toán cho cả đồ thị dựa trên đặc trưng của đồ thị [11].
-- Dùng ML để tăng tốc Dijkstra: một số nghiên cứu dự đoán khoảng cách hoặc cắt tỉa cạnh bằng mô hình học, tức thay đổi bên trong thuật toán thay vì chọn trong portfolio.
-- MAPFAST dùng học máy chọn thuật toán cho Multi-Agent Path Finding – cùng tinh thần nhưng khác bài toán và khác đặc trưng.
-
-## 2.3. Engine định tuyến trong công nghiệp
-
-OSRM dùng Contraction Hierarchies hoặc Multi-Level Dijkstra; GraphHopper dùng CH/ALT; pgRouting cung cấp Dijkstra, A*, Bidirectional Dijkstra như các hàm SQL [9][10][12]. Các engine này chọn một cấu hình cố định cho toàn hệ thống, không dùng mô hình học để chọn thuật toán theo từng truy vấn, và không công bố benchmark per-query trên dữ liệu Việt Nam.
-
-## 2.4. Truy vấn nhóm và điểm hẹn
-
-Bài toán tìm điểm hẹn cho nhiều người là một dạng group nearest neighbor (GNN), được nghiên cứu từ đầu những năm 2000 [13]: cho một tập điểm truy vấn (vị trí của từng người) và một tập ứng viên (địa điểm), tìm ứng viên tối thiểu hóa tổng hoặc cực đại khoảng cách. Biến thể "công bằng" tối thiểu hóa thời gian của người thiệt nhất. Với k người và m ứng viên, một lần gợi ý cần k × m truy vấn tìm đường – đây là workload mà chọn thuật toán theo từng truy vấn có thể có lợi, và là hướng mở rộng của demo.
-
-## 2.5. Khoảng trống
+## 1.8. Khoảng trống
 
 Trong nhóm 28 đề tài đăng ký của cộng đồng AWAD-FIT-HCMUS, không có đề tài nào về algorithm selection hay benchmark hiệu năng định tuyến. Trong tài liệu công bố, per-instance selection đã phổ biến và đã có per-graph selection cho shortest path; tuy nhiên per-query selection trên mạng đường Việt Nam, kèm kiểm tra chuyển giao giữa hai thành phố và cơ chế từ chối quyết định, là tổ hợp nhóm chưa tìm thấy trong các công trình đã khảo sát. Báo cáo không khẳng định "chưa từng có ai làm"; đây là khoảng trống theo phạm vi khảo sát của nhóm.
 
-# CHƯƠNG 3. PHƯƠNG PHÁP
+# CHƯƠNG 2. PHƯƠNG PHÁP
 
-## 3.1. Phát biểu bài toán
+## 2.1. Phát biểu bài toán
 
 Cho đồ thị mạng đường G và portfolio A = \Dijkstra, A*, Bidirectional\. Với mỗi truy vấn x = (s, t):
 
@@ -134,7 +118,7 @@ Cho đồ thị mạng đường G và portfolio A = \Dijkstra, A*, Bidirectiona
 
 Mục tiêu là tối thiểu hóa kỳ vọng thời gian chạy, không phải tối đa hóa độ chính xác phân loại: chọn nhầm sang thuật toán gần nhất thường chỉ mất vài phần trăm, trong khi chọn nhầm sang thuật toán chậm nhất có thể mất gấp đôi.
 
-## 3.2. Kiến trúc hệ thống
+## 2.2. Kiến trúc hệ thống
 
 Hệ thống gồm bốn tầng:
 
@@ -148,7 +132,7 @@ Hệ thống gồm bốn tầng:
 
 Tầng tính toán nặng (benchmark C++) tách khỏi tầng giao diện. API gọi lại đúng binary benchmark cho các truy vấn live, nhờ đó số liệu trên demo và số liệu huấn luyện đến từ cùng một cài đặt.
 
-## 3.3. Dữ liệu
+## 2.3. Dữ liệu
 
 Nguồn. Dữ liệu OpenStreetMap tải từ Geofabrik dưới dạng .osm.pbf của Việt Nam (ODbL) [14]. Các endpoint Overpass/Nominatim bị chặn trong môi trường thực hiện, nên nhóm dùng pyrosm đọc trực tiếp PBF và cắt theo bounding box thay cho graph_from_place của OSMnx.
 
@@ -160,7 +144,7 @@ Tiền xử lý. Với mỗi đồ thị:
 
 Trọng số cạnh. Trọng số là thuộc tính length do pyrosm trả về, đã cộng dồn theo chuỗi đường sau khi gộp đỉnh bậc 2; nhóm không tính lại bằng haversine giữa hai đầu mút. Để bảo đảm heuristic đường chim bay của A* vẫn admissible, nhóm kiểm tra tỉ số r = length / haversine trên toàn bộ cạnh của cả bốn đồ thị: r_min = 0,9994–0,9997, tức length có thể nhỏ hơn haversine tối đa 0,06% (do length tính trên ellipsoid WGS84 còn heuristic tính trên mặt cầu R = 6.371 km). Sai lệch này nhỏ hơn nhiều so với sai số đo, và phép verify trên 20.000 truy vấn cho 0 sai lệch khoảng cách giữa ba thuật toán.
 
-**Bảng 3.1.** Bốn đồ thị, xếp theo quy mô. Ba đồ thị Hà Nội lồng nhau: Hà Nội ⊂ Hà Nội mở rộng ⊂ Bắc Bộ, nhờ đó có thể tách ảnh hưởng của quy mô khỏi ảnh hưởng của vùng địa lý.
+**Bảng 2.1.** Bốn đồ thị, xếp theo quy mô. Ba đồ thị Hà Nội lồng nhau: Hà Nội ⊂ Hà Nội mở rộng ⊂ Bắc Bộ, nhờ đó có thể tách ảnh hưởng của quy mô khỏi ảnh hưởng của vùng địa lý.
 
 | Đồ thị | Kinh độ – vĩ độ | Đỉnh | Cạnh có hướng | Bậc ra TB | SCC |
 |---|---|---:|---:|---:|---:|
@@ -172,11 +156,11 @@ Trọng số cạnh. Trọng số là thuộc tính length do pyrosm trả về,
 Sinh truy vấn. Mỗi đồ thị có hai tập truy vấn độc lập:
 
 - Tập huấn luyện: 3.000 cặp nguồn–đích, phân tầng 900 gần (< 2 km) / 1.200 trung bình (2–10 km) / 900 xa (> 10 km), seed 42.
-- Tập holdout: 2.000 cặp, cùng tỉ lệ phân tầng, seed 2027, sinh sau khi cấu hình đã được đóng băng (Mục 3.8).
+- Tập holdout: 2.000 cặp, cùng tỉ lệ phân tầng, seed 2027, sinh sau khi cấu hình đã được đóng băng (Mục 2.8).
 
 Cả hai loại bỏ cặp trùng đỉnh hoặc gần hơn 100 m. Ở đồ thị Bắc Bộ, mật độ đường thưa hơn nên tỉ lệ truy vấn rơi vào tầng xa cao hơn thiết kế (49% thay vì 30%); báo cáo ghi nhận điều này khi đọc kết quả theo tầng.
 
-## 3.4. Giao thức benchmark
+## 2.4. Giao thức benchmark
 
 Benchmark viết bằng C++17, biểu diễn đồ thị dạng CSR cho cả hai chiều, đo bằng std::chrono::steady_clock:
 
@@ -189,11 +173,11 @@ Benchmark viết bằng C++17, biểu diễn đồ thị dạng CSR cho cả hai
 
 Tập huấn luyện và tập holdout được đo ở hai phiên riêng, cách nhau vài giờ, để tránh việc tinh chỉnh trên cùng phiên đo.
 
-## 3.5. Đặc trưng
+## 2.5. Đặc trưng
 
 Đặc trưng phải tính được trước khi chạy thuật toán, nếu không mô hình sẽ rò rỉ đáp án. Ba nhóm, tổng 38 chiều:
 
-**Bảng 3.2.** Các nhóm đặc trưng
+**Bảng 2.2.** Các nhóm đặc trưng
 
 | Nhóm | Số chiều | Nội dung |
 |---|---:|---|
@@ -215,7 +199,7 @@ là cận dưới hợp lệ trên đồ thị có hướng. Công thức một 
 
 Bất biến hoán vị. Ở phiên bản đầu, 8 landmark được đặt tên lb_0..lb_7 theo thứ tự chọn; khi áp mô hình của thành phố này sang thành phố khác, lb_0 của Đà Nẵng không tương ứng với lb_0 của Hà Nội. Nhóm sửa bằng cách sắp xếp 16 giá trị giảm dần trong từng truy vấn và chỉ giữ thêm các thống kê bất biến hoán vị. Nhờ vậy vector đặc trưng có cùng ngữ nghĩa ở mọi thành phố.
 
-## 3.6. Mô hình
+## 2.6. Mô hình
 
 Năm họ mô hình được so sánh: Logistic Regression (chuẩn hóa đặc trưng, class_weight="balanced"), Random Forest (50–400 cây), HistGradientBoosting (300 vòng), MLP (64–32, early stopping) và một phương án hồi quy chi phí (một HistGradientBoostingRegressor cho mỗi thuật toán, dự đoán log(1+T) rồi chọn ).
 
@@ -229,7 +213,7 @@ Mô hình triển khai là MLP 64–32, một lựa chọn cố định cho cả
 
 Việc chốt một họ mô hình cho mọi quy mô là để tránh bậc tự do "chọn mô hình theo dataset sau khi đã xem kết quả".
 
-## 3.7. Baseline và độ đo
+## 2.7. Baseline và độ đo
 
 Baseline là thuật toán cố định có tổng thời gian nhỏ nhất trên chính tập đang xét – không phải thuật toán thắng nhiều truy vấn nhất. Hai tiêu chí này khác nhau: ở 116k, A* thắng 55% truy vấn nhưng Bidirectional lại có tổng thời gian gần bằng; ở Đà Nẵng, Bidirectional thắng cả hai. Baseline được chốt trên tập huấn luyện rồi áp nguyên sang holdout, không chọn lại trên holdout.
 
@@ -245,7 +229,7 @@ Các độ đo chính:
 
 Nhóm không dùng trung bình tỉ số làm metric chính: nó cho trọng số bằng nhau giữa một truy vấn 50 µs và một truy vấn 50 ms, và không phản ánh chi phí hệ thống.
 
-## 3.8. Cổng quyết định
+## 2.8. Cổng quyết định
 
 Chi phí 51 µs là hằng số, trong khi thời gian tìm đường biến thiên ba bậc độ lớn. Với một truy vấn 0,5 ms, quyết định chiếm hơn 10% ngân sách; với truy vấn 10 ms, nó chỉ còn 0,5%. Vì vậy nhóm đóng băng một cổng theo chi phí:
 
@@ -254,23 +238,39 @@ Chi phí 51 µs là hằng số, trong khi thời gian tìm đường biến thi
 
 Ngưỡng 10 km cố định cho mọi đồ thị, trùng ranh giới tầng "xa" của thiết kế truy vấn, và được chốt trước khi sinh tập holdout. Bản không cổng (gọi mô hình mọi truy vấn) được báo cáo như hàng đối chứng để thấy đúng giá của 51 µs. Selective prediction theo ngưỡng xác suất được giữ ở mức phụ lục, không dùng trong kết quả chính.
 
-# CHƯƠNG 4. THỰC NGHIỆM VÀ KẾT QUẢ
+## 2.9. Triển khai và kiểm thử hệ thống
 
-## 4.1. Môi trường thực nghiệm
+Hệ thống gồm bốn thành phần chạy cùng một cài đặt: binary C++17 (benchmark và solve), pipeline Python (đặc trưng, huấn luyện, xuất ONNX), API FastAPI và web React + MapLibre. API gọi binary qua subprocess với đường dẫn tương đối và thư mục làm việc cố định, nhờ đó số liệu trên demo và số liệu dùng để huấn luyện đến từ cùng một mã nguồn.
+
+Kiểm thử được chia làm bốn nhóm.
+
+Đúng đắn của thuật toán. Lệnh verify so khoảng cách của A*, Bidirectional và ALT với Dijkstra trên từng truy vấn: 0 sai lệch trên 20.000 truy vấn (12.000 huấn luyện và 8.000 holdout); ALT được kiểm riêng trên 3.000 truy vấn và cũng khớp hoàn toàn.
+
+Nhất quán giữa huấn luyện và phục vụ. Hai phía dùng chung lớp CityContext để trích đặc trưng nên không có hai cài đặt song song. Mô hình sau khi xuất ONNX được so với bản scikit-learn trên 500 dòng: chênh lệch xác suất lớn nhất 8,2×10⁻⁷ và tỉ lệ trùng nhãn 100%.
+
+Trọng số và tính admissible. Tỉ số length/haversine được kiểm trên toàn bộ cạnh của bốn đồ thị, nhỏ nhất 0,9994; vì vậy heuristic đường chim bay không thể vượt khoảng cách thật quá 0,06%, và verify xác nhận không có sai lệch đường đi.
+
+Giao diện lập trình. Các endpoint /query, /nearest/city, /queries/sample/city, /queries/city/id, /benchmark/summary và /history được kiểm bằng tay với ba trường hợp: truy vấn hợp lệ, chỉ số ngoài phạm vi (400) và thành phố chưa dựng đồ thị (503). Mỗi lần dự đoán được ghi vào SQLite để đối chiếu sau.
+
+Phần kiểm thử này còn hạn chế: chưa có unit test tự động, chưa có kiểm thử tải và chưa đo độ trễ end-to-end của API khi có nhiều truy vấn đồng thời.
+
+# CHƯƠNG 3. THỰC NGHIỆM VÀ KẾT QUẢ
+
+## 3.1. Môi trường thực nghiệm
 
 Toàn bộ thí nghiệm chạy trên một máy: Intel Core i7-9850H (6 nhân, 12 luồng), 32 GB RAM, Windows 11, g++ 16.2 (w64devkit), Python 3.11.9, scikit-learn 1.9.1, onnxruntime 1.31.1. Benchmark C++ biên dịch với -O2 -DNDEBUG; mọi phép đo chạy đơn luồng, không có tiến trình nặng khác.
 
-## 4.2. Kiểm chứng chất lượng benchmark
+## 3.2. Kiểm chứng chất lượng benchmark
 
 Ba kiểm tra độc lập trước khi dùng số liệu:
 
 1. Đúng đắn: 20.000 truy vấn, ba thuật toán cho cùng khoảng cách, 0 sai lệch.
 2. Ổn định nhãn: chia đôi 11 lần đo thành hai nhóm, nhãn "thuật toán nhanh nhất" trùng nhau 92,3% (Đà Nẵng) và 93,4% (Hà Nội) – phần không trùng rơi vào các cặp có chênh lệch dưới 5%.
-3. Trọng số: r_min = 0,9994 trên toàn bộ cạnh của bốn đồ thị, như đã nêu ở Mục 3.3.
+3. Trọng số: r_min = 0,9994 trên toàn bộ cạnh của bốn đồ thị, như đã nêu ở Mục 2.3.
 
-## 4.3. Runtime và nhãn theo quy mô
+## 3.3. Runtime và nhãn theo quy mô
 
-**Bảng 4.1.** Trung vị runtime (ms) trên tập huấn luyện 3.000 truy vấn, và tỉ lệ truy vấn mà mỗi thuật toán là nhanh nhất.
+**Bảng 3.1.** Trung vị runtime (ms) trên tập huấn luyện 3.000 truy vấn, và tỉ lệ truy vấn mà mỗi thuật toán là nhanh nhất.
 
 | Đồ thị | Dijkstra | A | Bidir | Dijkstra thắng | A thắng | Bidir thắng | Cố định tốt nhất |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -281,15 +281,15 @@ Ba kiểm tra độc lập trước khi dùng số liệu:
 
 Hai điều đáng chú ý. Thứ nhất, không thuật toán nào thắng mọi truy vấn: tỉ lệ thắng trải từ 2% đến 55% và thay đổi theo quy mô. Thứ hai, thuật toán cố định tốt nhất tự nó đổi theo quy mô: Bidirectional ở hai đồ thị nhỏ, A* ở hai đồ thị lớn. Đây là bằng chứng thực nghiệm trực tiếp cho tiền đề của đề tài: một lựa chọn cố định không thể đúng cho mọi quy mô.
 
-![Hình 4.1. Phân bố runtime theo nhóm khoảng cách, Hà Nội mở rộng](figures/runtime_by_bucket_ha_noi_big.png)
+![Hình 3.1. Phân bố runtime theo nhóm khoảng cách, Hà Nội mở rộng](figures/runtime_by_bucket_ha_noi_big.png)
 
-![Hình 4.2. Tỉ lệ thuật toán nhanh nhất theo nhóm khoảng cách, Hà Nội mở rộng](figures/label_share_ha_noi_big.png)
+![Hình 3.2. Tỉ lệ thuật toán nhanh nhất theo nhóm khoảng cách, Hà Nội mở rộng](figures/label_share_ha_noi_big.png)
 
-## 4.4. Kết quả trên tập holdout
+## 3.4. Kết quả trên tập holdout
 
 Đây là bảng chính của báo cáo. Cấu hình được đóng băng trước khi sinh truy vấn holdout, mỗi đồ thị chỉ chấm một lần, không tune lại.
 
-**Bảng 4.2.** Holdout 2.000 truy vấn mỗi đồ thị, cấu hình MLP + cổng 10 km, trừ 51 µs mỗi lần gọi mô hình.
+**Bảng 3.2.** Holdout 2.000 truy vấn mỗi đồ thị, cấu hình MLP + cổng 10 km, trừ 51 µs mỗi lần gọi mô hình.
 
 | Đồ thị | Baseline | Net speedup | CI 95% | Tổng giảm | Median | p95 | Oracle |
 |---|---|---:|---|---:|---:|---:|---:|
@@ -303,7 +303,7 @@ nghĩa là chậm hơn 0,4%, còn p95 +12,3% nghĩa là nhanh hơn 12,3%.
 
 Coverage (tỉ lệ truy vấn thực sự gọi mô hình) là 30% ở ba đồ thị đầu và 49% ở Bắc Bộ; tỉ lệ headroom khai thác lần lượt là âm / 5% / 42% / 54%.
 
-**Bảng 4.3.** Cùng cấu hình, tách theo tầng khoảng cách. Tầng gần và trung bình không gọi mô hình nên bằng đúng baseline; toàn bộ lợi ích nằm ở tầng xa.
+**Bảng 3.3.** Cùng cấu hình, tách theo tầng khoảng cách. Tầng gần và trung bình không gọi mô hình nên bằng đúng baseline; toàn bộ lợi ích nằm ở tầng xa.
 
 | Đồ thị | Tầng xa: net | Tầng xa: thời gian giảm | Tầng xa: median |
 |---|---:|---:|---:|
@@ -314,15 +314,15 @@ Coverage (tỉ lệ truy vấn thực sự gọi mô hình) là 30% ở ba đồ
 
 Ba con số "khai thác headroom" và cách phân biệt. Trong báo cáo chỉ dùng một định nghĩa cho tuyên bố
 chính: khoảng cách tới oracle đã lấp = (net-1)/(oracle-1), bằng 42% ở 116k và
-54% ở 297k. Con số φ trong Bảng 4.4 là trước khi trừ chi phí (50,6% và 59,9%), cao hơn
+54% ở 297k. Con số φ trong Bảng 3.4 là trước khi trừ chi phí (50,6% và 59,9%), cao hơn
 vì chưa trừ 51 µs; sau khi trừ, phần headroom còn lại là 46,8% và 57,1%. Ba số khác nhau vì khác
 mẫu số và khác việc đã trừ chi phí hay chưa — không dùng lẫn.
 
 Đối chiếu với cross-validation. Cùng pipeline, chấm trên tập huấn luyện 3.000 truy vấn: 0,975 / 1,003 / 1,099 / 1,056. Lệch so với holdout lần lượt +0,016 / +0,002 / −0,010 / +0,010 – mọi lệch đều dưới ngưỡng 0,02 đặt trước, nên không có dấu hiệu chọn mô hình trên chính dữ liệu đánh giá.
 
-## 4.5. Quy mô, headroom và vì sao không đơn điệu
+## 3.5. Quy mô, headroom và vì sao không đơn điệu
 
-![Hình 4.3. Net speedup và headroom theo bốn quy mô; cột phải là cái giá của việc quyết định ở median](figures/scaling.png)
+![Hình 3.3. Net speedup và headroom theo bốn quy mô; cột phải là cái giá của việc quyết định ở median](figures/scaling.png)
 
 Kết quả không tăng đơn điệu theo số đỉnh: 0,991 → 1,005 → 1,089 → 1,066. Nguyên nhân nằm ở headroom, không nằm ở số đỉnh:
 
@@ -335,7 +335,7 @@ là chi phí quyết định tính theo tỉ lệ thời gian trung bình. Khi �
 
 net = 1/1 - φ h + ρ, net > 1 ⇔ φ h > ρ.
 
-**Bảng 4.4.** Phân rã trên tập holdout (c = 51 µs). φ là tỉ lệ headroom **trước khi trừ chi phí**;
+**Bảng 3.4.** Phân rã trên tập holdout (c = 51 µs). φ là tỉ lệ headroom **trước khi trừ chi phí**;
 cột cuối là phần headroom còn lại sau khi trừ chi phí, đúng bằng φ - ρ/h.
 
 | Đồ thị | h | Phần h nằm trong vùng cổng | Khai thác trong vùng cổng | φ | ρ | net |
@@ -370,9 +370,9 @@ Nói cách khác, giá trị của việc chọn phụ thuộc headroom × độ
 
 Một điểm cần nói rõ: giữa bốn đồ thị không chỉ khác số đỉnh mà còn khác vùng địa lý và độ dài truy vấn. Ba đồ thị Hà Nội lồng nhau nên chuỗi 51k → 116k → 297k tách được phần nào ảnh hưởng quy mô; Đà Nẵng là thành phố khác nên chỉ dùng làm bản lặp, không nối vào cùng một đường xu hướng.
 
-## 4.6. Cái giá của việc quyết định và cổng 10 km
+## 3.6. Cái giá của việc quyết định và cổng 10 km
 
-**Bảng 4.5.** Cùng mô hình, cùng dữ liệu, khác nhau ở chỗ có gọi mô hình cho mọi truy vấn hay không.
+**Bảng 3.5.** Cùng mô hình, cùng dữ liệu, khác nhau ở chỗ có gọi mô hình cho mọi truy vấn hay không.
 
 | Đồ thị | Chế độ | Coverage | Net speedup | Median | p95 |
 |---|---|---:|---:|---:|---:|
@@ -383,9 +383,9 @@ Một điểm cần nói rõ: giữa bốn đồ thị không chỉ khác số �
 
 Ở 116k, bản không cổng mất 9,5% median – đúng bằng 51 µs trên một truy vấn median 0,54 ms. Cổng 10 km đưa median về gần như trung tính (−0,4%) mà chỉ giảm 1,8 điểm phần trăm net speedup, và vẫn giữ +12,3% ở p95. Đây là đánh đổi đúng cho một dịch vụ định tuyến: không làm chậm ca phổ biến, chỉ trả chi phí quyết định ở nơi có khả năng thu hồi.
 
-## 4.7. Chuyển giao giữa các thành phố
+## 3.7. Chuyển giao giữa các thành phố
 
-**Bảng 4.6.** Huấn luyện trên một đồ thị, chấm trên đồ thị khác, cùng giao thức net và 51 µs.
+**Bảng 3.6.** Huấn luyện trên một đồ thị, chấm trên đồ thị khác, cùng giao thức net và 51 µs.
 
 | Hướng | Accuracy | Net speedup | CI 95% | Tổng thời gian giảm |
 |---|---:|---:|---|---:|
@@ -401,9 +401,9 @@ chạy benchmark sinh nhãn 3.000 truy vấn × 11 lần × 3 thuật toán (kho
 trên máy thử), và huấn luyện MLP (vài giây) — tổng khoảng 15–30 phút cho một đồ thị mới. Đây là chi phí
 offline, không nằm trên đường phục vụ, và vẫn rẻ hơn nhiều so với triển khai một mô hình sai.
 
-## 4.8. Ablation đặc trưng
+## 3.8. Ablation đặc trưng
 
-**Bảng 4.7.** Bỏ bớt nhóm đặc trưng, 5-fold CV trên 116k (metric speedup trung bình so với baseline).
+**Bảng 3.7.** Bỏ bớt nhóm đặc trưng, 5-fold CV trên 116k (metric speedup trung bình so với baseline).
 
 | Nhóm đặc trưng | Số chiều | Accuracy | Speedup |
 |---|---:|---:|---:|
@@ -416,13 +416,13 @@ offline, không nằm trên đường phục vụ, và vẫn rẻ hơn nhiều s
 
 Nhóm landmark đóng góp nhiều nhất: chỉ 6 chiều landmark đã cho speedup 1,033, trong khi 16 chiều hình học cộng cấu trúc chỉ đạt 1,012. Kết quả này hợp lý về mặt cơ chế: cận dưới landmark đo trực tiếp mức độ "thẳng" của hành lang tìm kiếm, đúng đại lượng quyết định A* có lợi hay không.
 
-![Hình 4.4. Mức quan trọng đặc trưng (random forest, Hà Nội mở rộng)](figures/importance_ha_noi_big.png)
+![Hình 3.4. Mức quan trọng đặc trưng (random forest, Hà Nội mở rộng)](figures/importance_ha_noi_big.png)
 
-## 4.9. Phụ lục: ALT và bài học về độ đa dạng portfolio
+## 3.9. Phụ lục: ALT và bài học về độ đa dạng portfolio
 
-Nhóm cài thêm ALT (A* với heuristic landmark hai chiều ở Mục 3.5) để trả lời câu hỏi "sao không dùng thuật toán mạnh hơn?". ALT được kiểm chứng đúng đắn (0 sai lệch trên 1.000 truy vấn) và đo trên 116k.
+Nhóm cài thêm ALT (A* với heuristic landmark hai chiều ở Mục 2.5) để trả lời câu hỏi "sao không dùng thuật toán mạnh hơn?". ALT được kiểm chứng đúng đắn (0 sai lệch trên 1.000 truy vấn) và đo trên 116k.
 
-**Bảng 4.8.** Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT.
+**Bảng 3.8.** Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT.
 
 | Thuật toán | Tổng thời gian | Ghi chú |
 |---|---:|---|
@@ -431,7 +431,7 @@ Nhóm cài thêm ALT (A* với heuristic landmark hai chiều ở Mục 3.5) đ�
 | Bidirectional | 8.554 ms | |
 | **ALT** | **1.566 ms** | nhanh 5,1× so với A*, thắng 97,6% truy vấn |
 
-![Hình 4.5. Thêm ALT làm headroom của bài toán chọn sụp từ 19,3% xuống 0,4%](figures/alt_portfolio.png)
+![Hình 3.5. Thêm ALT làm headroom của bài toán chọn sụp từ 19,3% xuống 0,4%](figures/alt_portfolio.png)
 
 Khi thêm ALT, oracle của portfolio 4 thuật toán là 1.560 ms, tức oracle / luôn-ALT = 1,004: headroom sụp từ 19,3% xuống 0,4%. Vì oracle lấy giá trị nhỏ nhất trên các lần đo có nhiễu nên nó hơi lạc quan; headroom thật còn thấp hơn 0,4%.
 
@@ -441,7 +441,7 @@ Khi thêm ALT, oracle của portfolio 4 thuật toán là 1.560 ms, tức oracle
 
 Bài học có cơ chế: giá trị của algorithm selection bị chặn bởi headroom của portfolio. Khi có một thuật toán thống trị, headroom không bằng 0 tuyệt đối mà sụp về 0,41%, nhỏ hơn xa chi phí quyết định — nên lợi ích ròng chắc chắn âm. Một portfolio "đa dạng" nhưng có ALT vẫn không có headroom. Ba thuật toán giáo trình tuy yếu hơn ALT nhưng tương đối ngang sức, nên chọn đúng giữa chúng có ý nghĩa.
 
-Kết quả này khớp với ablation ở Mục 4.8: nhóm landmark là nhóm đặc trưng mạnh nhất (speedup 1,033 khi chỉ dùng 6 chiều), đúng thứ thông tin mà ALT khai thác trực tiếp. Bộ chọn học được giá trị của landmark, nhưng ALT biến giá trị đó thành thuật toán tốt hơn là chọn giữa ba thuật toán yếu hơn.
+Kết quả này khớp với ablation ở Mục 3.8: nhóm landmark là nhóm đặc trưng mạnh nhất (speedup 1,033 khi chỉ dùng 6 chiều), đúng thứ thông tin mà ALT khai thác trực tiếp. Bộ chọn học được giá trị của landmark, nhưng ALT biến giá trị đó thành thuật toán tốt hơn là chọn giữa ba thuật toán yếu hơn.
 
 Vì sao không bỏ ML để dùng thẳng ALT? Vì ALT chỉ đảm bảo đúng khi cận dưới landmark admissible trên
 đúng bộ trọng số đang dùng. Chỉ cần trọng số đổi theo giờ cao điểm, loại đường hoặc lệnh cấm là bảng
@@ -452,11 +452,11 @@ xấp xỉ cho mô hình học, không cần ràng buộc admissible. Nói cách
 Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối trên trọng số tĩnh, hãy cài ALT; nếu mục tiêu là
 nghiên cứu khi nào việc chọn có lợi, portfolio phải được thiết kế để không có thuật toán nào áp đảo.
 
-## 4.10. Chi phí suy luận
+## 3.10. Chi phí suy luận
 
 Chi phí quyết định đo trực tiếp trên ONNX Runtime, một dòng, CPU đơn luồng, trung vị của 7 vòng × 300 lần:
 
-**Bảng 4.9.** Độ trễ suy luận một dòng (µs).
+**Bảng 3.9.** Độ trễ suy luận một dòng (µs).
 
 | Mô hình | ONNX một dòng | Batch 256 dòng / dòng |
 |---|---:|---:|
@@ -468,19 +468,19 @@ Chi phí quyết định đo trực tiếp trên ONNX Runtime, một dòng, CPU 
 
 Hai quan sát. Thứ nhất, độ trễ gần như không phụ thuộc kích thước mô hình: RF 50 cây và RF 400 cây chỉ chênh 15 µs, vì chi phí gọi ONNX Runtime (~27–30 µs) chiếm phần lớn. Vì vậy giảm số cây – khuyến nghị ban đầu của một reviewer – không cải thiện đáng kể net speedup; nhóm đã kiểm chứng và báo cáo lại. Thứ hai, chạy theo lô hạ chi phí xuống 1–6 µs/dòng, tức gần như miễn phí so với thời gian tìm đường.
 
-## 4.11. Demo
+## 3.11. Kiểm thử hệ thống và demo
 
 Demo chạy thật ba thuật toán trên bản đồ offline, gọi đúng binary benchmark, và áp đúng cấu hình đóng băng: MLP ONNX, cổng 10 km, 51 µs.
 
-![Hình 4.6. Truy vấn dưới cổng: không gọi mô hình, dùng thuật toán cố định tốt nhất](figures/demo_gated.png)
+![Hình 3.6. Truy vấn dưới cổng: không gọi mô hình, dùng thuật toán cố định tốt nhất](figures/demo_gated.png)
 
-![Hình 4.7. Truy vấn trên cổng: MLP chọn A* với độ tin cậy 77%](figures/demo_ha_noi.png)
+![Hình 3.7. Truy vấn trên cổng: MLP chọn A* với độ tin cậy 77%](figures/demo_ha_noi.png)
 
 Hai ảnh cho thấy đúng hai nhánh của chính sách. Ở truy vấn 8,30 km (dưới cổng), hệ thống không gọi mô hình, chạy Bidirectional và ghi rõ chi phí quyết định ~3 µs. Ở truy vấn 18,58 km, hệ thống gọi MLP, mô hình chọn A với 77% và A thắng thật (1,16 ms so với 10,6 ms của Dijkstra).
 
-# CHƯƠNG 5. THẢO LUẬN
+# CHƯƠNG 4. THẢO LUẬN
 
-## 5.1. Ba chế độ của bài toán chọn thuật toán
+## 4.1. Ba chế độ của bài toán chọn thuật toán
 
 Kết quả cho phép phát biểu một quy tắc định lượng:
 
@@ -490,7 +490,7 @@ Kết quả cho phép phát biểu một quy tắc định lượng:
 
 Quy tắc này giải thích vì sao đường cong không đơn điệu, và cho người thiết kế hệ thống một tiêu chí đo được trước khi quyết định có cài bộ chọn hay không: đo headroom h và chi phí quyết định tương đối ρ trước; chỉ cài bộ chọn nếu φ h > ρ, với φ 0,5 là mức khai thác thực nghiệm trên dữ liệu này. Ở 297k, φ h = 6,5\% vẫn lớn hơn ρ = 0,31\% nên vẫn có lãi.
 
-## 5.2. Vì sao lợi ích khiêm tốn ở quy mô nhỏ
+## 4.2. Vì sao lợi ích khiêm tốn ở quy mô nhỏ
 
 Ba nguyên nhân cộng lại:
 
@@ -500,11 +500,11 @@ Ba nguyên nhân cộng lại:
 
 Ở quy mô lớn, cả ba nguyên nhân đảo chiều: truy vấn đắt hơn, headroom lớn hơn, và nhiễu tương đối nhỏ hơn.
 
-## 5.3. Bài học từ ALT: portfolio quyết định giá trị của bộ chọn
+## 4.3. Bài học từ ALT: portfolio quyết định giá trị của bộ chọn
 
-Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phương pháp. Một bộ chọn chỉ có ý nghĩa khi các lựa chọn so kè được với nhau. Nếu portfolio có một thuật toán áp đảo, headroom về 0 và ngay cả oracle cũng không trả nổi chi phí quyết định — ở đây là 0,972 sau khi trừ 51 µs. Điều này đúng cả với portfolio thương mại: khi một engine đã dùng CH/MLD, việc chọn giữa các biến thể gần như không còn đất.
+Kết quả ALT (Mục 3.9) là bài học quan trọng nhất về mặt phương pháp. Một bộ chọn chỉ có ý nghĩa khi các lựa chọn so kè được với nhau. Nếu portfolio có một thuật toán áp đảo, headroom về 0 và ngay cả oracle cũng không trả nổi chi phí quyết định — ở đây là 0,972 sau khi trừ 51 µs. Điều này đúng cả với portfolio thương mại: khi một engine đã dùng CH/MLD, việc chọn giữa các biến thể gần như không còn đất.
 
-## 5.4. Hạn chế
+## 4.4. Hạn chế
 
 1. Không chuyển giao giữa các thành phố. Mô hình phải huấn luyện lại theo đồ thị; net speedup khi chuyển giao dưới 1,0 ở mọi hướng.
 2. Portfolio chỉ gồm ba thuật toán cơ bản. ALT nhanh hơn 5,1× nhưng làm headroom sụp còn 0,4%, nên không thể vừa có ALT vừa có bài toán chọn. Các thuật toán công nghiệp (CH, MLD, CRP) không nằm trong phạm vi.
@@ -513,7 +513,7 @@ Kết quả ALT (Mục 4.9) là bài học quan trọng nhất về mặt phươ
 5. Cơ cấu truy vấn do nhóm thiết kế (30/40/30). Tỉ lệ này ảnh hưởng trực tiếp đến net speedup tổng; báo cáo có tách theo tầng để người đọc tự cân lại.
 6. Chưa có baseline thương mại. So sánh với OSRM/GraphHopper theo cùng bộ truy vấn là việc nên làm nhưng vượt phạm vi một đồ án 2 tín chỉ.
 
-## 5.5. Hướng phát triển
+## 4.5. Hướng phát triển
 
 - Trọng số theo thời gian (giờ cao điểm, loại đường) và kiểm tra liệu kết luận về headroom có giữ nguyên.
 - Bộ chọn theo chi phí dự đoán thay vì cổng khoảng cách: dự đoán thời gian của thuật toán cố định rồi chỉ gọi mô hình khi vượt ngưỡng ms.
@@ -533,6 +533,16 @@ nên đây là lỗ thật chứ không phải hoà) và hoà ở 51k ([0,996; 1
 4. Cổng quyết định 10 km là cơ chế then chốt: nó giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn giữ phần lớn lợi ích ở đuôi.
 5. Chuyển giao thất bại (0,82–0,96×), nên mô hình phải huấn luyện theo từng đồ thị; đóng góp có thể chuyển giao là quy trình, không phải trọng số.
 6. ALT nhanh hơn 5,1× nhưng làm headroom sụp từ 19,3% xuống 0,4%; ngay cả oracle bốn thuật toán, trả 51 µs mỗi lần gọi, cũng chỉ đạt 0,914 (không cổng) hoặc 0,973 (có cổng). Giá trị của algorithm selection bị chặn bởi headroom: khi có một thuật toán thống trị, headroom sụp về 0,41% và lợi ích ròng chắc chắn âm.
+
+**Bảng 4.1.** Đối chiếu mục tiêu ở phần Mở đầu với kết quả thực tế.
+
+| Mục tiêu | Kết quả | Mức đạt |
+|---|---|---|
+| Bộ benchmark tái lập cho ba thuật toán trên bốn đồ thị | 20.000 truy vấn, 11 lần đo mỗi truy vấn, 0 sai lệch khoảng cách | Đạt |
+| Mô hình chọn thuật toán theo từng truy vấn | MLP, holdout 1,089× ở 116k và 1,066× ở 297k; 0,991× và 1,005× ở hai đồ thị nhỏ | Đạt một phần: chỉ có lãi ở hai đồ thị lớn |
+| Đánh giá chuyển giao giữa các thành phố | 0,962 / 0,820 / 0,937 / 0,883 ở bốn hướng | Không đạt, và đây là kết quả được báo cáo |
+| Cơ chế hạn chế rủi ro khi mô hình sai | Cổng 10 km giữ median −0,4% thay vì −9,5% | Đạt |
+| Demo, báo cáo và slide | API + web chạy offline, báo cáo 38 trang, 15 slide | Đạt |
 
 Bài học phương pháp. Ba lỗi đã được sửa trong quá trình làm và đều đáng ghi lại: (i) trung bình tỉ số không phải thước đo chi phí hệ thống; (ii) cận dưới landmark một chiều sai trên đồ thị có hướng; (iii) chọn baseline theo "thắng nhiều truy vấn" khác với chọn theo tổng thời gian, và hai lựa chọn này dẫn tới kết luận khác nhau. Mỗi lỗi đều được phát hiện bằng kiểm chứng độc lập chứ không bằng cảm nhận.
 
