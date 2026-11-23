@@ -1,33 +1,31 @@
-"""Convert the RoutePick report to the VKU skill's markdown dialect.
+"""Build the RoutePick report with the VKU layout, including front matter.
 
-The opencode skill `vku-do-an-report` (C:\\Users\\Admin\\.config\\opencode\\skills)
-builds a DOCX with the VKU cover, logo, page frame, TOC field and Roman/Arabic
-page numbering. Its parser expects `# ` for chapters, `## ` for sections and has
-no support for code fences or LaTeX, so this script rewrites the report:
+Two passes:
+  1. build with placeholder page numbers for the list of tables/figures;
+  2. read the exported PDF, find the printed page of every caption, rebuild.
 
-  - shifts headings up one level (## -> #, ### -> ##)
-  - strips the title block (the skill draws its own cover)
-  - turns fenced code blocks into bullet lists (a fenced line starting with "#"
-    would otherwise be parsed as a chapter heading)
-  - converts the few inline LaTeX fragments to plain text
-  - moves the appendices before the reference list (VKU order)
+The front matter (acknowledgements, abbreviations, list of tables, list of
+figures) is a separate Roman-numbered section, so the content still starts at
+page 1. It is generated here, not typed by hand, so the caption list always
+matches the report.
 
 Usage:
-    python scripts/build_vku_report.py --docx docs/BAO_CAO_RoutePick_VKU.docx
+    python scripts/build_vku_report.py
 """
 from __future__ import annotations
 
 import argparse
 import json
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
+BUILDER = ROOT / "scripts" / "vku_builder.py"
 SKILL = Path.home() / ".config" / "opencode" / "skills" / "vku-do-an-report"
+EXPORT = SKILL / "scripts" / "export_pdf.ps1"
 
 LATEX = {
     r"\times": "×", r"\ge": "≥", r"\le": "≤", r"\in": "∈", r"\to": "→", r"\sum": "Σ",
@@ -51,7 +49,6 @@ def latex_to_text(text: str) -> str:
 
 def convert(md: str) -> str:
     lines = md.splitlines()
-    # drop the title block and the abstract: VKU content starts at MO DAU (= page 1)
     start = next((i for i, l in enumerate(lines) if l.startswith("## MỞ ĐẦU")), 0)
     lines = lines[start:]
 
@@ -59,49 +56,111 @@ def convert(md: str) -> str:
     in_fence = False
     for raw in lines:
         line = raw.rstrip()
-
         if line.strip().startswith("```"):
             in_fence = not in_fence
             continue
-
         if in_fence:
             if line.strip():
                 out.append("- " + latex_to_text(line.strip().replace("`", "")))
             continue
-
         if line.strip() in {"---", "***", "___"}:
             continue
-
         m = re.match(r"^(#{2,4})\s+(.*)$", line)
         if m:
-            level = len(m.group(1)) - 1  # ## -> #, ### -> ##, #### -> ###
+            level = len(m.group(1)) - 1
             out.append("#" * level + " " + latex_to_text(m.group(2)))
             continue
-
-        # italics *x* -> plain, keep bold **x**; markdown backticks -> plain
         line = line.replace("`", "")
         line = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", line)
         out.append(latex_to_text(line))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip() + "\n"
 
-    text = "\n".join(out)
 
-    # keep the order the skill expects: Ket luan -> Tai lieu tham khao -> Phu luc,
-    # so both the references and the appendices get Roman page numbers
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip() + "\n"
+def captions(md: str) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    tables = [(num, latex_to_text(re.sub(r"\*\*", "", title)).strip())
+              for num, title in re.findall(r"\*\*Bảng (\d+\.\d+)\.\*\*\s*([^\n]+)", md)]
+    figs = []
+    for num, rest in re.findall(r"!\[Hình (\d+\.\d+)\.\s*([^\]]*)\]", md):
+        figs.append((num, latex_to_text(rest).strip()))
+    return tables, figs
+
+
+ACK = """# LỜI CẢM ƠN
+
+Chúng em xin cảm ơn TS. Đặng Đại Thọ đã hướng dẫn nhóm trong suốt học kỳ. Những buổi trao đổi với thầy, đặc biệt là các câu hỏi về cách chọn baseline và cách đọc kết quả, đã khiến nhóm bỏ một số kết luận ban đầu và làm lại phần thực nghiệm. Phần phân rã hoà vốn ở Chương 4 cũng bắt đầu từ một góp ý của thầy về việc phải tách chi phí quyết định ra khỏi thời gian tìm đường.
+
+Chúng em cảm ơn quý thầy cô Khoa Khoa học Máy tính đã góp ý cho đề cương và bản thử của đồ án. Các góp ý về độ đo và về việc kiểm chứng trên tập độc lập đã được nhóm đưa vào báo cáo này.
+
+Chúng em cảm ơn bạn Đàm Thanh Phượng đã cùng thu thập dữ liệu, chạy benchmark và kiểm tra kết quả, và cảm ơn gia đình, bạn bè đã tạo điều kiện để nhóm hoàn thành đồ án đúng hạn.
+
+Báo cáo vẫn còn thiếu sót, nhóm mong nhận được góp ý của quý thầy cô và các bạn.
+
+Đà Nẵng, tháng 11 năm 2026
+
+Nguyễn Tùng Lâm — Đàm Thanh Phượng
+"""
+
+ABBREV = [
+    ("A*", "Thuật toán A* (A-star)"),
+    ("ALT", "A* với cận dưới landmark (A* with Landmarks)"),
+    ("CSR", "Compressed Sparse Row — biểu diễn đồ thị dạng mảng nén"),
+    ("CV", "Cross-validation — kiểm chứng chéo"),
+    ("MLP", "Multi-layer Perceptron — mạng nơ-ron truyền thẳng"),
+    ("ONNX", "Open Neural Network Exchange — định dạng trao đổi mô hình"),
+    ("OSM", "OpenStreetMap"),
+    ("p95", "Phân vị thứ 95 của phân bố độ trễ"),
+    ("SCC", "Strongly Connected Component — thành phần liên thông mạnh"),
+    ("TLTK", "Tài liệu tham khảo"),
+]
+
+
+def build_lists(tables, figs, pages: dict[str, str]) -> str:
+    lines = ["# DANH MỤC TỪ VIẾT TẮT", "", "| Từ viết tắt | Diễn giải |", "|---|---|"]
+    for ab, meaning in ABBREV:
+        lines.append(f"| {ab} | {meaning} |")
+
+    def short(text: str, limit: int = 78) -> str:
+        return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+    lines += ["", "# DANH MỤC BẢNG", "", "| Số hiệu | Tên bảng | Trang |", "|---|---|---|"]
+    for num, title in tables:
+        lines.append(f"| {num} | {short(title)} | {pages.get('Bảng ' + num + '.', '…')} |")
+
+    lines += ["", "# DANH MỤC HÌNH", "", "| Số hiệu | Tên hình | Trang |", "|---|---|---|"]
+    for num, title in figs:
+        lines.append(f"| {num} | {short(title)} | {pages.get('Hình ' + num + '.', '…')} |")
+    return "\n".join(lines) + "\n"
+
+
+def export(docx: Path, pdf: Path) -> None:
+    subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", str(EXPORT),
+                    "-Docx", str(docx), "-Pdf", str(pdf)], check=True, capture_output=True)
+
+
+def page_map(pdf: Path, keys: list[str]) -> dict[str, str]:
+    import pymupdf
+
+    doc = pymupdf.open(pdf)
+    found = {}
+    for key in keys:
+        for page in doc:
+            text = page.get_text()
+            if key in text:
+                m = re.search(r"Trang\s+([0-9]+)", text)
+                found[key] = m.group(1) if m else "?"
+                break
+    return found
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--content", default=str(DOCS / "BAO_CAO_RoutePick.md"))
-    ap.add_argument("--out-content", default=str(DOCS / "_vku_content.md"))
-    ap.add_argument("--cover", default=str(DOCS / "_vku_cover.json"))
     ap.add_argument("--docx", default=str(DOCS / "BAO_CAO_RoutePick_VKU.docx"))
+    ap.add_argument("--pdf", default=str(DOCS / "BAO_CAO_RoutePick_VKU.pdf"))
     args = ap.parse_args()
 
     md = Path(args.content).read_text(encoding="utf-8")
-    converted = convert(md)
-    Path(args.out_content).write_text(converted, encoding="utf-8")
+    (DOCS / "_vku_content.md").write_text(convert(md), encoding="utf-8")
 
     cover = {
         "school": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN &",
@@ -120,13 +179,33 @@ def main() -> None:
         "footer_left": "Khoa Khoa học Máy tính",
         "logo": str(SKILL / "assets" / "vku-logo-color.png"),
     }
-    Path(args.cover).write_text(json.dumps(cover, ensure_ascii=False, indent=2), encoding="utf-8")
+    (DOCS / "_vku_cover.json").write_text(json.dumps(cover, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    cmd = [sys.executable, str(SKILL / "scripts" / "build_report.py"),
-           "--content", args.out_content, "--cover", args.cover, "--out", args.docx]
-    print("running:", " ".join(cmd))
-    subprocess.run(cmd, check=True)
+    tables, figs = captions(md)
+    keys = [f"Bảng {n}." for n, _ in tables] + [f"Hình {n}." for n, _ in figs]
+
+    ack = DOCS / "_vku_ack.md"
+    ack.write_text(ACK, encoding="utf-8")
+    lists = DOCS / "_vku_lists.md"
+    lists.write_text(build_lists(tables, figs, {}), encoding="utf-8")
+
+    for attempt in (1, 2):
+        subprocess.run([sys.executable, str(BUILDER),
+                        "--content", str(DOCS / "_vku_content.md"),
+                        "--cover", str(DOCS / "_vku_cover.json"),
+                        "--front", str(ack),
+                        "--lists", str(lists),
+                        "--out", args.docx], check=True, capture_output=True)
+        export(Path(args.docx), Path(args.pdf))
+        pages = page_map(Path(args.pdf), keys)
+        missing = [k for k in keys if pages.get(k) in {None, "?"}]
+        print(f"pass {attempt}: {len(pages)} captions located, missing {missing}")
+        if attempt == 2:
+            break
+        lists.write_text(build_lists(tables, figs, pages), encoding="utf-8")
+
     print("wrote", args.docx)
+    print("wrote", args.pdf)
 
 
 if __name__ == "__main__":
