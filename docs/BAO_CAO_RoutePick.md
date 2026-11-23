@@ -601,8 +601,7 @@ Kết quả chính.
 
 1. Bộ benchmark tái lập cho ba thuật toán trên bốn đồ thị OSM Việt Nam, 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout mỗi đồ thị, 11 lần đo, 0 sai lệch khoảng cách trên 20.000 truy vấn.
 2. Mô hình chọn thuật toán (MLP 64–32, 38 đặc trưng) đạt net speedup 1,089× ở 116k và 1,066× ở 297k trên tập holdout độc lập, tương ứng giảm 8,2% và 6,2% tổng thời gian, cải thiện p95 12,3% và 9,2%, khai thác 42% và 54% headroom oracle. Lợi ích này gắn với cơ cấu truy vấn do nhóm thiết kế (30/40/30) và tập trung ở tầng xa: riêng tầng > 10 km đạt 1,110× ở 116k.
-3. Ở quy mô nhỏ, bộ chọn không có lãi: lỗ nhỏ 0,9% ở 24k (CI 95% [0,984; 0,999] không chứa 1,0,
-nên đây là lỗ thật chứ không phải hoà) và hoà ở 51k ([0,996; 1,014]). Báo cáo nói thẳng điều đó.
+3. Ở quy mô nhỏ, bộ chọn không có lãi: lỗ nhỏ 0,9% ở 24k (CI 95% [0,984; 0,999] không chứa 1,0, nên đây là lỗ thật chứ không phải hoà) và hoà ở 51k ([0,996; 1,014]). Báo cáo nói thẳng điều đó.
 4. Cổng quyết định 10 km là cơ chế then chốt: nó giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn giữ phần lớn lợi ích ở đuôi.
 5. Chuyển giao thất bại (0,82–0,96×), nên mô hình phải huấn luyện theo từng đồ thị; đóng góp có thể chuyển giao là quy trình, không phải trọng số.
 6. ALT nhanh hơn 5,1× nhưng làm headroom sụp từ 19,3% xuống 0,4%; ngay cả oracle bốn thuật toán, trả 51 µs mỗi lần gọi, cũng chỉ đạt 0,914 (không cổng) hoặc 0,973 (có cổng). Giá trị của algorithm selection bị chặn bởi headroom: khi có một thuật toán thống trị, headroom sụp về 0,41% và lợi ích ròng chắc chắn âm.
