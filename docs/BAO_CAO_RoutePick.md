@@ -680,8 +680,6 @@ cd web; npm run dev
 | Cấu trúc | `edge_len_src`, `edge_len_dst` | độ dài cạnh trung bình quanh đỉnh |
 | Cấu trúc | `hops_estimate` | khoảng cách chim bay / độ dài cạnh trung bình |
 | Landmark | `lm_1` … `lm_16` | $\max\big(d(L_k,t)-d(L_k,s),\ d(s,L_k)-d(t,L_k),\ 0\big)$, sắp giảm dần |
-| Landmark (tổng hợp) | `lb_max`, `lb_mean`, `lb_std`, `lb_over_euclid`, `euclid_over_lb`, `lb_hops` | thống kê bất biến hoán vị |
-| Landmark | `lb_max`, `lb_mean`, `lb_std` | thống kê cận dưới |
-| Landmark | `lb_over_euclid`, `euclid_over_lb`, `lb_hops` | độ sát của cận dưới so với khoảng cách chim bay / số chặng |
+| Landmark (tổng hợp) | `lb_max`, `lb_mean`, `lb_std`, `lb_over_euclid`, `euclid_over_lb`, `lb_hops` | thống kê bất biến hoán vị: cận dưới lớn nhất/trung bình/độ lệch, độ sát so với chim bay, số chặng |
 
 ---

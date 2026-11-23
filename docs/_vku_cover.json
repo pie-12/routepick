@@ -1,0 +1,25 @@
+{
+  "school": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN &",
+  "school2": "TRUYỀN THÔNG VIỆT - HÀN",
+  "faculty": "Khoa Kỹ thuật Phần mềm",
+  "report_type": [
+    "BÁO CÁO",
+    "ĐỒ ÁN CHUYÊN NGÀNH 2"
+  ],
+  "course": "NGÀNH: CÔNG NGHỆ THÔNG TIN",
+  "title": "ROUTEPICK: CHỌN THUẬT TOÁN TÌM ĐƯỜNG THEO TỪNG TRUY VẤN TRÊN BẢN ĐỒ VIỆT NAM",
+  "subtitle": [
+    "(Dijkstra · A* · Bidirectional — benchmark C++17, MLP, ONNX)"
+  ],
+  "students": [
+    "Nguyễn Tùng Lâm – 23IT138",
+    "Đàm Thanh Phượng – 23IT219"
+  ],
+  "class": "23JIT",
+  "major": "Công nghệ thông tin",
+  "advisor": "TS. Đặng Đại Thọ",
+  "date": "Đà Nẵng, tháng 11 năm 2026",
+  "short_title": "ĐỒ ÁN CHUYÊN NGÀNH 2 – ROUTEPICK",
+  "footer_left": "Khoa Kỹ thuật Phần mềm",
+  "logo": "C:\\Users\\Admin\\.config\\opencode\\skills\\vku-do-an-report\\assets\\vku-logo-color.png"
+}
