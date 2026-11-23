@@ -140,7 +140,7 @@ def add_cover(doc: Document) -> None:
 
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("RoutePick – Học cách chọn thuật toán tìm đường\ntheo từng truy vấn trên bản đồ Việt Nam")
+    r = p.add_run("Xây dựng hệ thống chọn thuật toán tìm đường\ntheo từng truy vấn trên mạng đường Việt Nam")
     r.bold = True
     r.font.size = Pt(16)
 
@@ -157,7 +157,7 @@ def add_cover(doc: Document) -> None:
 
     for label, value in (
         ("Sinh viên thực hiện", "Nguyễn Tùng Lâm – 23IT138\nĐàm Thanh Phượng – 23IT219"),
-        ("Lớp", "23JIT – Khoa Kỹ thuật Phần mềm"),
+        ("Lớp", "23JIT – Khoa Khoa học Máy tính"),
         ("Giảng viên hướng dẫn", "TS. Đặng Đại Thọ"),
         ("Học kỳ", "1, năm học 2026–2027"),
         ("Ngày hoàn thành", "22/11/2026"),

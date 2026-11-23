@@ -106,18 +106,18 @@ def main() -> None:
     cover = {
         "school": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN &",
         "school2": "TRUYỀN THÔNG VIỆT - HÀN",
-        "faculty": "Khoa Kỹ thuật Phần mềm",
+        "faculty": "Khoa Khoa học Máy tính",
         "report_type": ["BÁO CÁO", "ĐỒ ÁN CHUYÊN NGÀNH 2"],
         "course": "NGÀNH: CÔNG NGHỆ THÔNG TIN",
-        "title": "ROUTEPICK: CHỌN THUẬT TOÁN TÌM ĐƯỜNG THEO TỪNG TRUY VẤN TRÊN BẢN ĐỒ VIỆT NAM",
-        "subtitle": ["(Dijkstra · A* · Bidirectional — benchmark C++17, MLP, ONNX)"],
+        "title": "XÂY DỰNG HỆ THỐNG CHỌN THUẬT TOÁN TÌM ĐƯỜNG THEO TỪNG TRUY VẤN TRÊN MẠNG ĐƯỜNG VIỆT NAM",
+        "subtitle": ["(RoutePick — Dijkstra · A* · Bidirectional; benchmark C++17; mô hình MLP, ONNX)"],
         "students": ["Nguyễn Tùng Lâm – 23IT138", "Đàm Thanh Phượng – 23IT219"],
         "class": "23JIT",
         "major": "Công nghệ thông tin",
         "advisor": "TS. Đặng Đại Thọ",
         "date": "Đà Nẵng, tháng 11 năm 2026",
         "short_title": "ĐỒ ÁN CHUYÊN NGÀNH 2 – ROUTEPICK",
-        "footer_left": "Khoa Kỹ thuật Phần mềm",
+        "footer_left": "Khoa Khoa học Máy tính",
         "logo": str(SKILL / "assets" / "vku-logo-color.png"),
     }
     Path(args.cover).write_text(json.dumps(cover, ensure_ascii=False, indent=2), encoding="utf-8")

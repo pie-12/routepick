@@ -1,6 +1,6 @@
 # ĐỀ CƯƠNG ĐỒ ÁN CHUYÊN NGÀNH 2
 
-**Tên đề tài:** RoutePick – Học cách chọn thuật toán tìm đường theo từng truy vấn trên bản đồ Việt Nam
+**Tên đề tài:** Xây dựng hệ thống chọn thuật toán tìm đường theo từng truy vấn trên mạng đường Việt Nam (RoutePick)
 
 **Sinh viên:** Nguyễn Tùng Lâm – 23IT138
 **Nhóm:** Nguyễn Tùng Lâm (23IT138) + Đàm Thanh Phượng (23IT219)

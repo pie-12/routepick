@@ -1,9 +1,9 @@
 # BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH 2
 
-## RoutePick – Học cách chọn thuật toán tìm đường theo từng truy vấn trên bản đồ Việt Nam
+## Xây dựng hệ thống chọn thuật toán tìm đường theo từng truy vấn trên mạng đường Việt Nam
 
 **Sinh viên thực hiện:** Nguyễn Tùng Lâm – 23IT138; Đàm Thanh Phượng – 23IT219
-**Lớp:** 23JIT – Khoa Kỹ thuật Phần mềm
+**Lớp:** 23JIT – Khoa Khoa học Máy tính
 **Giảng viên hướng dẫn:** TS. Đặng Đại Thọ
 **Trường:** Đại học Công nghệ Thông tin và Truyền thông Việt–Hàn (VKU), Đại học Đà Nẵng
 **Học kỳ:** 1, năm học 2026–2027
