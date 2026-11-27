@@ -30,7 +30,7 @@
 | 3.8 | Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT. | 20 |
 | 3.9 | Độ trễ suy luận một dòng (µs). | 22 |
 | 4.1 | Đối chiếu mục tiêu ở phần Mở đầu với kết quả thực tế. | 26 |
-| C.1 | Cùng topology, hai bộ trọng số (3.000 truy vấn, dự đoán ngoài fold). | iv |
+| C.1 | Cùng topology, hai bộ trọng số (3.000 truy vấn dev, dự đoán ngoài fold, CI bo… | iv |
 
 # DANH MỤC HÌNH
 

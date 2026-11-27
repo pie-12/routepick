@@ -103,11 +103,13 @@ Mục đích: tập trả lời miệng, không đọc lại báo cáo. Mỗi c�
 
 ### 15. "Nếu trọng số đổi theo giờ cao điểm thì sao?"
 
-> Bọn em đã thử (Phụ lục C): cùng topology, đổi sang trọng số thời gian giờ cao điểm. Kết quả ngược với
-> kỳ vọng ban đầu: A* gần như biến mất (từ 32–39% xuống 1%), Bidirectional thắng 83–87%, và headroom sụp
-> từ 9,7–10,9% xuống 1,7–3,4% — nhỏ hơn chi phí quyết định, nên net dưới 1. Mô hình học theo trọng số
-> chiều dài chạy trên trọng số thời gian chỉ đạt 0,855 và 0,710. Kết luận: trọng số động không tự động
-> cứu bộ chọn; phải đo lại headroom cho từng chế độ, và cái chuyển được là quy trình chứ không phải trọng số.
+> Bọn em đã thử (Phụ lục C): cùng topology, đổi sang trọng số thời gian giờ cao điểm, 3.000 truy vấn dev.
+> Kết quả không ủng hộ giả thuyết ban đầu: A* chỉ còn thắng 1% (trước đó 32–39%) vì heuristic hav/v_max
+> lỏng hơn nhiều so với tốc độ đô thị; Bidirectional thắng 83–87%; headroom sụp còn 1,7–3,4%, nhỏ hơn
+> chi phí quyết định, nên net 0,979–0,981 với CI không chứa 1. Mô hình học theo trọng số chiều dài chạy
+> trên trọng số thời gian chỉ đạt 0,855 và 0,710 — đó là dịch chuyển nhãn, không phải lỗi huấn luyện.
+> Kết luận: trong thiết lập này, đổi hàm trọng số không cứu bộ chọn mà còn làm headroom co lại; phải đo
+> lại headroom cho từng chế độ. Cái chuyển được là quy trình, không phải trọng số mô hình.
 
 ## Tờ số cố định (in ra để trước mặt)
 
