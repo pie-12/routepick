@@ -30,6 +30,7 @@
 | 3.8 | Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT. | 20 |
 | 3.9 | Độ trễ suy luận một dòng (µs). | 22 |
 | 4.1 | Đối chiếu mục tiêu ở phần Mở đầu với kết quả thực tế. | 26 |
+| C.1 | Cùng topology, hai bộ trọng số (3.000 truy vấn, dự đoán ngoài fold). | iv |
 
 # DANH MỤC HÌNH
 
@@ -40,5 +41,5 @@
 | 3.3 | Net speedup và headroom theo bốn quy mô; cột phải là cái giá của việc quyết đ… | 17 |
 | 3.4 | Mức quan trọng đặc trưng (random forest, Hà Nội mở rộng) | 20 |
 | 3.5 | Thêm ALT làm headroom của bài toán chọn sụp từ 19,3% xuống 0,4% | 21 |
-| 3.6 | Truy vấn dưới cổng: không gọi mô hình, dùng thuật toán cố định tốt nhất | 22 |
+| 3.6 | Truy vấn dưới cổng: không gọi mô hình, dùng thuật toán cố định tốt nhất | 23 |
 | 3.7 | Truy vấn trên cổng: MLP chọn A* với độ tin cậy 77% | 23 |

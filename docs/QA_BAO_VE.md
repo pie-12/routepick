@@ -101,6 +101,14 @@ Mục đích: tập trả lời miệng, không đọc lại báo cáo. Mỗi c�
 > Vì 51 µs trên truy vấn median 0,54 ms là 9,5%. Cổng 10 km đưa median về −0,4%. Đây là đánh đổi có chủ ý:
 > trả chi phí quyết định ở nơi có khả năng thu hồi, không bắt truy vấn phổ biến trả.
 
+### 15. "Nếu trọng số đổi theo giờ cao điểm thì sao?"
+
+> Bọn em đã thử (Phụ lục C): cùng topology, đổi sang trọng số thời gian giờ cao điểm. Kết quả ngược với
+> kỳ vọng ban đầu: A* gần như biến mất (từ 32–39% xuống 1%), Bidirectional thắng 83–87%, và headroom sụp
+> từ 9,7–10,9% xuống 1,7–3,4% — nhỏ hơn chi phí quyết định, nên net dưới 1. Mô hình học theo trọng số
+> chiều dài chạy trên trọng số thời gian chỉ đạt 0,855 và 0,710. Kết luận: trọng số động không tự động
+> cứu bộ chọn; phải đo lại headroom cho từng chế độ, và cái chuyển được là quy trình chứ không phải trọng số.
+
 ## Tờ số cố định (in ra để trước mặt)
 
 | | 24k | 51k | 116k | 297k |

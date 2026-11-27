@@ -129,7 +129,8 @@ int cmd_bench(const Args& args) {
     const std::string out_path = args.get("out", "data/benchmarks/runs.csv");
     const int repeat = std::max(1, args.get_int("repeat", 5));
     auto t0 = now_ms();
-    const Graph g = load_graph(dir, city);
+    Graph g = load_graph(dir, city);
+    if (args.has("h-scale")) g.h_scale = std::stod(args.get("h-scale"));
     Landmarks lm;
     const Landmarks* lmp = nullptr;
     if (args.has("landmarks")) {
@@ -176,7 +177,8 @@ int cmd_verify(const Args& args) {
     const std::string city = args.get("city", "da_nang");
     const auto queries = load_queries(args.get("queries"));
     const int limit = args.get_int("limit", -1);
-    const Graph g = load_graph(dir, city);
+    Graph g = load_graph(dir, city);
+    if (args.has("h-scale")) g.h_scale = std::stod(args.get("h-scale"));
     Landmarks lm;
     const Landmarks* lmp = nullptr;
     if (args.has("landmarks")) {

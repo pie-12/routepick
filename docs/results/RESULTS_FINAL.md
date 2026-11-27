@@ -100,3 +100,21 @@ của pyrosm, không phải "tính lại bằng haversine".
 - [ ] Đồng bộ demo: MLP ONNX, cổng 10 km, 9 lần đo hiển thị median.
 - [ ] Viết lại chương 4 báo cáo + 3 slide kết quả theo bảng holdout.
 - [ ] Xoá AI4Life khỏi mọi tài liệu (đã xong ở hồ sơ; kiểm tra lần cuối trước khi nộp).
+
+
+## 8. Trọng số thời gian (thí nghiệm phụ lục, chạy sau đóng băng)
+
+Cùng topology, chỉ đổi trọng số sang thời gian giờ cao điểm (speed theo lớp 30–90 km/h, peak 0,4–0,85);
+heuristic A* nhân thêm 1/v_max để giữ admissible (`verify` 0 sai lệch sau khi sửa).
+
+| Đồ thị | Trọng số | Best fixed | Oracle | h | ρ | φ | net |
+|---|---|---|---|---|---|---|---|
+| Đà Nẵng | length | Bidir | 1,095 | 8,7% | 2,22% | 0,07 | 0,984 |
+| Đà Nẵng | time | Bidir | 1,035 | 3,4% | 2,70% | 0,15 | 0,979 |
+| Hà Nội | length | Bidir | 1,108 | 9,7% | 1,38% | 0,24 | 1,009 |
+| Hà Nội | time | Bidir | 1,017 | 1,7% | 1,94% | −0,01 | 0,981 |
+
+- A* từ 32–39% xuống 1% số truy vấn thắng; Bidir thắng 83–87%.
+- Headroom sụp còn 1,7–3,4% < ρ, nên net < 1: bài toán chọn mất giá trị.
+- Chính sách length chạy trên time: net 0,855 (ĐN) / 0,710 (HN); ngược lại 0,983 / 0,987.
+- Kết luận: giả thuyết "trọng số động cứu bộ chọn" bị bác bỏ; giá trị phụ thuộc headroom từng chế độ.

@@ -42,6 +42,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--scc-sample", type=int, default=0, help="0 = keep whole largest SCC")
     p.add_argument("--networkx-scc-limit", type=int, default=150000,
                    help="above this node count use scipy for SCC")
+    p.add_argument("--weight-mode", choices=["length", "time_free", "time_peak"], default="length",
+                   help="length = metres (default); time_* = estimated seconds from highway class")
     return p.parse_args()
 
 
@@ -124,19 +126,39 @@ def main() -> None:
         for n in nodes
     ]
 
+    # Travel-time weights: speed by highway class, with an optional peak-hour factor.
+    SPEED_KMH = {"motorway": 90, "motorway_link": 60, "trunk": 80, "trunk_link": 55,
+                 "primary": 60, "primary_link": 45, "secondary": 50, "secondary_link": 40,
+                 "tertiary": 40, "tertiary_link": 35, "unclassified": 35, "residential": 30,
+                 "living_street": 15, "service": 15}
+    PEAK_FACTOR = {"motorway": 0.85, "motorway_link": 0.7, "trunk": 0.80, "trunk_link": 0.65,
+                   "primary": 0.70, "primary_link": 0.6, "secondary": 0.60, "secondary_link": 0.55,
+                   "tertiary": 0.50, "tertiary_link": 0.5, "unclassified": 0.45,
+                   "residential": 0.40, "living_street": 0.45, "service": 0.45}
+
+    def edge_weight(length_m: float, highway: str) -> float:
+        if args.weight_mode == "length":
+            return length_m
+        speed = SPEED_KMH.get(highway, 30)
+        if args.weight_mode == "time_peak":
+            speed *= PEAK_FACTOR.get(highway, 0.45)
+        return length_m / (speed / 3.6)
+
     # Parallel edges (rare after simplification) collapse to the shortest one.
-    best: dict[tuple[int, int], float] = {}
+    best: dict[tuple[int, int], tuple[float, float]] = {}
     for u, v, data in H.edges(data=True):
         a, b = idx[u], idx[v]
         if a == b:
             continue
-        w = float(data.get("length", 0.0))
-        if w <= 0:
+        length_m = float(data.get("length", 0.0))
+        if length_m <= 0:
             continue
+        w = edge_weight(length_m, str(data.get("highway", "")))
         key = (a, b)
-        if key not in best or w < best[key]:
-            best[key] = w
-    edge_rows = [{"u": a, "v": b, "length_m": w} for (a, b), w in best.items()]
+        if key not in best or w < best[key][0]:
+            best[key] = (w, length_m)
+    edge_rows = [{"u": a, "v": b, "length_m": w, "physical_m": pl}
+                 for (a, b), (w, pl) in best.items()]
 
     nodes_df = pd.DataFrame(node_rows)
     edges_df = pd.DataFrame(edge_rows)
@@ -159,7 +181,7 @@ def main() -> None:
         "network_type": args.network_type,
         "simplify": not args.no_simplify,
         "crs": "EPSG:4326",
-        "weight": "length_m",
+        "weight": args.weight_mode if args.weight_mode == "length" else f"{args.weight_mode} (seconds)",
         "nodes": int(len(nodes_df)),
         "edges_directed": int(len(edges_df)),
         "sccs_total": int(len(comps)) if comps is not None else int(n_comp),

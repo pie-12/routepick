@@ -50,7 +50,8 @@ Các thư viện định tuyến phổ biến như OSRM, GraphHopper hay pgRouti
 
 ### 3. Đối tượng và phạm vi nghiên cứu
 
-Đối tượng nghiên cứu là ba thuật toán tìm đường một nguồn–một đích (Dijkstra, A*, Bidirectional Dijkstra) và bài toán chọn thuật toán theo từng truy vấn trên đồ thị đường bộ. Phạm vi dữ liệu gồm bốn đồ thị OpenStreetMap của Việt Nam, từ 24.576 đến 297.114 đỉnh, với trọng số là chiều dài cạnh; báo cáo chưa xét thời gian đi theo giờ hay theo loại đường. Phạm vi hệ thống gồm benchmark C++17, pipeline đặc trưng và huấn luyện bằng Python, API FastAPI và demo web; ALT chỉ dùng cho thí nghiệm phụ lục. Các thuật toán tiền xử lý nặng như CH, MLD hay CRP và so sánh với engine thương mại nằm ngoài phạm vi.
+Đối tượng nghiên cứu là ba thuật toán tìm đường một nguồn–một đích (Dijkstra, A*, Bidirectional Dijkstra) và bài toán chọn thuật toán theo từng truy vấn trên đồ thị đường bộ. Phạm vi dữ liệu gồm bốn đồ thị OpenStreetMap của Việt Nam, từ 24.576 đến 297.114 đỉnh, với trọng số là chiều dài cạnh; thời gian đi theo giờ cao điểm chỉ được khảo sát trong một thí nghiệm
+phụ lục (Phụ lục C), không nằm trong kết quả chính. Phạm vi hệ thống gồm benchmark C++17, pipeline đặc trưng và huấn luyện bằng Python, API FastAPI và demo web; ALT chỉ dùng cho thí nghiệm phụ lục. Các thuật toán tiền xử lý nặng như CH, MLD hay CRP và so sánh với engine thương mại nằm ngoài phạm vi.
 
 ### 4. Đóng góp
 
@@ -508,8 +509,9 @@ Kết quả này khớp với ablation ở Mục 3.8: nhóm landmark là nhóm �
 Vì sao không bỏ ML để dùng thẳng ALT? Vì ALT chỉ đảm bảo đúng khi cận dưới landmark admissible trên
 đúng bộ trọng số đang dùng. Chỉ cần trọng số đổi theo giờ cao điểm, loại đường hoặc lệnh cấm là bảng
 landmark tĩnh mất tính hợp lệ và phải tính lại; trong khi đó đặc trưng landmark vẫn dùng được như tín hiệu
-xấp xỉ cho mô hình học, không cần ràng buộc admissible. Nói cách khác, ALT mạnh hơn khi trọng số tĩnh và
-ổn định; bộ chọn học máy còn chỗ đứng khi trọng số động.
+xấp xỉ cho mô hình học, không cần ràng buộc admissible. Nói cách khác, ALT cần một bộ trọng số cố định. Tuy nhiên, thí nghiệm trọng số thời gian ở Phụ lục C
+cho thấy điều ngược lại với kỳ vọng ban đầu của nhóm: khi trọng số đổi, headroom có thể sụp và bộ chọn
+cũng mất giá trị. Vì vậy không bên nào được coi là miễn nhiễm; phải đo lại headroom cho từng chế độ.
 
 Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối trên trọng số tĩnh, hãy cài ALT; nếu mục tiêu là
 nghiên cứu *khi nào việc chọn có lợi*, portfolio phải được thiết kế để không có thuật toán nào áp đảo.
@@ -579,14 +581,14 @@ Kết quả ALT (Mục 3.9) là bài học quan trọng nhất về mặt phươ
 1. Không chuyển giao giữa các thành phố. Mô hình phải huấn luyện lại theo đồ thị; net speedup khi chuyển giao dưới 1,0 ở mọi hướng.
 2. Portfolio chỉ gồm ba thuật toán cơ bản. ALT nhanh hơn 5,1× nhưng làm headroom sụp còn 0,4%, nên không thể vừa có ALT vừa có bài toán chọn. Các thuật toán công nghiệp (CH, MLD, CRP) không nằm trong phạm vi.
 3. Chỉ đo trên một máy, đơn luồng. Số tuyệt đối sẽ khác trên CPU khác; kết luận định tính (chi phí quyết định là hằng số, lợi ích phụ thuộc headroom) giữ nguyên.
-4. Trọng số là chiều dài, chưa phải thời gian đi. Chưa mô hình hoá giờ cao điểm, tốc độ theo loại đường; đây là hướng mở rộng tự nhiên và sẽ làm phân bố nhãn thay đổi.
+4. Trọng số chính là chiều dài. Thí nghiệm trọng số thời gian ở Phụ lục C cho thấy khi đổi sang giờ cao điểm thì A* gần như biến mất, headroom sụp còn 1,7–3,4% và bộ chọn không còn lãi; nhưng bảng tốc độ ở đó là giả định, chưa phải dữ liệu giao thông thật.
 5. Cơ cấu truy vấn do nhóm thiết kế (30/40/30). Tỉ lệ này ảnh hưởng trực tiếp đến net speedup tổng; báo cáo có tách theo tầng để người đọc tự cân lại.
 6. Chưa có baseline thương mại. So sánh với OSRM/GraphHopper theo cùng bộ truy vấn là việc nên làm nhưng vượt phạm vi một đồ án 2 tín chỉ.
 
 ### 4.5. Hướng phát triển
 
 
-- Trọng số theo thời gian (giờ cao điểm, loại đường) và kiểm tra liệu kết luận về headroom có giữ nguyên.
+- Trọng số theo thời gian với dữ liệu tốc độ thật (giờ cao điểm, loại đường) thay cho bảng giả định ở Phụ lục C.
 - Bộ chọn theo chi phí dự đoán thay vì cổng khoảng cách: dự đoán thời gian của thuật toán cố định rồi chỉ gọi mô hình khi vượt ngưỡng ms.
 - Portfolio có ALT nhưng giới hạn: ví dụ chỉ bật ALT cho truy vấn rất dài, giữ A*/Bidirectional cho phần còn lại — bài toán chọn trở lại có nghĩa.
 - Batch serving cho bài toán $k$ nguồn × $m$ đích (điểm hẹn nhóm), nơi chi phí quyết định trên mỗi truy vấn giảm xuống 1–2 µs.
@@ -707,6 +709,31 @@ python scripts/holdout_eval.py
 uvicorn api.main:app --port 8000
 cd web; npm run dev
 ```
+
+## PHỤ LỤC C. TRỌNG SỐ THỜI GIAN: THÍ NGHIỆM BỔ SUNG
+
+Mục này được chạy sau khi báo cáo đã đóng băng, để kiểm tra một giả thuyết trước đó chỉ được lập luận: khi trọng số đổi theo giờ cao điểm, bộ chọn vẫn còn đất. Kết quả là giả thuyết đó không đứng vững trong dữ liệu của nhóm.
+
+Thiết lập. Giữ nguyên topology của Đà Nẵng (24.576 đỉnh) và Hà Nội (50.909 đỉnh), chỉ đổi trọng số cạnh: lần lượt là chiều dài (như kết quả chính) và thời gian đi ước lượng ở giờ cao điểm, t = length / (v_class × 0,4–0,85), với tốc độ theo lớp đường từ 30 đến 90 km/h. Cùng 3.000 truy vấn và cùng 11 lần đo. Vì trọng số là giây, heuristic của A* được nhân thêm 1/v_max với v_max = 76,5 km/h; nếu không, A* mất tính admissible và trả về đường đi sai — lần chạy đầu đã mắc đúng lỗi này và verify bắt được 2.822 trên 3.000 truy vấn sai lệch.
+
+**Bảng C.1.** Cùng topology, hai bộ trọng số (3.000 truy vấn, dự đoán ngoài fold).
+
+| Đồ thị | Trọng số | Cố định tốt nhất | Oracle | h | ρ | φ | net |
+|---|---|---|---|---|---|---|---|
+| Đà Nẵng | chiều dài | Bidir | 1,095 | 8,7% | 2,22% | 0,07 | 0,984 |
+| Đà Nẵng | thời gian | Bidir | 1,035 | 3,4% | 2,70% | 0,15 | 0,979 |
+| Hà Nội | chiều dài | Bidir | 1,108 | 9,7% | 1,38% | 0,24 | 1,009 |
+| Hà Nội | thời gian | Bidir | 1,017 | 1,7% | 1,94% | −0,01 | 0,981 |
+
+Ba quan sát.
+
+1. A* gần như biến mất: tỉ lệ truy vấn A* nhanh nhất giảm từ 32–39% xuống còn 1%, vì heuristic tính bằng giây chỉ còn là một cận dưới lỏng (đường nhỏ chậm hơn nhiều so với v_max), nên A* mở rộng gần như Dijkstra. Bidirectional thắng 83–87% truy vấn.
+2. Headroom sụp: oracle giảm từ 1,095 và 1,108 xuống 1,035 và 1,017. Với ρ khoảng 1,9–2,7%, điều kiện φh > ρ không còn thoả, nên net dưới 1 ở cả hai đồ thị. Khi trọng số đổi, vấn đề không phải là bộ chọn có thêm việc mà là một thuật toán thống trị và bài toán chọn mất giá trị.
+3. Chính sách học theo một chế độ không chuyển được sang chế độ khác: dùng mô hình huấn luyện trên trọng số chiều dài để chạy trên trọng số thời gian cho net 0,855 ở Đà Nẵng và 0,710 ở Hà Nội; chiều ngược lại là 0,983 và 0,987. Huấn luyện lại đúng chế độ đưa về 0,979–0,981, vẫn dưới 1 vì headroom quá nhỏ.
+
+Kết luận. Giả thuyết trọng số động cứu bộ chọn bị bác bỏ trong dữ liệu này. Kết luận đúng hơn là: giá trị của việc chọn phụ thuộc headroom của từng chế độ trọng số, và headroom đó phải đo lại mỗi khi hàm trọng số thay đổi. ALT cũng không miễn nhiễm: bảng landmark tính cho trọng số cũ mất tính admissible khi trọng số đổi.
+
+Hạn chế. Bảng tốc độ và hệ số giờ cao điểm là giả định của nhóm, không phải dữ liệu giao thông thật. Phép gộp chuỗi bậc 2 chỉ giữ lại một lớp đường cho mỗi cạnh gộp, nên thời gian là xấp xỉ. Đây là thí nghiệm phụ lục, không dùng để thay đổi kết quả chính.
 
 ## PHỤ LỤC B. DANH SÁCH ĐẶC TRƯNG
 

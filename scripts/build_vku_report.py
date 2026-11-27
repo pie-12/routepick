@@ -78,7 +78,7 @@ def convert(md: str) -> str:
 
 def captions(md: str) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     tables = [(num, latex_to_text(re.sub(r"\*\*", "", title)).strip())
-              for num, title in re.findall(r"\*\*Bảng (\d+\.\d+)\.\*\*\s*([^\n]+)", md)]
+              for num, title in re.findall(r"\*\*Bảng ((?:\d+|[A-Z])\.\d+)\.\*\*\s*([^\n]+)", md)]
     figs = []
     for num, rest in re.findall(r"!\[Hình (\d+\.\d+)\.\s*([^\]]*)\]", md):
         figs.append((num, latex_to_text(rest).strip()))
@@ -146,7 +146,7 @@ def page_map(pdf: Path, keys: list[str]) -> dict[str, str]:
         for page in doc:
             text = page.get_text()
             if key in text:
-                m = re.search(r"Trang\s+([0-9]+)", text)
+                m = re.search(r"Trang\s+([0-9]+|[IVXLCDMivxlcdm]+)", text)
                 found[key] = m.group(1) if m else "?"
                 break
     return found

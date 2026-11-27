@@ -86,7 +86,7 @@ PathResult astar(const Graph& g, int source, int target, bool want_path) {
 
     MinHeap heap;
     gscore[source] = 0.0;
-    heap.push({g.haversine(source, target), source});
+    heap.push({g.haversine(source, target) * g.h_scale, source});
 
     while (!heap.empty()) {
         const auto [f, u] = heap.top();
@@ -105,7 +105,7 @@ PathResult astar(const Graph& g, int source, int target, bool want_path) {
             if (ng < gscore[e.to]) {
                 gscore[e.to] = ng;
                 if (want_path) parent[e.to] = u;
-                heap.push({ng + g.haversine(e.to, target), e.to});
+                heap.push({ng + g.haversine(e.to, target) * g.h_scale, e.to});
             }
         }
     }

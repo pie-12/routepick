@@ -24,6 +24,10 @@ struct Graph {
     std::vector<Edge> edges;
 
     // Reverse CSR (used by bidirectional Dijkstra).
+    // Scale applied to the great-circle heuristic: metres -> weight units.
+    // 1.0 for length weights, 1/max_speed for travel-time weights.
+    double h_scale = 1.0;
+
     std::vector<int> roffset;
     std::vector<Edge> redges;
 
