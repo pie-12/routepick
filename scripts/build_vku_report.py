@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -136,7 +137,8 @@ def build_lists(tables, figs, pages: dict[str, str]) -> str:
 
 def export(docx: Path, pdf: Path) -> None:
     subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", str(EXPORT),
-                    "-Docx", str(docx), "-Pdf", str(pdf)], check=True, capture_output=True)
+                    "-Docx", str(docx), "-Pdf", str(pdf)], check=True, capture_output=True,
+                   env={**os.environ, "PYTHONIOENCODING": "utf-8"})
 
 
 def page_map(pdf: Path, keys: list[str]) -> dict[str, str]:
@@ -197,7 +199,8 @@ def main() -> None:
                         "--cover", str(DOCS / "_vku_cover.json"),
                         "--front", str(ack),
                         "--lists", str(lists),
-                        "--out", args.docx], check=True, capture_output=True)
+                        "--out", args.docx], check=True, capture_output=True,
+                       env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         export(Path(args.docx), Path(args.pdf))
         pages = page_map(Path(args.pdf), keys)
         missing = [k for k in keys if pages.get(k) in {None, "?"}]

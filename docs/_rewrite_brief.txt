@@ -1,0 +1,33 @@
+Bối cảnh: đồ án chuyên ngành 2 (VKU, CNTT) đã nộp bản 40 trang. Giờ bọn mình viết lại văn phong cho tự nhiên và chặt hơn, KHÔNG đổi số liệu, không đổi cấu trúc mục.
+
+Luật viết:
+- Văn học thuật tiếng Việt, giọng khách quan; không dùng "em/chúng em/mình/tôi"; hạn chế "chúng ta".
+- Đoạn 3–6 câu, ý lớn tách đoạn; hạn chế gạch đầu dòng ở phần lý do (được phép ở phần Đóng góp nhưng nên viết thành câu hoàn chỉnh).
+- Không in đậm, không viết hoa tuỳ tiện, không sáo ngữ ("đóng vai trò quan trọng", "trong thời đại ngày nay").
+- Giữ nguyên mọi con số, trích dẫn [n], tên riêng, thuật ngữ. Không thêm dữ kiện mới, không bịa.
+- Viết lại sao cho người đọc không biết code vẫn hiểu vấn đề; mỗi khẳng định kỹ thuật phải có căn cứ ngay trong câu.
+
+Việc cần làm: viết lại hai mục dưới đây của phần MỞ ĐẦU. Trả về đúng phần văn bản viết lại (giữ tiêu đề mục), không giải thích, không thêm gì khác.
+
+--- BẢN GỐC ---
+
+### 1. Lý do chọn đề tài
+
+Bài toán tìm đường ngắn nhất là một trong những bài toán nền tảng của khoa học máy tính và là lõi của mọi ứng dụng bản đồ. Với một mạng đường có trọng số không âm, nhiều thuật toán cùng cho lời giải đúng, nhưng không có thuật toán nào nhanh nhất cho mọi truy vấn. Dijkstra duyệt rộng nhưng ổn định và có chi phí khởi tạo thấp; A* mở rộng ít đỉnh hơn nhờ heuristic nhưng lại tốn thêm chi phí tính heuristic và có thể mất lợi thế khi mạng đường quanh co; Bidirectional Dijkstra tìm từ hai phía, thường thắng ở cự ly trung bình nhưng phải quản lý hai hàng đợi ưu tiên.
+
+Các thư viện định tuyến phổ biến như OSRM, GraphHopper hay pgRouting thường chọn một thuật toán hoặc một cấu hình tiền xử lý cố định cho toàn hệ thống [8][9][10]. Cách làm này đơn giản, dễ vận hành, nhưng bỏ qua việc mỗi truy vấn có thể phù hợp với một thuật toán khác nhau. Trong khi đó, lĩnh vực algorithm selection đã chứng minh rằng một mô hình học máy nhẹ có thể chọn thuật toán tốt hơn một lựa chọn cố định nếu biết trích xuất đặc trưng của bài toán [1][2][3].
+
+Đề tài RoutePick được xây dựng để trả lời câu hỏi đó trên dữ liệu Việt Nam: liệu một mô hình học máy nhẹ, huấn luyện trên mạng đường của một thành phố, có thể chọn thuật toán tìm đường nhanh nhất cho từng cặp điểm đi–đến, và chuyển được sang thành phố khác hay không. Sản phẩm không phải một ứng dụng dẫn đường cho người dùng cuối, mà là một nền tảng benchmark và chọn thuật toán có số liệu đo được, có giải thích và có cơ chế an toàn khi mô hình không chắc chắn.
+
+### 4. Đóng góp
+
+1. Bộ benchmark tái lập cho ba thuật toán tìm đường trên bốn đồ thị OSM Việt Nam (24.576 → 297.114 đỉnh), với 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout mỗi đồ thị, 11 lần đo mỗi truy vấn, và kiểm tra chéo khoảng cách 0 sai lệch trên 20.000 truy vấn.
+2. Mô hình chọn thuật toán theo từng truy vấn dùng đặc trưng hình học, cấu trúc cục bộ và 16 landmark hai chiều; so sánh năm họ mô hình và một phương án hồi quy chi phí, chốt một pipeline duy nhất cho mọi quy mô.
+3. Bằng chứng định lượng rằng lợi ích phụ thuộc headroom và độ đắt truy vấn, không phải số đỉnh: net 0,991× / 1,005× / 1,089× / 1,066× trên bốn quy mô, kèm phân tích vì sao đường cong không đơn điệu.
+4. Cơ chế cổng quyết định 10 km, giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn cải thiện p95 12,3% ở 116k.
+5. Kết quả chuyển giao trung thực (0,82–0,96×, không chuyển giao được) và thí nghiệm ALT cho thấy headroom của portfolio sụp từ 19,3% xuống 0,4% – tức giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio.
+6. Nền tảng demo chạy thật ba thuật toán trên bản đồ offline, áp đúng cấu hình đóng băng (MLP ONNX, cổng 10 km, 51 µs) và hiển thị cả hai nhánh quyết định.
+
+--- HẾT BẢN GỐC ---
+
+Sau khi trả bản viết lại, cho mình biết một dòng: bạn nhận viết lại chương nào trong hai nhóm (Chương 1–2: lý thuyết và phương pháp; Chương 3–4: kết quả và thảo luận), và cần mình gửi kèm những gì để viết đúng (số liệu, bảng, trích đoạn).

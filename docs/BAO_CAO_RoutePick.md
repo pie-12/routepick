@@ -32,11 +32,13 @@ bốn thuật toán cũng lỗ sau khi trừ chi phí quyết định; giá tr�
 
 ### 1. Lý do chọn đề tài
 
-Bài toán tìm đường ngắn nhất là một trong những bài toán nền tảng của khoa học máy tính và là lõi của mọi ứng dụng bản đồ. Với một mạng đường có trọng số không âm, nhiều thuật toán cùng cho lời giải đúng, nhưng không có thuật toán nào nhanh nhất cho mọi truy vấn. Dijkstra duyệt rộng nhưng ổn định và có chi phí khởi tạo thấp; A* mở rộng ít đỉnh hơn nhờ heuristic nhưng lại tốn thêm chi phí tính heuristic và có thể mất lợi thế khi mạng đường quanh co; Bidirectional Dijkstra tìm từ hai phía, thường thắng ở cự ly trung bình nhưng phải quản lý hai hàng đợi ưu tiên.
+Tìm đường ngắn nhất là một bài toán nền tảng của khoa học máy tính và là phần lõi của các ứng dụng bản đồ. Khi mạng đường được biểu diễn thành đồ thị có trọng số không âm, nhiều thuật toán cùng cho đáp án đúng cho một cặp điểm đi–đến. Tuy vậy, thời gian chạy của các thuật toán này thay đổi theo từng truy vấn, nên không thuật toán nào nhanh nhất cho mọi truy vấn.
 
-Các thư viện định tuyến phổ biến như OSRM, GraphHopper hay pgRouting thường chọn một thuật toán hoặc một cấu hình tiền xử lý cố định cho toàn hệ thống [8][9][10]. Cách làm này đơn giản, dễ vận hành, nhưng bỏ qua việc mỗi truy vấn có thể phù hợp với một thuật toán khác nhau. Trong khi đó, lĩnh vực *algorithm selection* đã chứng minh rằng một mô hình học máy nhẹ có thể chọn thuật toán tốt hơn một lựa chọn cố định nếu biết trích xuất đặc trưng của bài toán [1][2][3].
+Dijkstra duyệt các đỉnh theo thứ tự khoảng cách tăng dần từ điểm đi. Thuật toán này ổn định và không phải tính thêm đại lượng nào ngoài khoảng cách, nên chi phí khởi tạo thấp. A* dùng một hàm ước lượng khoảng cách còn lại (heuristic) để mở rộng ít đỉnh hơn, nhưng mỗi đỉnh phải tốn thêm công tính heuristic, và lợi thế giảm đi khi đường thực tế quanh co so với đường chim bay. Bidirectional Dijkstra tìm đồng thời từ điểm đi và điểm đến, mỗi phía chỉ mở rộng một vùng có bán kính bằng khoảng một nửa, nên thường nhanh hơn ở cự ly trung bình, nhưng phải duy trì hai hàng đợi ưu tiên.
 
-Đề tài RoutePick được xây dựng để trả lời câu hỏi đó trên dữ liệu Việt Nam: liệu một mô hình học máy nhẹ, huấn luyện trên mạng đường của một thành phố, có thể chọn thuật toán tìm đường nhanh nhất cho từng cặp điểm đi–đến, và chuyển được sang thành phố khác hay không. Sản phẩm không phải một ứng dụng dẫn đường cho người dùng cuối, mà là một nền tảng benchmark và chọn thuật toán có số liệu đo được, có giải thích và có cơ chế an toàn khi mô hình không chắc chắn.
+Các thư viện định tuyến phổ biến như OSRM, GraphHopper hay pgRouting thường dùng một thuật toán hoặc một cấu hình tiền xử lý cố định cho toàn hệ thống [8][9][10]. Cách làm này đơn giản và dễ vận hành, nhưng không tận dụng được việc mỗi truy vấn có thể hợp với một thuật toán khác nhau. Ngược lại, lĩnh vực algorithm selection (chọn thuật toán theo từng bài toán cụ thể) đã chỉ ra rằng một mô hình học máy nhẹ có thể chọn thuật toán tốt hơn một lựa chọn cố định, khi đặc trưng của bài toán được trích xuất đầy đủ [1][2][3].
+
+Đề tài RoutePick đặt câu hỏi này trên dữ liệu Việt Nam: một mô hình học máy nhẹ, huấn luyện trên mạng đường của một thành phố, có chọn được thuật toán nhanh nhất cho từng cặp điểm đi–đến hay không, và mô hình đó có áp dụng được cho thành phố khác hay không. Sản phẩm của đề tài không phải ứng dụng dẫn đường cho người dùng cuối. Đó là một nền tảng benchmark và chọn thuật toán, cho ra số liệu đo được kèm phân tích nguyên nhân của kết quả, cùng một cơ chế cổng quyết định chỉ gọi mô hình ở những truy vấn mà chi phí suy luận còn đáng trả.
 
 ### 2. Mục tiêu
 
@@ -55,12 +57,19 @@ phụ lục (Phụ lục C), không nằm trong kết quả chính. Phạm vi h�
 
 ### 4. Đóng góp
 
-1. Bộ benchmark tái lập cho ba thuật toán tìm đường trên bốn đồ thị OSM Việt Nam (24.576 → 297.114 đỉnh), với 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout mỗi đồ thị, 11 lần đo mỗi truy vấn, và kiểm tra chéo khoảng cách 0 sai lệch trên 20.000 truy vấn.
-2. Mô hình chọn thuật toán theo từng truy vấn dùng đặc trưng hình học, cấu trúc cục bộ và 16 landmark hai chiều; so sánh năm họ mô hình và một phương án hồi quy chi phí, chốt một pipeline duy nhất cho mọi quy mô.
-3. Bằng chứng định lượng rằng lợi ích phụ thuộc headroom và độ đắt truy vấn, không phải số đỉnh: net 0,991× / 1,005× / 1,089× / 1,066× trên bốn quy mô, kèm phân tích vì sao đường cong không đơn điệu.
-4. Cơ chế cổng quyết định 10 km, giữ median gần như không đổi (−0,4% thay vì −9,5%) trong khi vẫn cải thiện p95 12,3% ở 116k.
-5. Kết quả chuyển giao trung thực (0,82–0,96×, không chuyển giao được) và thí nghiệm ALT cho thấy headroom của portfolio sụp từ 19,3% xuống 0,4% – tức giá trị của algorithm selection tỉ lệ với độ đa dạng của portfolio.
-6. Nền tảng demo chạy thật ba thuật toán trên bản đồ offline, áp đúng cấu hình đóng băng (MLP ONNX, cổng 10 km, 51 µs) và hiển thị cả hai nhánh quyết định.
+Đề tài có sáu đóng góp chính.
+
+Một bộ benchmark có thể tái lập cho ba thuật toán tìm đường trên bốn đồ thị OSM Việt Nam, có từ 24.576 đến 297.114 đỉnh. Mỗi đồ thị có 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout (tập truy vấn kiểm tra tách riêng khỏi dữ liệu huấn luyện), và mỗi truy vấn được đo 11 lần. Khoảng cách do ba thuật toán trả về được đối chiếu chéo trên 20.000 truy vấn và không ghi nhận sai lệch nào.
+
+Một mô hình chọn thuật toán cho từng truy vấn, dựa trên đặc trưng hình học của cặp điểm đi–đến, đặc trưng cấu trúc cục bộ của mạng quanh hai điểm này, và đặc trưng suy ra từ 16 landmark hai chiều, tức các đỉnh mốc chọn trước dùng để ước lượng nhanh cận dưới của khoảng cách giữa hai điểm. Năm họ mô hình và một phương án hồi quy chi phí được so sánh với nhau, và một pipeline duy nhất được chốt cho mọi quy mô.
+
+Bằng chứng định lượng rằng lợi ích của bộ chọn phụ thuộc vào headroom (phần thời gian có thể tiết kiệm nếu luôn chọn đúng thuật toán nhanh nhất) và độ đắt của truy vấn, chứ không phải số đỉnh. Net speedup (tỉ lệ giữa thời gian của thuật toán cố định tốt nhất và thời gian của bộ chọn, đã tính chi phí suy luận) lần lượt là 0,991×, 1,005×, 1,089× và 1,066× trên bốn quy mô. Đường cong không đơn điệu vì mức lý tưởng khi luôn chọn đúng (oracle) chỉ đạt 1,122× ở mốc 297 nghìn đỉnh, so với 1,211× ở mốc 116 nghìn đỉnh.
+
+Cơ chế cổng quyết định 10 km, chỉ gọi mô hình cho truy vấn dài hơn 10 km tính theo đường chim bay. Nhờ cổng này, median (trung vị thời gian truy vấn) chỉ chậm đi 0,4% thay vì 9,5% khi gọi mô hình cho mọi truy vấn, trong khi p95 (phân vị 95 của thời gian truy vấn) vẫn giảm 12,3% ở đồ thị 116 nghìn đỉnh.
+
+Kết quả chuyển giao giữa các đồ thị được báo cáo đầy đủ, kể cả khi âm: net chỉ đạt từ 0,82× đến 0,96×, nghĩa là mô hình huấn luyện trên một đồ thị không chuyển giao được sang đồ thị khác. Thí nghiệm ALT (A* dùng landmark) cho thấy khi portfolio có thêm ALT, headroom giảm từ 19,3% xuống 0,4% ở đồ thị 116 nghìn đỉnh, do đó giá trị của algorithm selection bị giới hạn bởi headroom mà portfolio để lại.
+
+Một nền tảng demo chạy thật cả ba thuật toán trên bản đồ offline. Demo áp dụng đúng cấu hình đã đóng băng (mô hình MLP xuất sang ONNX, cổng 10 km, chi phí quyết định 51 µs mỗi lần gọi) và hiển thị cả hai nhánh quyết định, tức nhánh gọi mô hình và nhánh bỏ qua mô hình.
 
 ### 5. Bố cục báo cáo
 
@@ -713,7 +722,7 @@ cd web; npm run dev
 
 ## PHỤ LỤC C. TRỌNG SỐ THỜI GIAN: THÍ NGHIỆM BỔ SUNG
 
-Mục này được chạy sau khi báo cáo đã đóng băng, để kiểm tra một giả thuyết trước đó chỉ được lập luận: khi trọng số đổi theo giờ cao điểm, bộ chọn vẫn còn đất. Kết quả là giả thuyết đó **không được ủng hộ trong thiết lập này**.
+Mục này được chạy sau khi báo cáo đã đóng băng, để kiểm tra một giả thuyết trước đó chỉ được lập luận: khi trọng số đổi theo giờ cao điểm, bộ chọn vẫn còn đất. Kết quả là giả thuyết đó không được ủng hộ trong thiết lập này.
 
 Thiết lập. Giữ nguyên topology của Đà Nẵng (24.576 đỉnh) và Hà Nội (50.909 đỉnh), chỉ đổi trọng số cạnh: lần lượt là chiều dài (như kết quả chính) và thời gian đi ước lượng ở giờ cao điểm, t = length / (v_class × 0,4–0,85), với tốc độ theo lớp đường từ 30 đến 90 km/h. Cùng 3.000 truy vấn dev và 11 lần đo, đánh giá bằng dự đoán ngoài fold — đây không phải tập holdout đã đóng băng. Bảng tốc độ và hệ số giờ cao điểm là giả định của nhóm, không phải dữ liệu giao thông thật.
 
@@ -732,7 +741,7 @@ Ba quan sát.
 
 1. A* yếu đi vì heuristic, không phải vì bản thân "trọng số động": với trọng số giây, cận dưới hav/v_max (v_max = 76,5 km/h) lỏng hơn nhiều so với tốc độ đô thị thực tế 12–20 km/h, nên A* mở rộng gần như Dijkstra và chỉ còn thắng 1% truy vấn (trước đó 32–39%). Nếu có heuristic tốt hơn cho trọng số thời gian, bức tranh có thể khác; báo cáo chỉ kết luận cho cấu hình đang dùng.
 2. Headroom sụp: oracle còn 1,017–1,035, tức h = 1,7–3,4%, nhỏ hơn ρ = 1,9–2,7%. Net 0,979–0,981 với CI không chứa 1, và φ ≈ 0 hoặc âm ở Hà Nội, nghĩa là mô hình không học được gì ở chế độ này.
-3. Chính sách học theo trọng số chiều dài chạy trên trọng số thời gian cho net 0,855 (Đà Nẵng) và 0,710 (Hà Nội); chiều ngược lại 0,983 và 0,987. Đây là dịch chuyển nhãn — mô hình vẫn chọn A* trong khi A* đã mất ưu thế — nên kết luận là **không chuyển được qua hàm trọng số**, không phải "học lại thì luôn cứu được".
+3. Chính sách học theo trọng số chiều dài chạy trên trọng số thời gian cho net 0,855 (Đà Nẵng) và 0,710 (Hà Nội); chiều ngược lại 0,983 và 0,987. Đây là dịch chuyển nhãn — mô hình vẫn chọn A* trong khi A* đã mất ưu thế — nên kết luận là không chuyển được qua hàm trọng số, không phải "học lại thì luôn cứu được".
 
 Kết luận. Trong thiết lập này, đổi hàm trọng số làm headroom co xuống dưới chi phí quyết định, nên bộ chọn không có lãi. Đây là một phản ví dụ cho giả thuyết "trọng số động cứu bộ chọn", không phải bằng chứng rằng mọi trọng số động đều như vậy. Bài học: phải đo headroom cho từng chế độ trọng số. ALT cũng cần bảng landmark tính cho đúng bộ trọng số (nếu trọng số chỉ tăng thì landmark free-flow vẫn là cận dưới hợp lệ, nhưng độ chặt giảm); ALT dưới trọng số thời gian chưa được đo trong báo cáo này và là hướng phát triển.
 

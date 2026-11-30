@@ -89,12 +89,13 @@ def heading(doc, text, level=1):
 
 def bullet(doc, text, level=0):
     p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.paragraph_format.line_spacing = 1.3
     p.paragraph_format.space_after = Pt(3)
     p.paragraph_format.left_indent = Cm(0.75 + 0.75 * level)
     p.paragraph_format.first_line_indent = Cm(-0.5)
     mark = "•" if level == 0 else "◦"
-    r = p.add_run(mark + "\t")
+    r = p.add_run(mark + " ")
     set_run(r, size=13)
     add_rich_runs(p, text, size=13)
     return p
@@ -102,11 +103,12 @@ def bullet(doc, text, level=0):
 
 def numbered(doc, number, text):
     p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.paragraph_format.line_spacing = 1.3
     p.paragraph_format.space_after = Pt(3)
     p.paragraph_format.left_indent = Cm(0.75)
     p.paragraph_format.first_line_indent = Cm(-0.5)
-    r = p.add_run(f"{number}.\t")
+    r = p.add_run(f"{number}. ")
     set_run(r, size=13)
     add_rich_runs(p, text, size=13)
     return p

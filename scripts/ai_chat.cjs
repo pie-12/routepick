@@ -11,6 +11,7 @@
 
 const PW = 'C:/Users/Admin/AppData/Roaming/npm/node_modules/@playwright/mcp/node_modules/playwright-core'
 const { chromium } = require(PW)
+const fs = require('node:fs')
 
 const URLS = {
   gemini: 'https://gemini.google.com/app/6e1eca569e177c97',
@@ -49,9 +50,15 @@ async function main() {
 
   if (cmd === 'read') {
     const text = await page.evaluate(() => document.querySelector('main')?.innerText || document.body.innerText)
-    console.log(text.slice(-Number(process.env.CHARS || 4000)))
+    const slice = text.slice(-Number(process.env.CHARS || 4000))
+    if (rest[0] === '--out') {
+      fs.writeFileSync(rest[1], slice, 'utf8')
+      console.log('wrote', rest[1], slice.length, 'chars')
+    } else {
+      console.log(slice)
+    }
   } else if (cmd === 'send') {
-    const text = rest.join(' ')
+    const text = rest[0] === '--file' ? fs.readFileSync(rest[1], 'utf8') : rest.join(' ')
     const box = INPUT[which](page)
     await box.click()
     await box.fill(text)

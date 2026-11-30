@@ -1,0 +1,11 @@
+Yêu cầu lại, vì bản vừa rồi bị lỗi khi chép từ chat.
+
+BẮT BUỘC:
+1. Trả lời bằng MỘT khối mã duy nhất, mở đầu bằng ```markdown và kết thúc bằng ```. Không viết gì ngoài khối mã.
+2. Giữ NGUYÊN VĂN, không sửa một ký tự: mọi dòng bắt đầu bằng "|", mọi dòng bắt đầu bằng "**Bảng", mọi dòng bắt đầu bằng "![Hình", mọi đoạn LaTeX trong cặp $...$ (ví dụ $G=(V,E)$, $\sum_i$, $\varphi$). Chép đúng thứ tự, đúng vị trí.
+3. Chỉ viết lại các đoạn văn xuôi tiếng Việt. Không đổi số, không đổi tiêu đề mục, không thêm/bớt mục.
+4. Không dùng bảng biểu mới, không dùng MathML, không chèn ký tự lạ.
+
+Văn phong: học thuật tiếng Việt, khách quan ("nhóm" hoặc câu không chủ ngữ), đoạn 3–6 câu, giải thích thuật ngữ ngay trong câu khi xuất hiện lần đầu, không in đậm, không sáo ngữ, không thêm dữ kiện.
+
+Dưới đây là Chương 2 hiện tại. Hãy trả về Chương 2 đã viết lại, giữ đúng mọi bảng và hình.
