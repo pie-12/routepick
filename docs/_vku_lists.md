@@ -29,7 +29,7 @@
 | 3.7 | Bỏ bớt nhóm đặc trưng, 5-fold CV trên 116k (metric speedup trung bình so với… | 19 |
 | 3.8 | Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT. | 20 |
 | 3.9 | Độ trễ suy luận một dòng (µs). | 22 |
-| 4.1 | Đối chiếu mục tiêu ở phần Mở đầu với kết quả thực tế. | 26 |
+| 4.1 | Đối chiếu mục tiêu ở phần Mở đầu với kết quả thực tế. | 27 |
 | C.1 | Cùng topology, hai bộ trọng số (3.000 truy vấn dev, dự đoán ngoài fold, CI bo… | iv |
 
 # DANH MỤC HÌNH

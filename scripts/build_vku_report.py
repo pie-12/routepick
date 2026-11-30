@@ -36,6 +36,7 @@ LATEX = {
     r"\hat a": "â", r"\hat": "", r"\mathbb{1}": "1", r"\left": "", r"\right": "",
     r"\log": "log", r"\dfrac": "", r"\big(": "(", r"\big)": ")", r"\big": "",
     r"\qquad": "   ", r"\bar": "", r"\;": " ", r"\,": " ", r"\ ": " ",
+    r"\%": "%", r"\_": "_", r"\&": "&", r"\#": "#",
 }
 
 
