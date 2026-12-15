@@ -61,3 +61,6 @@ web/public/*.meta.json
 .playwright-mcp/
 claude-reply.txt
 
+# DSH → OpenCode handoff exports (generated)
+.dsh-handoff/
+
