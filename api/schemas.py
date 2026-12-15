@@ -7,7 +7,10 @@ class QueryRequest(BaseModel):
     city: str = Field(default="da_nang", examples=["da_nang", "ha_noi"])
     source: int = Field(..., description="dense node id (0..n-1) in the processed graph")
     target: int = Field(..., description="dense node id (0..n-1) in the processed graph")
-    tau: float | None = Field(default=None, description="confidence threshold for fallback, default 0.60")
+    tau: float | None = Field(
+        default=None,
+        description="Không còn tác dụng: cổng 10 km thay thế selective prediction. Giữ lại để tương thích.",
+    )
     repeat: int = Field(default=5, ge=1, le=15, description="timed repetitions per algorithm")
 
 

@@ -1,3 +1,5 @@
+> **LỖI THỜI (từ 23/11/2026).** Số liệu hiện hành nằm ở docs/results/RESULTS_FINAL.md (v1) và docs/results/RESULTS_FINAL_V2.md (v2, khi có). File này chỉ còn giá trị tham khảo cấu trúc.
+
 # HỒ SƠ DỰ ÁN ROUTEPICK — bản giao cho reviewer AI
 
 > **Mục đích của file này.** Đây là bản mô tả đầy đủ, tự chứa, về một đồ án chuyên ngành
