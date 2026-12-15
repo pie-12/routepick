@@ -1,0 +1,356 @@
+{
+  "experiment": "S05_time_weights_setup",
+  "git_commit": "14b2b50",
+  "generated_at": "2026-12-15T21:21:22",
+  "config": {
+    "exe": "benchmark/build/routepick_bench_v2.exe",
+    "pbf": "data/raw/vietnam-latest.osm.pbf",
+    "landmarks_k": 16,
+    "verify_limit": 1000,
+    "verify_tolerance": 1e-06,
+    "incident_perturbation": {
+      "n_zones": 5,
+      "radius_m": 1500.0,
+      "factor": 3.0,
+      "seed": 11
+    },
+    "h_scale_by_mode": {
+      "tfree": 0.04,
+      "tinc": 0.04,
+      "tpeak": 0.047059
+    }
+  },
+  "recompute_seconds": {
+    "da_nang": {
+      "tfree": 1.1497,
+      "tpeak": 1.4453,
+      "tinc": 1.6844
+    },
+    "ha_noi": {
+      "tfree": 2.3983,
+      "tpeak": 2.4301,
+      "tinc": 2.9916
+    },
+    "ha_noi_big": {
+      "tfree": 7.7795,
+      "tpeak": 7.0872,
+      "tinc": 6.9877
+    }
+  },
+  "flat_seconds": {
+    "da_nang_tfree": 1.1497,
+    "da_nang_tinc": 1.6844,
+    "da_nang_tpeak": 1.4453,
+    "ha_noi_big_tfree": 7.7795,
+    "ha_noi_big_tinc": 6.9877,
+    "ha_noi_big_tpeak": 7.0872,
+    "ha_noi_tfree": 2.3983,
+    "ha_noi_tinc": 2.9916,
+    "ha_noi_tpeak": 2.4301
+  },
+  "graphs": {
+    "da_nang": {
+      "nodes": 24576,
+      "edges": 64210,
+      "modes": {
+        "tfree": {
+          "h_scale": 0.04,
+          "mean_weight_s": 11.176877187934071,
+          "median_weight_s": 7.633872,
+          "p95_weight_s": 28.72488,
+          "max_weight_s": 1077.50448,
+          "astar_edge_over_count": 0,
+          "astar_edge_max_over_s": -0.016340453956543488
+        },
+        "tpeak": {
+          "h_scale": 0.047059,
+          "mean_weight_s": 26.42390892260959,
+          "median_weight_s": 18.4164,
+          "p95_weight_s": 68.8113,
+          "max_weight_s": 2693.761200000001,
+          "astar_edge_over_count": 0,
+          "astar_edge_max_over_s": -0.027440508835717026
+        },
+        "tinc": {
+          "h_scale": 0.04,
+          "mean_weight_s": 13.431810370221493,
+          "median_weight_s": 8.471340000000001,
+          "p95_weight_s": 38.49504,
+          "max_weight_s": 1077.50448,
+          "astar_edge_over_count": 0,
+          "astar_edge_max_over_s": -0.016340453956543488
+        }
+      },
+      "nodes_match_base": true,
+      "edge_set_diff_count": 0,
+      "tpeak_over_tfree_min": 1.176470588235294,
+      "tpeak_over_tfree_max": 2.500000000000002,
+      "tinc_over_tfree_min": 0.9999999999999998,
+      "tinc_over_tfree_max": 3.000000000000001,
+      "tinc_affected_edges": 7541,
+      "tinc_affected_share": 0.11744276592431085
+    },
+    "ha_noi": {
+      "nodes": 50909,
+      "edges": 124787,
+      "modes": {
+        "tfree": {
+          "h_scale": 0.04,
+          "mean_weight_s": 10.261777151150962,
+          "median_weight_s": 6.922620000000001,
+          "p95_weight_s": 29.08632,
+          "max_weight_s": 299.27220000000005,
+          "astar_edge_over_count": 7,
+          "astar_edge_max_over_s": 2.0255800672330793e-05
+        },
+        "tpeak": {
+          "h_scale": 0.047059,
+          "mean_weight_s": 24.251123331716833,
+          "median_weight_s": 16.446600000000004,
+          "p95_weight_s": 69.00540000000001,
+          "max_weight_s": 748.1805000000003,
+          "astar_edge_over_count": 13,
+          "astar_edge_max_over_s": 0.00020807163383551597
+        },
+        "tinc": {
+          "h_scale": 0.04,
+          "mean_weight_s": 11.102654245063615,
+          "median_weight_s": 7.161599999999999,
+          "p95_weight_s": 32.63148,
+          "max_weight_s": 668.2552457142858,
+          "astar_edge_over_count": 7,
+          "astar_edge_max_over_s": 2.0255800672330793e-05
+        }
+      },
+      "nodes_match_base": true,
+      "edge_set_diff_count": 0,
+      "tpeak_over_tfree_min": 1.176470588235294,
+      "tpeak_over_tfree_max": 2.5000000000000027,
+      "tinc_over_tfree_min": 0.9999999999999998,
+      "tinc_over_tfree_max": 3.000000000000001,
+      "tinc_affected_edges": 4928,
+      "tinc_affected_share": 0.03949129316355069
+    },
+    "ha_noi_big": {
+      "nodes": 116073,
+      "edges": 288443,
+      "modes": {
+        "tfree": {
+          "h_scale": 0.04,
+          "mean_weight_s": 11.016241773763895,
+          "median_weight_s": 7.29768,
+          "p95_weight_s": 32.227607999999975,
+          "max_weight_s": 648.65868,
+          "astar_edge_over_count": 14,
+          "astar_edge_max_over_s": 2.0255800672330793e-05
+        },
+        "tpeak": {
+          "h_scale": 0.047059,
+          "mean_weight_s": 26.283668532775582,
+          "median_weight_s": 17.4753,
+          "p95_weight_s": 77.07869999999959,
+          "max_weight_s": 1140.2136000000005,
+          "astar_edge_over_count": 32,
+          "astar_edge_max_over_s": 0.00020807163383551597
+        },
+        "tinc": {
+          "h_scale": 0.04,
+          "mean_weight_s": 11.469762063812153,
+          "median_weight_s": 7.44396,
+          "p95_weight_s": 34.19121599999986,
+          "max_weight_s": 648.65868,
+          "astar_edge_over_count": 12,
+          "astar_edge_max_over_s": 2.0255800672330793e-05
+        }
+      },
+      "nodes_match_base": true,
+      "edge_set_diff_count": 0,
+      "tpeak_over_tfree_min": 1.1764705882352937,
+      "tpeak_over_tfree_max": 2.500000000000003,
+      "tinc_over_tfree_min": 0.9999999999999998,
+      "tinc_over_tfree_max": 3.000000000000001,
+      "tinc_affected_edges": 6575,
+      "tinc_affected_share": 0.022794798279036067
+    }
+  },
+  "legacy_comparison": {
+    "da_nang": {
+      "legacy_file": "data/processed/da_nang_time_edges.csv",
+      "new_file": "data/processed/da_nang_tpeak_edges.csv",
+      "sha256_legacy": "a2c0e7ad5979bb367a1614826501cecf8e67fe3cf667a56ca5797ff1cccce9f0",
+      "sha256_new": "a2c0e7ad5979bb367a1614826501cecf8e67fe3cf667a56ca5797ff1cccce9f0",
+      "byte_identical": true,
+      "same_edge_set": true,
+      "rows": 64210,
+      "max_abs_weight_diff_s": 0.0
+    },
+    "ha_noi": {
+      "legacy_file": "data/processed/ha_noi_time_edges.csv",
+      "new_file": "data/processed/ha_noi_tpeak_edges.csv",
+      "sha256_legacy": "eee24944d82170a3344b52f6dc989d369e659d092fb4da61d9da7e78343029fa",
+      "sha256_new": "eee24944d82170a3344b52f6dc989d369e659d092fb4da61d9da7e78343029fa",
+      "byte_identical": true,
+      "same_edge_set": true,
+      "rows": 124787,
+      "max_abs_weight_diff_s": 0.0
+    }
+  },
+  "combinations": [
+    {
+      "graph": "da_nang",
+      "mode": "tpeak",
+      "slug": "da_nang_tpeak",
+      "nodes": 24576,
+      "edges": 64210,
+      "v_max_kmh": 76.5,
+      "v_max_ms": 21.25,
+      "h_scale": 0.047059,
+      "h_scale_str": "0.047059",
+      "stale_landmarks": "data/processed/da_nang_tfree_landmarks.csv",
+      "fresh_landmarks": "data/processed/da_nang_tpeak_landmarks.csv",
+      "stale_compute_seconds": 1.1497,
+      "fresh_recompute_seconds": 1.4453,
+      "verify_algos": [
+        "dijkstra",
+        "astar",
+        "bidir",
+        "alt_stale",
+        "alt_fresh"
+      ],
+      "verify_checked": 1000,
+      "verify_mismatches": 0,
+      "verify_unreachable": 0,
+      "verify_output": "verify: checked=1000 mismatches=0 unreachable=0"
+    },
+    {
+      "graph": "da_nang",
+      "mode": "tinc",
+      "slug": "da_nang_tinc",
+      "nodes": 24576,
+      "edges": 64210,
+      "v_max_kmh": 90.0,
+      "v_max_ms": 25.0,
+      "h_scale": 0.04,
+      "h_scale_str": "0.04",
+      "stale_landmarks": "data/processed/da_nang_tfree_landmarks.csv",
+      "fresh_landmarks": "data/processed/da_nang_tinc_landmarks.csv",
+      "stale_compute_seconds": 1.1497,
+      "fresh_recompute_seconds": 1.6844,
+      "verify_algos": [
+        "dijkstra",
+        "astar",
+        "bidir",
+        "alt_stale",
+        "alt_fresh"
+      ],
+      "verify_checked": 1000,
+      "verify_mismatches": 0,
+      "verify_unreachable": 0,
+      "verify_output": "verify: checked=1000 mismatches=0 unreachable=0"
+    },
+    {
+      "graph": "ha_noi",
+      "mode": "tpeak",
+      "slug": "ha_noi_tpeak",
+      "nodes": 50909,
+      "edges": 124787,
+      "v_max_kmh": 76.5,
+      "v_max_ms": 21.25,
+      "h_scale": 0.047059,
+      "h_scale_str": "0.047059",
+      "stale_landmarks": "data/processed/ha_noi_tfree_landmarks.csv",
+      "fresh_landmarks": "data/processed/ha_noi_tpeak_landmarks.csv",
+      "stale_compute_seconds": 2.3983,
+      "fresh_recompute_seconds": 2.4301,
+      "verify_algos": [
+        "dijkstra",
+        "astar",
+        "bidir",
+        "alt_stale",
+        "alt_fresh"
+      ],
+      "verify_checked": 1000,
+      "verify_mismatches": 0,
+      "verify_unreachable": 0,
+      "verify_output": "verify: checked=1000 mismatches=0 unreachable=0"
+    },
+    {
+      "graph": "ha_noi",
+      "mode": "tinc",
+      "slug": "ha_noi_tinc",
+      "nodes": 50909,
+      "edges": 124787,
+      "v_max_kmh": 90.0,
+      "v_max_ms": 25.0,
+      "h_scale": 0.04,
+      "h_scale_str": "0.04",
+      "stale_landmarks": "data/processed/ha_noi_tfree_landmarks.csv",
+      "fresh_landmarks": "data/processed/ha_noi_tinc_landmarks.csv",
+      "stale_compute_seconds": 2.3983,
+      "fresh_recompute_seconds": 2.9916,
+      "verify_algos": [
+        "dijkstra",
+        "astar",
+        "bidir",
+        "alt_stale",
+        "alt_fresh"
+      ],
+      "verify_checked": 1000,
+      "verify_mismatches": 0,
+      "verify_unreachable": 0,
+      "verify_output": "verify: checked=1000 mismatches=0 unreachable=0"
+    },
+    {
+      "graph": "ha_noi_big",
+      "mode": "tpeak",
+      "slug": "ha_noi_big_tpeak",
+      "nodes": 116073,
+      "edges": 288443,
+      "v_max_kmh": 76.5,
+      "v_max_ms": 21.25,
+      "h_scale": 0.047059,
+      "h_scale_str": "0.047059",
+      "stale_landmarks": "data/processed/ha_noi_big_tfree_landmarks.csv",
+      "fresh_landmarks": "data/processed/ha_noi_big_tpeak_landmarks.csv",
+      "stale_compute_seconds": 7.7795,
+      "fresh_recompute_seconds": 7.0872,
+      "verify_algos": [
+        "dijkstra",
+        "astar",
+        "bidir",
+        "alt_stale",
+        "alt_fresh"
+      ],
+      "verify_checked": 1000,
+      "verify_mismatches": 0,
+      "verify_unreachable": 0,
+      "verify_output": "verify: checked=1000 mismatches=0 unreachable=0"
+    },
+    {
+      "graph": "ha_noi_big",
+      "mode": "tinc",
+      "slug": "ha_noi_big_tinc",
+      "nodes": 116073,
+      "edges": 288443,
+      "v_max_kmh": 90.0,
+      "v_max_ms": 25.0,
+      "h_scale": 0.04,
+      "h_scale_str": "0.04",
+      "stale_landmarks": "data/processed/ha_noi_big_tfree_landmarks.csv",
+      "fresh_landmarks": "data/processed/ha_noi_big_tinc_landmarks.csv",
+      "stale_compute_seconds": 7.7795,
+      "fresh_recompute_seconds": 6.9877,
+      "verify_algos": [
+        "dijkstra",
+        "astar",
+        "bidir",
+        "alt_stale",
+        "alt_fresh"
+      ],
+      "verify_checked": 1000,
+      "verify_mismatches": 0,
+      "verify_unreachable": 0,
+      "verify_output": "verify: checked=1000 mismatches=0 unreachable=0"
+    }
+  ]
+}

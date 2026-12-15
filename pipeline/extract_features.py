@@ -39,12 +39,20 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--queries", required=True)
     p.add_argument("--runs", required=True)
     p.add_argument("--landmarks", default=None, help="kept for CLI compatibility; the context loads it")
+    p.add_argument(
+        "--algos",
+        default=",".join(ALGOS),
+        help="comma-separated algorithm portfolio (default: dijkstra,astar,bidir)",
+    )
     p.add_argument("--out", required=True)
     return p.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    algos = tuple(a.strip() for a in args.algos.split(",") if a.strip())
+    if not algos:
+        sys.exit("--algos must contain at least one algorithm")
     queries = pd.read_csv(args.queries)
     runs = pd.read_csv(args.runs)
 
@@ -54,18 +62,23 @@ def main() -> None:
     med = runs.groupby(["query_id", "algorithm"])["runtime_ms"].median().unstack("algorithm")
     exp = runs.groupby(["query_id", "algorithm"])["nodes_expanded"].median().unstack("algorithm")
     plen = runs.groupby(["query_id", "algorithm"])["path_length_m"].median().unstack("algorithm")
-    missing = [a for a in ALGOS if a not in med.columns]
+    missing = [a for a in algos if a not in med.columns]
     if missing:
         sys.exit(f"runs file is missing algorithms: {missing}")
 
     agg = pd.DataFrame(index=med.index)
-    for a in ALGOS:
+    for a in algos:
         agg[f"t_{a}"] = med[a]
         agg[f"nodes_{a}"] = exp[a]
-    agg["path_length_m"] = plen["dijkstra"]
-    agg["label"] = agg[[f"t_{a}" for a in ALGOS]].idxmin(axis=1).str.replace("t_", "", regex=False)
-    agg["best_ms"] = agg[[f"t_{a}" for a in ALGOS]].min(axis=1)
-    agg["second_ms"] = agg[[f"t_{a}" for a in ALGOS]].apply(lambda r: r.nsmallest(2).iloc[-1], axis=1)
+    path_ref = "dijkstra" if "dijkstra" in plen.columns else algos[0]
+    agg["path_length_m"] = plen[path_ref]
+    t_cols = [f"t_{a}" for a in algos]
+    agg["label"] = agg[t_cols].idxmin(axis=1).str.removeprefix("t_")
+    agg["best_ms"] = agg[t_cols].min(axis=1)
+    if len(algos) >= 2:
+        agg["second_ms"] = agg[t_cols].apply(lambda r: r.nsmallest(2).iloc[-1], axis=1)
+    else:
+        agg["second_ms"] = agg["best_ms"]
     agg["margin"] = (agg["second_ms"] - agg["best_ms"]) / agg["best_ms"].replace(0, np.nan)
     agg = agg.reset_index()
 
@@ -84,13 +97,13 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
 
-    best_fixed = min(ALGOS, key=lambda a: df[f"t_{a}"].mean())
+    best_fixed = min(algos, key=lambda a: df[f"t_{a}"].mean())
     stats = {
         "city": args.city,
         "queries": int(len(df)),
         "label_mix": {k: int(v) for k, v in df["label"].value_counts().items()},
-        "median_ms": {a: float(df[f"t_{a}"].median()) for a in ALGOS},
-        "median_nodes": {a: float(df[f"nodes_{a}"].median()) for a in ALGOS},
+        "median_ms": {a: float(df[f"t_{a}"].median()) for a in algos},
+        "median_nodes": {a: float(df[f"nodes_{a}"].median()) for a in algos},
         "best_fixed": best_fixed,
         "oracle_vs_best_fixed": float((df[f"t_{best_fixed}"] / df["best_ms"]).mean()),
         "columns": list(df.columns),
@@ -100,7 +113,7 @@ def main() -> None:
     print("[3/5] label mix:")
     print(df["label"].value_counts().to_string())
     print("[4/5] median runtime (ms) / nodes expanded:")
-    for a in ALGOS:
+    for a in algos:
         print(f"  {a:9s} t={df[f't_{a}'].median():7.3f} ms  nodes={df[f'nodes_{a}'].median():9.0f}")
     print(f"[5/5] Wrote {len(df):,} rows x {len(df.columns)} cols -> {out}")
 

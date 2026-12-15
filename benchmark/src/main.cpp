@@ -100,7 +100,10 @@ struct AlgoSpec {
     std::function<PathResult(const Graph&, int, int, bool)> fn;
 };
 
-std::vector<AlgoSpec> parse_algos(const std::string& csv, const Landmarks* lm) {
+std::vector<AlgoSpec> parse_algos(const std::string& csv,
+                                  const Landmarks* lm,
+                                  const Landmarks* lm_stale = nullptr,
+                                  const Landmarks* lm_fresh = nullptr) {
     std::vector<AlgoSpec> all = {
         {"dijkstra", [](const Graph& g, int s, int t, bool p) { return dijkstra(g, s, t, p); }},
         {"astar", [](const Graph& g, int s, int t, bool p) { return astar(g, s, t, p); }},
@@ -109,14 +112,29 @@ std::vector<AlgoSpec> parse_algos(const std::string& csv, const Landmarks* lm) {
     if (lm != nullptr) {
         all.push_back({"alt", [lm](const Graph& g, int s, int t, bool p) { return alt(g, s, t, *lm, p); }});
     }
+    if (lm_stale != nullptr) {
+        all.push_back(
+            {"alt_stale", [lm_stale](const Graph& g, int s, int t, bool p) { return alt(g, s, t, *lm_stale, p); }});
+    }
+    if (lm_fresh != nullptr) {
+        all.push_back(
+            {"alt_fresh", [lm_fresh](const Graph& g, int s, int t, bool p) { return alt(g, s, t, *lm_fresh, p); }});
+    }
     if (csv.empty() || csv == "all") return all;
     std::vector<AlgoSpec> out;
     std::stringstream ss(csv);
     std::string name;
     while (std::getline(ss, name, ',')) {
+        if (name.empty()) continue;
+        bool found = false;
         for (const auto& a : all) {
-            if (a.name == name) out.push_back(a);
+            if (a.name == name) {
+                out.push_back(a);
+                found = true;
+                break;
+            }
         }
+        if (!found) throw std::runtime_error("unknown or unconfigured algorithm in --algos: " + name);
     }
     if (out.empty()) throw std::runtime_error("no valid --algos: " + csv);
     return out;
@@ -131,13 +149,23 @@ int cmd_bench(const Args& args) {
     auto t0 = now_ms();
     Graph g = load_graph(dir, city);
     if (args.has("h-scale")) g.h_scale = std::stod(args.get("h-scale"));
-    Landmarks lm;
+    Landmarks lm, lm_stale, lm_fresh;
     const Landmarks* lmp = nullptr;
+    const Landmarks* lm_stale_p = nullptr;
+    const Landmarks* lm_fresh_p = nullptr;
     if (args.has("landmarks")) {
         lm = load_landmarks(args.get("landmarks"), g.n);
         lmp = &lm;
     }
-    const auto algos = parse_algos(args.get("algos", "all"), lmp);
+    if (args.has("landmarks-stale")) {
+        lm_stale = load_landmarks(args.get("landmarks-stale"), g.n);
+        lm_stale_p = &lm_stale;
+    }
+    if (args.has("landmarks-fresh")) {
+        lm_fresh = load_landmarks(args.get("landmarks-fresh"), g.n);
+        lm_fresh_p = &lm_fresh;
+    }
+    const auto algos = parse_algos(args.get("algos", "all"), lmp, lm_stale_p, lm_fresh_p);
     std::cerr << "[bench] graph " << city << ": n=" << g.n << " load=" << (now_ms() - t0) << " ms\n";
 
     const auto queries = load_queries(queries_path);
@@ -179,12 +207,23 @@ int cmd_verify(const Args& args) {
     const int limit = args.get_int("limit", -1);
     Graph g = load_graph(dir, city);
     if (args.has("h-scale")) g.h_scale = std::stod(args.get("h-scale"));
-    Landmarks lm;
+    Landmarks lm, lm_stale, lm_fresh;
     const Landmarks* lmp = nullptr;
+    const Landmarks* lm_stale_p = nullptr;
+    const Landmarks* lm_fresh_p = nullptr;
     if (args.has("landmarks")) {
         lm = load_landmarks(args.get("landmarks"), g.n);
         lmp = &lm;
     }
+    if (args.has("landmarks-stale")) {
+        lm_stale = load_landmarks(args.get("landmarks-stale"), g.n);
+        lm_stale_p = &lm_stale;
+    }
+    if (args.has("landmarks-fresh")) {
+        lm_fresh = load_landmarks(args.get("landmarks-fresh"), g.n);
+        lm_fresh_p = &lm_fresh;
+    }
+    const auto algos = parse_algos(args.get("algos", "all"), lmp, lm_stale_p, lm_fresh_p);
 
     int checked = 0;
     int bad = 0;
@@ -192,18 +231,24 @@ int cmd_verify(const Args& args) {
     for (const auto& q : queries) {
         if (limit > 0 && checked >= limit) break;
         const PathResult d = dijkstra(g, q.source, q.target, false);
-        const PathResult a = astar(g, q.source, q.target, false);
-        const PathResult b = bidirectional_dijkstra(g, q.source, q.target, false);
-        PathResult alt_res;
-        if (lmp != nullptr) alt_res = alt(g, q.source, q.target, *lmp, false);
         ++checked;
         if (d.distance < 0) ++unreachable;
         const double tol = 1e-6;
-        const bool alt_bad = lmp != nullptr && std::fabs(d.distance - alt_res.distance) > tol;
-        if (std::fabs(d.distance - a.distance) > tol || std::fabs(d.distance - b.distance) > tol || alt_bad) {
+        bool any_bad = false;
+        std::vector<std::pair<std::string, double>> got;
+        for (const auto& a : algos) {
+            if (a.name == "dijkstra") continue;
+            const PathResult r = a.fn(g, q.source, q.target, false);
+            got.push_back({a.name, r.distance});
+            if (std::fabs(d.distance - r.distance) > tol) any_bad = true;
+        }
+        if (any_bad) {
             ++bad;
-            std::printf("MISMATCH query=%d dist=%.6f astar=%.6f bidir=%.6f alt=%.6f\n", q.id, d.distance,
-                        a.distance, b.distance, alt_res.distance);
+            std::printf("MISMATCH query=%d dist=%.6f", q.id, d.distance);
+            for (const auto& kv : got) {
+                std::printf(" %s=%.6f", kv.first.c_str(), kv.second);
+            }
+            std::printf("\n");
         }
     }
     std::printf("verify: checked=%d mismatches=%d unreachable=%d\n", checked, bad, unreachable);
@@ -258,12 +303,12 @@ int cmd_landmarks(const Args& args) {
         for (int i = 0; i < static_cast<int>(landmarks.size()); ++i) {
             const double d = out_cols[i][v];
             if (d >= 1e299) std::fprintf(out, ",");
-            else std::fprintf(out, ",%.3f", d);
+            else std::fprintf(out, ",%.9f", d);
         }
         for (int i = 0; i < static_cast<int>(landmarks.size()); ++i) {
             const double d = in_cols[i][v];
             if (d >= 1e299) std::fprintf(out, ",");
-            else std::fprintf(out, ",%.3f", d);
+            else std::fprintf(out, ",%.9f", d);
         }
         std::fprintf(out, "\n");
     }
@@ -332,7 +377,9 @@ void print_usage() {
     std::printf(
         "routepick_bench <mode> [options]\n"
         "  bench     --graph DIR --city NAME --queries CSV --out CSV [--repeat 5] [--algos all]\n"
-        "  verify    --graph DIR --city NAME --queries CSV [--limit N]\n"
+        "            [--h-scale X] [--landmarks CSV] [--landmarks-stale CSV] [--landmarks-fresh CSV]\n"
+        "  verify    --graph DIR --city NAME --queries CSV [--limit N] [--algos all]\n"
+        "            [--h-scale X] [--landmarks CSV] [--landmarks-stale CSV] [--landmarks-fresh CSV]\n"
         "  landmarks --graph DIR --city NAME [--k 8] --out CSV\n"
         "  solve     --graph DIR --city NAME --source N --target N [--repeat 3]\n"
         "  nearest   --graph DIR --city NAME --lat X --lon Y\n");
