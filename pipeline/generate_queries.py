@@ -30,6 +30,12 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--far-m", type=float, default=10000.0)
     p.add_argument("--min-m", type=float, default=100.0)
     p.add_argument("--pool-mult", type=int, default=40, help="candidate pool = n * pool-mult")
+    p.add_argument(
+        "--mode",
+        choices=["stratified", "uniform"],
+        default="stratified",
+        help="stratified = 30/40/30 near/mid/far quotas; uniform = random pairs without quotas",
+    )
     return p.parse_args()
 
 
@@ -68,27 +74,33 @@ def main() -> None:
     a, b, d = a[first], b[first], d[first]
 
     bucket = np.where(d < args.near_m, "near", np.where(d <= args.far_m, "mid", "far"))
-    quotas = {"near": int(round(args.n * 0.3)), "mid": int(round(args.n * 0.4))}
-    quotas["far"] = args.n - quotas["near"] - quotas["mid"]
+    if args.mode == "uniform":
+        take = min(args.n, len(a))
+        if take < args.n:
+            print(f"WARNING: only {take} candidate pairs available (requested {args.n})")
+        selected = rng.choice(np.arange(len(a)), size=take, replace=False)
+    else:
+        quotas = {"near": int(round(args.n * 0.3)), "mid": int(round(args.n * 0.4))}
+        quotas["far"] = args.n - quotas["near"] - quotas["mid"]
 
-    picks = []
-    shortfall = {}
-    for name in ("near", "mid", "far"):
-        idx = np.flatnonzero(bucket == name)
-        take = min(quotas[name], len(idx))
-        if take < quotas[name]:
-            shortfall[name] = quotas[name] - take
-        picks.append(rng.choice(idx, size=take, replace=False) if take else np.array([], dtype=int))
+        picks = []
+        shortfall = {}
+        for name in ("near", "mid", "far"):
+            idx = np.flatnonzero(bucket == name)
+            take = min(quotas[name], len(idx))
+            if take < quotas[name]:
+                shortfall[name] = quotas[name] - take
+            picks.append(rng.choice(idx, size=take, replace=False) if take else np.array([], dtype=int))
 
-    selected = np.concatenate(picks) if picks else np.array([], dtype=int)
-    if len(selected) < args.n:
-        deficit = args.n - len(selected)
-        print(f"WARNING: buckets short by {deficit} ({shortfall}); filling from remaining candidates")
-        remaining = np.setdiff1d(np.arange(len(a)), selected)
-        extra = rng.choice(remaining, size=min(deficit, len(remaining)), replace=False)
-        selected = np.concatenate([selected, extra])
+        selected = np.concatenate(picks) if picks else np.array([], dtype=int)
+        if len(selected) < args.n:
+            deficit = args.n - len(selected)
+            print(f"WARNING: buckets short by {deficit} ({shortfall}); filling from remaining candidates")
+            remaining = np.setdiff1d(np.arange(len(a)), selected)
+            extra = rng.choice(remaining, size=min(deficit, len(remaining)), replace=False)
+            selected = np.concatenate([selected, extra])
 
-    rng.shuffle(selected)
+        rng.shuffle(selected)
     df = pd.DataFrame(
         {
             "query_id": np.arange(len(selected)),
