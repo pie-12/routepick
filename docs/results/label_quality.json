@@ -1,0 +1,446 @@
+{
+  "meta": {
+    "generated_at": "2026-12-15T22:35:57+07:00",
+    "commit": "c36b1d9",
+    "algos": [
+      "dijkstra",
+      "astar",
+      "bidir"
+    ],
+    "graphs_old": [
+      "da_nang",
+      "ha_noi",
+      "ha_noi_big",
+      "vn_north"
+    ],
+    "graphs_new": [
+      "hai_phong",
+      "hue",
+      "ho_chi_minh"
+    ],
+    "cv_ddof": 1,
+    "margin_formula": "(second_ms - best_ms) / best_ms",
+    "g2_agreement_threshold_pct": 85.0,
+    "g2_dominant_threshold_pct": 90.0
+  },
+  "results": [
+    {
+      "graph": "da_nang",
+      "group": "old",
+      "label": "Da Nang",
+      "split": "dev",
+      "runs_file": "data/benchmarks/da_nang_runs_3k.csv",
+      "n_nodes": 24576,
+      "n_queries": 3000,
+      "n_rows": 99000,
+      "repeats": 11,
+      "cv_median_pct": 4.22,
+      "cv_p90_pct": 9.11,
+      "cv_gt_20_pct": 2.83,
+      "split_half_agreement_pct": 95.83,
+      "margin_median_pct": 23.29,
+      "margin_gt_10_pct": 75.57,
+      "label_mix_pct": {
+        "dijkstra": 13.3,
+        "astar": 31.73,
+        "bidir": 54.97
+      },
+      "best_fixed": "bidir",
+      "total_ms": {
+        "dijkstra": 2868.98,
+        "astar": 2661.04,
+        "bidir": 2064.42
+      },
+      "median_ms": {
+        "dijkstra": 0.746,
+        "astar": 0.4641,
+        "bidir": 0.491
+      },
+      "oracle_total_ms": 1885.69,
+      "headroom_pct": 8.66,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "da_nang",
+      "group": "old",
+      "label": "Da Nang",
+      "split": "hold1",
+      "runs_file": "data/benchmarks/da_nang_holdout_runs.csv",
+      "n_nodes": 24576,
+      "n_queries": 2000,
+      "n_rows": 66000,
+      "repeats": 11,
+      "cv_median_pct": 8.35,
+      "cv_p90_pct": 23.85,
+      "cv_gt_20_pct": 14.07,
+      "split_half_agreement_pct": 94.4,
+      "margin_median_pct": 22.79,
+      "margin_gt_10_pct": 74.5,
+      "label_mix_pct": {
+        "dijkstra": 14.5,
+        "astar": 34.4,
+        "bidir": 51.1
+      },
+      "best_fixed": "bidir",
+      "total_ms": {
+        "dijkstra": 2322.15,
+        "astar": 2164.97,
+        "bidir": 1698.97
+      },
+      "median_ms": {
+        "dijkstra": 0.8791,
+        "astar": 0.5301,
+        "bidir": 0.6025
+      },
+      "oracle_total_ms": 1538.58,
+      "headroom_pct": 9.44,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "ha_noi",
+      "group": "old",
+      "label": "Ha Noi",
+      "split": "dev",
+      "runs_file": "data/benchmarks/ha_noi_runs_3k.csv",
+      "n_nodes": 50909,
+      "n_queries": 3000,
+      "n_rows": 99000,
+      "repeats": 11,
+      "cv_median_pct": 5.47,
+      "cv_p90_pct": 13.33,
+      "cv_gt_20_pct": 6.23,
+      "split_half_agreement_pct": 93.93,
+      "margin_median_pct": 22.79,
+      "margin_gt_10_pct": 74.8,
+      "label_mix_pct": {
+        "dijkstra": 14.97,
+        "astar": 39.33,
+        "bidir": 45.7
+      },
+      "best_fixed": "bidir",
+      "total_ms": {
+        "dijkstra": 5087.93,
+        "astar": 3876.56,
+        "bidir": 3316.54
+      },
+      "median_ms": {
+        "dijkstra": 0.9606,
+        "astar": 0.5637,
+        "bidir": 0.5561
+      },
+      "oracle_total_ms": 2994.07,
+      "headroom_pct": 9.72,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "ha_noi",
+      "group": "old",
+      "label": "Ha Noi",
+      "split": "hold1",
+      "runs_file": "data/benchmarks/ha_noi_holdout_runs.csv",
+      "n_nodes": 50909,
+      "n_queries": 2000,
+      "n_rows": 66000,
+      "repeats": 11,
+      "cv_median_pct": 8.1,
+      "cv_p90_pct": 25.84,
+      "cv_gt_20_pct": 14.58,
+      "split_half_agreement_pct": 94.0,
+      "margin_median_pct": 22.84,
+      "margin_gt_10_pct": 75.45,
+      "label_mix_pct": {
+        "dijkstra": 14.85,
+        "astar": 38.5,
+        "bidir": 46.65
+      },
+      "best_fixed": "bidir",
+      "total_ms": {
+        "dijkstra": 3773.78,
+        "astar": 2937.56,
+        "bidir": 2466.46
+      },
+      "median_ms": {
+        "dijkstra": 1.0901,
+        "astar": 0.629,
+        "bidir": 0.6179
+      },
+      "oracle_total_ms": 2233.2,
+      "headroom_pct": 9.46,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "ha_noi_big",
+      "group": "old",
+      "label": "Ha Noi extended",
+      "split": "dev",
+      "runs_file": "data/benchmarks/ha_noi_big_runs_3k.csv",
+      "n_nodes": 116073,
+      "n_queries": 3000,
+      "n_rows": 99000,
+      "repeats": 11,
+      "cv_median_pct": 13.02,
+      "cv_p90_pct": 52.54,
+      "cv_gt_20_pct": 34.7,
+      "split_half_agreement_pct": 96.07,
+      "margin_median_pct": 66.22,
+      "margin_gt_10_pct": 89.03,
+      "label_mix_pct": {
+        "dijkstra": 1.83,
+        "astar": 82.5,
+        "bidir": 15.67
+      },
+      "best_fixed": "astar",
+      "total_ms": {
+        "dijkstra": 12147.91,
+        "astar": 8011.17,
+        "bidir": 8553.69
+      },
+      "median_ms": {
+        "dijkstra": 1.4222,
+        "astar": 0.692,
+        "bidir": 1.1278
+      },
+      "oracle_total_ms": 6713.23,
+      "headroom_pct": 16.2,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "ha_noi_big",
+      "group": "old",
+      "label": "Ha Noi extended",
+      "split": "hold1",
+      "runs_file": "data/benchmarks/ha_noi_big_holdout_runs.csv",
+      "n_nodes": 116073,
+      "n_queries": 2000,
+      "n_rows": 66000,
+      "repeats": 11,
+      "cv_median_pct": 6.69,
+      "cv_p90_pct": 22.81,
+      "cv_gt_20_pct": 12.22,
+      "split_half_agreement_pct": 94.8,
+      "margin_median_pct": 20.17,
+      "margin_gt_10_pct": 70.6,
+      "label_mix_pct": {
+        "dijkstra": 16.6,
+        "astar": 52.65,
+        "bidir": 30.75
+      },
+      "best_fixed": "bidir",
+      "total_ms": {
+        "dijkstra": 6879.22,
+        "astar": 4555.13,
+        "bidir": 4386.24
+      },
+      "median_ms": {
+        "dijkstra": 1.1044,
+        "astar": 0.5501,
+        "bidir": 0.6391
+      },
+      "oracle_total_ms": 3761.13,
+      "headroom_pct": 14.25,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "vn_north",
+      "group": "old",
+      "label": "Northern Vietnam",
+      "split": "dev",
+      "runs_file": "data/benchmarks/vn_north_runs.csv",
+      "n_nodes": 297114,
+      "n_queries": 3000,
+      "n_rows": 99000,
+      "repeats": 11,
+      "cv_median_pct": 8.43,
+      "cv_p90_pct": 20.74,
+      "cv_gt_20_pct": 11.01,
+      "split_half_agreement_pct": 92.3,
+      "margin_median_pct": 29.58,
+      "margin_gt_10_pct": 78.4,
+      "label_mix_pct": {
+        "dijkstra": 3.87,
+        "astar": 82.07,
+        "bidir": 14.07
+      },
+      "best_fixed": "astar",
+      "total_ms": {
+        "dijkstra": 46577.31,
+        "astar": 29954.23,
+        "bidir": 34086.58
+      },
+      "median_ms": {
+        "dijkstra": 4.8896,
+        "astar": 2.571,
+        "bidir": 3.7796
+      },
+      "oracle_total_ms": 27001.68,
+      "headroom_pct": 9.86,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "vn_north",
+      "group": "old",
+      "label": "Northern Vietnam",
+      "split": "hold1",
+      "runs_file": "data/benchmarks/vn_north_holdout_runs.csv",
+      "n_nodes": 297114,
+      "n_queries": 2000,
+      "n_rows": 66000,
+      "repeats": 11,
+      "cv_median_pct": 5.47,
+      "cv_p90_pct": 12.09,
+      "cv_gt_20_pct": 1.6,
+      "split_half_agreement_pct": 96.25,
+      "margin_median_pct": 27.83,
+      "margin_gt_10_pct": 79.3,
+      "label_mix_pct": {
+        "dijkstra": 2.75,
+        "astar": 82.45,
+        "bidir": 14.8
+      },
+      "best_fixed": "astar",
+      "total_ms": {
+        "dijkstra": 24829.19,
+        "astar": 16165.46,
+        "bidir": 17946.17
+      },
+      "median_ms": {
+        "dijkstra": 3.9556,
+        "astar": 2.117,
+        "bidir": 2.8672
+      },
+      "oracle_total_ms": 14409.52,
+      "headroom_pct": 10.86,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "hai_phong",
+      "group": "new",
+      "label": "Hai Phong",
+      "split": "dev",
+      "runs_file": "data/benchmarks/hai_phong_dev_runs.csv",
+      "n_nodes": 30513,
+      "n_queries": 3000,
+      "n_rows": 99000,
+      "repeats": 11,
+      "cv_median_pct": 3.04,
+      "cv_p90_pct": 10.1,
+      "cv_gt_20_pct": 3.59,
+      "split_half_agreement_pct": 98.07,
+      "margin_median_pct": 31.13,
+      "margin_gt_10_pct": 82.2,
+      "label_mix_pct": {
+        "dijkstra": 23.73,
+        "astar": 17.1,
+        "bidir": 59.17
+      },
+      "best_fixed": "bidir",
+      "total_ms": {
+        "dijkstra": 2470.82,
+        "astar": 2628.87,
+        "bidir": 1592.56
+      },
+      "median_ms": {
+        "dijkstra": 0.4668,
+        "astar": 0.3668,
+        "bidir": 0.289
+      },
+      "oracle_total_ms": 1483.06,
+      "headroom_pct": 6.88,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "hue",
+      "group": "new",
+      "label": "Hue",
+      "split": "dev",
+      "runs_file": "data/benchmarks/hue_dev_runs.csv",
+      "n_nodes": 26075,
+      "n_queries": 3000,
+      "n_rows": 99000,
+      "repeats": 11,
+      "cv_median_pct": 3.36,
+      "cv_p90_pct": 12.29,
+      "cv_gt_20_pct": 4.69,
+      "split_half_agreement_pct": 97.1,
+      "margin_median_pct": 25.64,
+      "margin_gt_10_pct": 77.67,
+      "label_mix_pct": {
+        "dijkstra": 20.37,
+        "astar": 26.9,
+        "bidir": 52.73
+      },
+      "best_fixed": "bidir",
+      "total_ms": {
+        "dijkstra": 2392.51,
+        "astar": 2380.37,
+        "bidir": 1800.82
+      },
+      "median_ms": {
+        "dijkstra": 0.494,
+        "astar": 0.3147,
+        "bidir": 0.298
+      },
+      "oracle_total_ms": 1591.66,
+      "headroom_pct": 11.61,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    },
+    {
+      "graph": "ho_chi_minh",
+      "group": "new",
+      "label": "Ho Chi Minh (core)",
+      "split": "dev",
+      "runs_file": "data/benchmarks/ho_chi_minh_dev_runs.csv",
+      "n_nodes": 82451,
+      "n_queries": 3000,
+      "n_rows": 99000,
+      "repeats": 11,
+      "cv_median_pct": 5.37,
+      "cv_p90_pct": 15.62,
+      "cv_gt_20_pct": 5.59,
+      "split_half_agreement_pct": 95.87,
+      "margin_median_pct": 24.9,
+      "margin_gt_10_pct": 77.37,
+      "label_mix_pct": {
+        "dijkstra": 10.73,
+        "astar": 53.43,
+        "bidir": 35.83
+      },
+      "best_fixed": "bidir",
+      "total_ms": {
+        "dijkstra": 9475.81,
+        "astar": 6654.26,
+        "bidir": 6305.84
+      },
+      "median_ms": {
+        "dijkstra": 1.9382,
+        "astar": 0.9158,
+        "bidir": 1.0604
+      },
+      "oracle_total_ms": 5181.72,
+      "headroom_pct": 17.83,
+      "g2_suspect": false,
+      "g2_dominant_gt_90": false,
+      "g2_notes": []
+    }
+  ]
+}
