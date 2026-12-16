@@ -1,0 +1,126 @@
+{
+  "session": "S08",
+  "measured_at": "2026-12-16T12:11:48+0700",
+  "git_commit": "c91eccf4ff3965511e1c7c2fd521d73cb4149ba6",
+  "city": "ha_noi",
+  "variant": "V2",
+  "onnx": {
+    "city": "ha_noi",
+    "variant": "V2",
+    "n_features": 23,
+    "onnx_bytes": 16414,
+    "threads": {
+      "intra_op": 1,
+      "inter_op": 1
+    },
+    "warmup": 50,
+    "rounds": 7,
+    "iters_per_round": 300,
+    "agreement_onnx_vs_sklearn": 1.0,
+    "single_row_rounds_us": [
+      36.55699998489581,
+      45.42800001217984,
+      42.78266666612278,
+      53.19633331964724,
+      41.73033332335763,
+      48.78333338031856,
+      35.79633334690395
+    ],
+    "single_row_median_us": 42.78266666612278,
+    "batch256_rounds_us_per_row": [
+      0.950023437553682,
+      0.8939375004501926,
+      0.6680000001324515,
+      0.6832656254118774,
+      0.6494062495221442,
+      0.7548437497462146,
+      0.6279218746385595
+    ],
+    "batch256_median_us_per_row": 0.6832656254118774
+  },
+  "features": {
+    "city": "ha_noi",
+    "variant": "V2",
+    "needs_add_v2_columns": true,
+    "n_queries": 300,
+    "rounds": 7,
+    "ctx_features_rounds_us_per_query": [
+      27.397666660059866,
+      30.313666647998616,
+      35.81533334606017,
+      35.60966666555032,
+      34.00500000376875,
+      29.32699998685469,
+      26.74933333764784
+    ],
+    "ctx_features_median_us_per_query": 30.313666647998616,
+    "add_v2_columns_rounds_us_per_query": [
+      30.5359999765642,
+      35.73833334182079,
+      33.27066665709329,
+      33.4619999921415,
+      34.13033336983062,
+      31.35399999640261,
+      37.227666665179036
+    ],
+    "add_v2_columns_median_us_per_query": 33.4619999921415,
+    "total_features_rounds_us_per_query": [
+      57.93366663662407,
+      66.05199998981941,
+      69.08600000315346,
+      69.07166665769182,
+      68.13533337359937,
+      60.6809999832573,
+      63.97700000282688
+    ],
+    "total_features_median_us_per_query": 66.05199998981941,
+    "diagnostic_full_3000_us_per_query": {
+      "ctx_features_us": 4.600366669668195,
+      "add_v2_columns_us": 4.26329999754671,
+      "total_us": 8.863666667214904
+    }
+  },
+  "gate": {
+    "gate": "G2",
+    "gate_variant": "G2_pooled",
+    "measured": true,
+    "n_features": 7,
+    "columns": [
+      "log_euclidean",
+      "lb_over_euclid",
+      "s_lm1_over_euclid",
+      "g_log_n",
+      "g_lbtight",
+      "g_oneway_share",
+      "g_mean_edge_len"
+    ],
+    "n_iter": 10000,
+    "rounds": 7,
+    "warmup": 200,
+    "rounds_us": [
+      2.9728900000918657,
+      3.0994999993708916,
+      3.0949599997256882,
+      3.5239099990576506,
+      3.4688400002778508,
+      2.9496500006644055,
+      2.9092700002365746
+    ],
+    "median_us": 3.0949599997256882,
+    "s07_reference_us": 2.9532
+  },
+  "rule_d8": {
+    "v1_reference_us": 51.0,
+    "max_relative_deviation": 0.2,
+    "measured_onnx_single_row_us": 42.78266666612278,
+    "measured_features_300_us": 66.05199998981941,
+    "measured_model_and_features_us": 108.83466665594219,
+    "signed_diff_us": 57.834666655942186,
+    "relative_deviation": 1.1340130716851409,
+    "relative_deviation_pct": 113.40130716851408,
+    "within_20_pct": false,
+    "decision": "adopt_measured_us",
+    "adopted_model_and_features_us": 108.8347,
+    "adopted_gate_us": 3.095
+  }
+}

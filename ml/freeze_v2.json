@@ -1,0 +1,181 @@
+{
+  "version": "v2",
+  "frozen_at": "2026-12-16T12:12:00+07:00",
+  "commit": "c91eccf4ff3965511e1c7c2fd521d73cb4149ba6",
+  "variant": "V2",
+  "columns": [
+    "degree_src",
+    "degree_dst",
+    "deg_min",
+    "deg_max",
+    "deg_ratio",
+    "nb_deg_src",
+    "nb_deg_dst",
+    "hops_estimate",
+    "lb_over_euclid",
+    "euclid_over_lb",
+    "lb_hops",
+    "s_euclid_over_diam",
+    "s_log_hops",
+    "s_lm1_over_euclid",
+    "s_lm2_over_euclid",
+    "s_lm3_over_euclid",
+    "s_lm4_over_euclid",
+    "s_lbmean_over_euclid",
+    "log_euclidean",
+    "g_log_n",
+    "g_lbtight",
+    "g_oneway_share",
+    "g_mean_edge_len"
+  ],
+  "model": {
+    "family": "mlp",
+    "hidden": [
+      64,
+      32
+    ],
+    "max_iter": 1500,
+    "early_stopping": true,
+    "seed": 42,
+    "cost_sensitive": false
+  },
+  "gate": {
+    "type": "G2",
+    "gate": "G2",
+    "gate_variant": "G2_pooled",
+    "gate_cost_us": 3.095,
+    "s07_gate_cost_us": 2.9532,
+    "rule_met": true,
+    "mean_diff_net": 0.006932,
+    "ci": [
+      0.005629,
+      0.008373
+    ],
+    "columns": [
+      "log_euclidean",
+      "lb_over_euclid",
+      "s_lm1_over_euclid",
+      "g_log_n",
+      "g_lbtight",
+      "g_oneway_share",
+      "g_mean_edge_len"
+    ],
+    "coef": [
+      1.4884706306748412,
+      0.10962634655576742,
+      0.10962634655574582,
+      0.4688799224658938,
+      -0.1554182907451082,
+      0.10098379014189414,
+      -0.10962425498476594
+    ],
+    "intercept": -0.5579469609280449,
+    "mean": [
+      8.6668501686596,
+      1.3379219161836908,
+      1.3379219161836908,
+      11.003680891829504,
+      1.1936686176097846,
+      0.056522884576791284,
+      107.09736312142789
+    ],
+    "scale": [
+      1.2125838485814824,
+      0.726823373168965,
+      0.726823373168965,
+      0.8511455984592798,
+      0.02575391111271544,
+      0.019509595717490738,
+      16.21772170271387
+    ],
+    "theta_rule": {
+      "formula": "c_ms / (phi_hat * h_hat) if (phi_hat > 0 and h_hat > 0) else inf",
+      "c_ms": 0.051,
+      "pooled_phi_hat": 0.2801681124627707,
+      "pooled_h_hat": 0.11536563381387221,
+      "pooled_theta_ms": 1.577883793226751
+    }
+  },
+  "overhead_us": {
+    "model_and_features": 108.8347,
+    "gate": 3.095
+  },
+  "baselines": [
+    "B_dev",
+    "B_hold"
+  ],
+  "headline_baseline_rule": "min(net_B_dev, net_B_hold)",
+  "seeds": {
+    "dev": 42,
+    "hold1": 2027,
+    "hold2": 3031,
+    "hold2u": 3032,
+    "bootstrap": 7,
+    "f100": 5
+  },
+  "transfer": {
+    "Z0": "regression_baseline_hat",
+    "F100": {
+      "n": 100
+    },
+    "Fplus": [
+      300,
+      1000,
+      3000
+    ]
+  },
+  "breakeven": {
+    "pilot_sizes": [
+      50,
+      100,
+      300,
+      1000
+    ],
+    "repeats": 50,
+    "predictors": [
+      "P1",
+      "P2"
+    ],
+    "controls": [
+      "naive_one",
+      "naive_mean"
+    ],
+    "master_seed": 202607
+  },
+  "alt": {
+    "graphs": [
+      "da_nang",
+      "ha_noi",
+      "ha_noi_big"
+    ],
+    "modes": [
+      "tpeak",
+      "tinc"
+    ],
+    "exe": "benchmark/build/routepick_bench_v2.exe",
+    "h_scale": {
+      "tpeak": 0.047059,
+      "tinc": 0.04,
+      "tfree": 0.04
+    }
+  },
+  "graphs": [
+    "da_nang",
+    "ha_noi",
+    "ha_noi_big",
+    "vn_north",
+    "hai_phong",
+    "hue",
+    "ho_chi_minh"
+  ],
+  "sha256": {
+    "columns": "57560DD90F3BDBC6651FE3E20B9528EEECA07833190450B08B1C1AB9C98E8E3E",
+    "ml/pooled.py": "7F296B46A123C37190FFC66231E3C2F93A6D4115FB56AA78EAB7EC67D909660D",
+    "ml/gate.py": "A0E20429E6CF30CFB20D3A0C8394D11BF951B9A6168798B07C8A7999330936A2",
+    "ml/breakeven.py": "D6C876D218C23010F23E2FB1204DB2910290D02FA5D0AA22593B2347CB4D592A",
+    "pipeline/features_v2.py": "40071223D531AD6D2FB8DEA94D838F159756746E7B64B92D90DE87673E3A066E",
+    "pipeline/graph_features.py": "24E0662D7A57FDAAD94C3946FBF3404E7F4F037B6FD88199672D83A40AEB9AAD",
+    "benchmark/src/main.cpp": "6E6FC8F90F22CDAB980F79E2CCD349682637E4A5DC6E5B97336621596C2E6036",
+    "routepick_bench_v2.exe": "626EDC6D6C1B7897E267C9B783E4A89ABD43DBADD689FA836951E3916EC9A887"
+  }
+}
