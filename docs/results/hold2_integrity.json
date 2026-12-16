@@ -1,0 +1,185 @@
+{
+  "da_nang": {
+    "n_hold2": 2000,
+    "n_hold2u": 1000,
+    "dup_within_hold2": 0,
+    "dup_within_hold2u": 0,
+    "self_pairs": 0,
+    "overlap": {
+      "hold2~dev_q": 0,
+      "hold2~hold1_q": 0,
+      "hold2~hold2u_q": 0,
+      "hold2u~dev_q": 0,
+      "hold2u~hold1_q": 0,
+      "hold2u~hold2_q": 0
+    },
+    "buckets_hold2": {
+      "mid": 800,
+      "far": 600,
+      "near": 600
+    },
+    "buckets_hold2u": {
+      "mid": 525,
+      "far": 433,
+      "near": 42
+    },
+    "mean_euclid_km_hold2": 7.329,
+    "mean_euclid_km_hold2u": 9.836
+  },
+  "ha_noi": {
+    "n_hold2": 2000,
+    "n_hold2u": 1000,
+    "dup_within_hold2": 0,
+    "dup_within_hold2u": 0,
+    "self_pairs": 0,
+    "overlap": {
+      "hold2~dev_q": 0,
+      "hold2~hold1_q": 0,
+      "hold2~hold2u_q": 0,
+      "hold2u~dev_q": 0,
+      "hold2u~hold1_q": 0,
+      "hold2u~hold2_q": 0
+    },
+    "buckets_hold2": {
+      "mid": 800,
+      "near": 600,
+      "far": 600
+    },
+    "buckets_hold2u": {
+      "far": 673,
+      "mid": 302,
+      "near": 25
+    },
+    "mean_euclid_km_hold2": 8.26,
+    "mean_euclid_km_hold2u": 13.843
+  },
+  "ha_noi_big": {
+    "n_hold2": 2000,
+    "n_hold2u": 1000,
+    "dup_within_hold2": 0,
+    "dup_within_hold2u": 0,
+    "self_pairs": 0,
+    "overlap": {
+      "hold2~dev_q": 0,
+      "hold2~hold1_q": 0,
+      "hold2~hold2u_q": 0,
+      "hold2u~dev_q": 0,
+      "hold2u~hold1_q": 0,
+      "hold2u~hold2_q": 0
+    },
+    "buckets_hold2": {
+      "mid": 800,
+      "far": 600,
+      "near": 600
+    },
+    "buckets_hold2u": {
+      "far": 843,
+      "mid": 151,
+      "near": 6
+    },
+    "mean_euclid_km_hold2": 10.245,
+    "mean_euclid_km_hold2u": 20.755
+  },
+  "vn_north": {
+    "n_hold2": 2000,
+    "n_hold2u": 1000,
+    "dup_within_hold2": 0,
+    "dup_within_hold2u": 0,
+    "self_pairs": 0,
+    "overlap": {
+      "hold2~dev_q": 0,
+      "hold2~hold1_q": 0,
+      "hold2~hold2u_q": 0,
+      "hold2u~dev_q": 0,
+      "hold2u~hold1_q": 0,
+      "hold2u~hold2_q": 0
+    },
+    "buckets_hold2": {
+      "far": 980,
+      "mid": 824,
+      "near": 196
+    },
+    "buckets_hold2u": {
+      "far": 940,
+      "mid": 57,
+      "near": 3
+    },
+    "mean_euclid_km_hold2": 22.755,
+    "mean_euclid_km_hold2u": 39.099
+  },
+  "hai_phong": {
+    "n_hold2": 2000,
+    "n_hold2u": 1000,
+    "dup_within_hold2": 0,
+    "dup_within_hold2u": 0,
+    "self_pairs": 0,
+    "overlap": {
+      "hold2~dev_q": 0,
+      "hold2~hold2u_q": 0,
+      "hold2u~dev_q": 0,
+      "hold2u~hold2_q": 0
+    },
+    "buckets_hold2": {
+      "mid": 800,
+      "far": 600,
+      "near": 600
+    },
+    "buckets_hold2u": {
+      "far": 717,
+      "mid": 265,
+      "near": 18
+    },
+    "mean_euclid_km_hold2": 8.786,
+    "mean_euclid_km_hold2u": 15.803
+  },
+  "hue": {
+    "n_hold2": 2000,
+    "n_hold2u": 1000,
+    "dup_within_hold2": 0,
+    "dup_within_hold2u": 0,
+    "self_pairs": 0,
+    "overlap": {
+      "hold2~dev_q": 0,
+      "hold2~hold2u_q": 0,
+      "hold2u~dev_q": 0,
+      "hold2u~hold2_q": 0
+    },
+    "buckets_hold2": {
+      "mid": 800,
+      "near": 600,
+      "far": 600
+    },
+    "buckets_hold2u": {
+      "far": 697,
+      "mid": 279,
+      "near": 24
+    },
+    "mean_euclid_km_hold2": 8.903,
+    "mean_euclid_km_hold2u": 16.068
+  },
+  "ho_chi_minh": {
+    "n_hold2": 2000,
+    "n_hold2u": 1000,
+    "dup_within_hold2": 0,
+    "dup_within_hold2u": 0,
+    "self_pairs": 0,
+    "overlap": {
+      "hold2~dev_q": 0,
+      "hold2~hold2u_q": 0,
+      "hold2u~dev_q": 0,
+      "hold2u~hold2_q": 0
+    },
+    "buckets_hold2": {
+      "mid": 800,
+      "near": 600,
+      "far": 600
+    },
+    "buckets_hold2u": {
+      "far": 679,
+      "mid": 302,
+      "near": 19
+    },
+    "mean_euclid_km_hold2": 8.326,
+    "mean_euclid_km_hold2u": 13.902
+  }
+}
