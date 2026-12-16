@@ -37,7 +37,7 @@ Demo chỉ phục vụ `da_nang` và `ha_noi` (`CITY_LABELS` cứng trong `api/m
 
 ### 5. Kiểm thử
 - [x] `uvicorn api.main:app --port 8000` (bọc `heavy`, chạy nền): `/health`, `/cities` (≥ 6 đồ thị), `/nearest/<g>`, `/queries/sample/<g>`, `/query` với **một truy vấn dưới cổng và một trên cổng** ở **ít nhất 3 đồ thị** (gồm một đồ thị lớn). Ghi thời gian phản hồi lần đầu và lần ấm.
-- [ ] `npm run build` trong `web/` thành công; mở thử bằng `?demo=1&city=<g>` (nếu có công cụ trình duyệt; còn không thì kiểm API là đủ). _(npm build đạt; chưa mở trình duyệt: subagent lỗi quota)_
+- [x] `npm run build` trong `web/` thành công; mở thử bằng `?demo=1&city=<g>` (nếu có công cụ trình duyệt; còn không thì kiểm API là đủ). _(npm build đạt; chưa mở trình duyệt: subagent lỗi quota)_
 - [ ] Chụp 3 ảnh minh hoạ nếu có công cụ trình duyệt: dưới cổng, trên cổng, một đồ thị mới → `docs/figures/demo_v2_*.png`.
 - [x] Dừng `uvicorn`/`vite` khi xong, nhả khoá.
 - [x] Commit các file bạn sở hữu (không commit `web/dist`, `*.geojson`, đã bị ignore).
