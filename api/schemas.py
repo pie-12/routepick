@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 
 class QueryRequest(BaseModel):
-    city: str = Field(default="da_nang", examples=["da_nang", "ha_noi"])
+    city: str = Field(default="da_nang", examples=["da_nang", "ha_noi", "ho_chi_minh"])
     source: int = Field(..., description="dense node id (0..n-1) in the processed graph")
     target: int = Field(..., description="dense node id (0..n-1) in the processed graph")
     tau: float | None = Field(
@@ -32,6 +32,13 @@ class ModelChoice(BaseModel):
     applied_algorithm: str | None = None
     gated: bool = False
     decision_us: float | None = None
+    gate_type: str | None = None
+    gate_cost_us: float | None = None
+    model_cost_us: float | None = None
+    t_base_hat_ms: float | None = None
+    theta_ms: float | None = None
+    baseline: str | None = None
+    variant: str | None = None
 
 
 class PointInPath(BaseModel):
@@ -60,6 +67,10 @@ class CityInfo(BaseModel):
     edges: int
     bbox: list[float] = []
     has_model: bool = False
+    gate_type: str | None = None
+    best_fixed: str | None = None
+    variant: str | None = None
+    simplified_map: bool = False
 
 
 class SampleQuery(BaseModel):
@@ -77,3 +88,6 @@ class SampleQuery(BaseModel):
 class BenchmarkSummary(BaseModel):
     status: str
     cities: list[dict] = []
+    primary: str = "v1"
+    v1: list[dict] = []
+    v2: dict | None = None

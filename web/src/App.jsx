@@ -30,6 +30,7 @@ export default function App() {
   const [points, setPoints] = useState({ source: null, target: null })
   const [result, setResult] = useState(null)
   const [summary, setSummary] = useState([])
+  const [summaryMeta, setSummaryMeta] = useState({ primary: 'v1', hasV2: false })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [mapReady, setMapReady] = useState(false)
@@ -155,7 +156,10 @@ export default function App() {
       .catch(() => setCities([]))
     fetch(`${API}/benchmark/summary`)
       .then((r) => r.json())
-      .then((d) => setSummary(Array.isArray(d?.cities) ? d.cities : []))
+      .then((d) => {
+        setSummary(Array.isArray(d?.cities) ? d.cities : [])
+        setSummaryMeta({ primary: d?.primary || 'v1', hasV2: Boolean(d?.v2) })
+      })
       .catch(() => setSummary([]))
   }, [])
 
@@ -291,6 +295,9 @@ export default function App() {
 
   const maxMs = result ? Math.max(...result.results.map((r) => r.runtime_ms)) : 1
   const row = summary.find((c) => c.city === city)
+  const info = cities.find((c) => c.city === city)
+  const gateType = result?.model?.gate_type || info?.gate_type
+  const gateLabel = gateType === 'G2' ? 'G2 · hồi quy T̂ > θ' : gateType === 'G1' ? 'G1 · 10 km' : gateType || '—'
   const applied = result?.model?.applied_algorithm
   const predicted = result?.model?.algorithm
   const km = result?.euclidean_m ? (result.euclidean_m / 1000).toFixed(2) : null
@@ -320,12 +327,14 @@ export default function App() {
 
       <div className="metastrip">
         <div className="meta-item">
-          Đồ thị <b>{row ? row.nodes.toLocaleString('vi-VN') : '—'}</b> đỉnh ·{' '}
-          <b>{row ? row.edges.toLocaleString('vi-VN') : '—'}</b> cạnh
+          Đồ thị <b>{info ? info.nodes.toLocaleString('vi-VN') : '—'}</b> đỉnh ·{' '}
+          <b>{info ? info.edges.toLocaleString('vi-VN') : '—'}</b> cạnh
         </div>
-        <div className="meta-item">Mô hình <b>{row?.best_model ?? '—'}</b></div>
+        <div className="meta-item">Mô hình <b>MLP 64–32 · {info?.variant ?? '—'}</b></div>
+        <div className="meta-item">Baseline (B_dev) <b>{info?.best_fixed ? ALGO_LABEL[info.best_fixed] || info.best_fixed : '—'}</b></div>
+        <div className="meta-item">Cổng <b>{gateLabel}</b></div>
         <div className="meta-item">
-          Net speedup (holdout) <b>{row?.net_speedup ? `${row.net_speedup.toFixed(3)}×` : '—'}</b>
+          Net speedup (holdout v1) <b>{row?.net_speedup ? `${row.net_speedup.toFixed(3)}×` : 'chờ S10'}</b>
         </div>
         <div className="meta-item">
           Tổng thời gian <b>{row?.time_reduction_pct != null ? `${row.time_reduction_pct.toFixed(1)}%` : '—'}</b>
@@ -336,9 +345,9 @@ export default function App() {
         <div className="meta-item">
           Oracle <b>{row?.oracle ? `${row.oracle.toFixed(3)}×` : '—'}</b>
         </div>
-        <div className="meta-item">
-          Cổng <b>{row?.gate_km ? `${row.gate_km} km` : '—'}</b>
-        </div>
+        {!summaryMeta.hasV2 && (
+          <div className="meta-item">Số liệu v2 <b>chờ S10</b></div>
+        )}
       </div>
 
       <main className="layout">
@@ -410,20 +419,20 @@ export default function App() {
                 <span className="section-num">03</span>
                 <h2 className="section-title">Quyết định</h2>
                 <span className="section-note">
-                  {result.model.gated ? 'dưới cổng' : `cổng ${result.model.threshold} km`}
+                  {result.model.gated ? `dưới cổng ${result.model.gate_type}` : `qua cổng ${result.model.gate_type}`}
                 </span>
               </div>
 
               <div className="decision-head">
                 <span className="decision-algo">{ALGO_LABEL[applied] || applied}</span>
                 <span className="confidence">
-                  {result.model.gated ? `${result.model.decision_us} µs` : `${(result.model.confidence * 100).toFixed(1)}%`}
+                  {result.model.gated ? `${result.model.decision_us.toFixed(1)} µs` : `${(result.model.confidence * 100).toFixed(1)}%`}
                 </span>
               </div>
               <p className="decision-verdict">
                 {result.model.gated
-                  ? `Truy vấn dưới ${result.model.threshold} km: dùng thuật toán cố định tốt nhất, không gọi model.`
-                  : `MLP dự đoán ${ALGO_LABEL[predicted] || predicted} · chi phí quyết định ~${result.model.decision_us} µs.`}
+                  ? `Cổng ${result.model.gate_type} dự đoán T̂ = ${result.model.t_base_hat_ms?.toFixed(2)} ms ≤ θ = ${result.model.theta_ms?.toFixed(2)} ms: dùng baseline ${ALGO_LABEL[result.model.baseline] || result.model.baseline}, không gọi model.`
+                  : `Cổng mở (T̂ = ${result.model.t_base_hat_ms?.toFixed(2)} ms > θ = ${result.model.theta_ms?.toFixed(2)} ms). MLP dự đoán ${ALGO_LABEL[predicted] || predicted} · chi phí quyết định ~${result.model.decision_us.toFixed(0)} µs.`}
               </p>
 
               {!result.model.gated && Object.entries(result.model.probabilities).map(([k, v]) => (
@@ -462,7 +471,10 @@ export default function App() {
               <span className="legend-swatch" style={{ background: '#1e3a5f', height: 4 }} /> Tuyến đang hiển thị
             </div>
           </div>
-          <div className="map-caption">© OpenStreetMap contributors · ODbL</div>
+          <div className="map-caption">
+            © OpenStreetMap contributors · ODbL
+            {info?.simplified_map && ' · bản đồ giản lược (bỏ cạnh ngắn để giảm dung lượng; đường tìm được vẫn tính trên đồ thị đầy đủ)'}
+          </div>
         </div>
       </main>
 

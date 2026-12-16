@@ -7,8 +7,15 @@ route geometry, model confidence).
 Run from the repository root:
     uvicorn api.main:app --reload --port 8000
 
-The C++ benchmark binary is reused for the live runs, so the numbers shown in
-the browser come from the same implementation that produced the training data.
+The C++ benchmark binary (v1 exe, `solve` unchanged) is reused for the live
+runs, so the numbers shown in the browser come from the same implementation that
+produced the training data.
+
+v2 serving follows `ml/freeze_v2.json` through `ml/models/<graph>_deploy_v2/
+deploy.json` (written by scripts/deploy_models_v2.py): V2 features
+(`ctx.features` + `pipeline.features_v2.add_v2_columns`), a pure-NumPy G2/G3
+cost gate and the measured decision cost. Cities are discovered from the
+registry `ml.graphs`; graphs and models are loaded lazily.
 """
 from __future__ import annotations
 
@@ -26,8 +33,12 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline"))
 from features import CityContext  # noqa: E402
+from ml.graphs import ALL, GRAPHS  # noqa: E402
+from ml.graphs import path as graph_path  # noqa: E402
+from pipeline.features_v2 import add_v2_columns  # noqa: E402
 
 from .schemas import (  # noqa: E402
     AlgorithmResult,
@@ -41,16 +52,20 @@ from .schemas import (  # noqa: E402
 )
 
 PROCESSED = ROOT / "data" / "processed"
-BENCH_DIR = ROOT / "data" / "benchmarks"
 MODELS = ROOT / "ml" / "models"
+WEB_PUBLIC = ROOT / "web" / "public"
+RESULTS = ROOT / "docs" / "results"
 BENCH_EXE = ROOT / "benchmark" / "build" / "routepick_bench.exe"
 DB_PATH = ROOT / "data" / "routepick.db"
 
-CITY_LABELS = {"da_nang": "Đà Nẵng", "ha_noi": "Hà Nội"}
+DEPLOY_SUFFIX = "_deploy_v2"
+DEFAULT_CITY = "da_nang"
+CACHE_SIZE = 8  # >= number of deployable graphs; large graphs are loaded lazily
 ALGOS = ("dijkstra", "astar", "bidir")
 DEFAULT_TAU = 0.40
+V2_VARIANTS = {"V1", "V1a", "V2"}
 
-app = FastAPI(title="RoutePick API", version="1.0.0",
+app = FastAPI(title="RoutePick API", version="2.0.0",
               description="Query-level algorithm selection for shortest paths on Vietnamese road networks.")
 
 app.add_middleware(
@@ -63,15 +78,47 @@ app.add_middleware(
 
 
 # --------------------------------------------------------------------------
+# city registry (dynamic)
+# --------------------------------------------------------------------------
+def model_dir(city: str) -> Path:
+    return MODELS / f"{city}{DEPLOY_SUFFIX}"
+
+
+def is_deployed(city: str) -> bool:
+    """A graph is served only if its graph files and its v2 deployment exist."""
+    d = model_dir(city)
+    return (
+        city in GRAPHS
+        and not GRAPHS[city].get("excluded")
+        and (PROCESSED / f"{city}_nodes.csv").exists()
+        and (PROCESSED / f"{city}_edges.csv").exists()
+        and (d / "deploy.json").exists()
+        and (d / "model.onnx").exists()
+    )
+
+
+def deployed_cities() -> list[str]:
+    return [g for g in ALL if is_deployed(g)]
+
+
+def require_city(city: str) -> None:
+    if city not in GRAPHS:
+        raise HTTPException(status_code=404, detail=f"unknown city '{city}'")
+    if not is_deployed(city):
+        raise HTTPException(status_code=503, detail=f"city '{city}' is not deployed (graph or v2 model missing)")
+
+
+# --------------------------------------------------------------------------
 # cached resources
 # --------------------------------------------------------------------------
-@lru_cache(maxsize=4)
-def context(city: str) -> CityContext:
-    if city not in CITY_LABELS:
-        raise HTTPException(status_code=404, detail=f"unknown city '{city}'")
-    if not (PROCESSED / f"{city}_nodes.csv").exists():
-        raise HTTPException(status_code=503, detail=f"graph for '{city}' is not built yet")
+@lru_cache(maxsize=CACHE_SIZE)
+def _context(city: str) -> CityContext:
     return CityContext(PROCESSED, city)
+
+
+def context(city: str) -> CityContext:
+    require_city(city)
+    return _context(city)
 
 
 class OnnxSelector:
@@ -99,16 +146,12 @@ class SklearnSelector:
         return np.asarray(self.model.predict_proba(X[self.features].astype(float).fillna(0.0)), dtype=float)
 
 
-@lru_cache(maxsize=4)
-def selector(city: str):
-    model_dir = MODELS / city
-    model_path = model_dir / "model.joblib"
-    if not model_path.exists():
-        raise HTTPException(status_code=503, detail=f"model for '{city}' is not trained yet")
-    feats = json.loads((model_dir / "features.json").read_text(encoding="utf-8"))
-
-    onnx_path = model_dir / "model.onnx"
-    classes_path = model_dir / "classes.json"
+@lru_cache(maxsize=CACHE_SIZE)
+def _selector(city: str):
+    d = model_dir(city)
+    feats = json.loads((d / "features.json").read_text(encoding="utf-8"))
+    onnx_path = d / "model.onnx"
+    classes_path = d / "classes.json"
     if onnx_path.exists() and classes_path.exists():
         try:
             import onnxruntime as ort
@@ -117,24 +160,95 @@ def selector(city: str):
             return OnnxSelector(session, feats, json.loads(classes_path.read_text(encoding="utf-8")))
         except Exception:  # fall back to sklearn if onnxruntime is unavailable
             pass
-
+    model_path = d / "model.joblib"
+    if not model_path.exists():
+        raise HTTPException(status_code=503, detail=f"model for '{city}' is not trained yet")
     return SklearnSelector(joblib.load(model_path), feats)
 
 
-@lru_cache(maxsize=4)
+def selector(city: str):
+    require_city(city)
+    return _selector(city)
+
+
+@lru_cache(maxsize=32)
+def _deploy_config(city: str) -> dict:
+    return json.loads((model_dir(city) / "deploy.json").read_text(encoding="utf-8"))
+
+
 def deploy_config(city: str) -> dict:
-    path = MODELS / city / "deploy.json"
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return {"gate_km": 10.0, "overhead_us": 51.0, "best_fixed": "bidir", "model": "mlp"}
+    require_city(city)
+    return _deploy_config(city)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=32)
+def graphfeat(city: str) -> dict:
+    p = graph_path(city, "graphfeat")
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+@lru_cache(maxsize=32)
 def sample_queries(city: str) -> pd.DataFrame:
-    path = PROCESSED / f"{city}_queries.csv"
+    path = graph_path(city, "dev_q")
     if not path.exists():
         return pd.DataFrame()
     return pd.read_csv(path)
+
+
+def map_meta(city: str) -> dict:
+    p = WEB_PUBLIC / f"{city}.meta.json"
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+# --------------------------------------------------------------------------
+# decision logic
+# --------------------------------------------------------------------------
+def query_features(city: str, ctx: CityContext, cfg: dict, source: int, target: int) -> pd.DataFrame:
+    """Same features as training: v1 extraction, then the V2 transformation."""
+    row = ctx.features([source], [target])
+    if cfg.get("variant") in V2_VARIANTS:
+        row = add_v2_columns(row, graphfeat(city))
+    return row
+
+
+def gate_decision(cfg: dict, row: pd.DataFrame) -> dict:
+    """Should the selector be called? Pure NumPy, formula read from deploy.json.
+
+    G0: always. G1: euclidean >= gate_km. G2: T_hat_base > theta (log-linear).
+    G3: predicted saving > c. Returns the decision and the quantities shown in the UI.
+    """
+    gate = cfg.get("gate") or {"type": "G1", "gate_km": cfg.get("gate_km", 10.0)}
+    gtype = str(gate.get("type", gate.get("gate", "G1")))
+    out = {"type": gtype, "call_model": True, "t_base_hat_ms": None, "theta_ms": None}
+    if gtype == "G0":
+        return out
+    if gtype == "G1":
+        km = float(gate.get("gate_km", cfg.get("gate_km", 10.0)))
+        out["call_model"] = float(row["euclidean_m"].iloc[0]) / 1000.0 >= km
+        out["theta_ms"] = km  # kilometres for G1
+        return out
+    cols = list(gate["columns"])
+    x = row[cols].to_numpy(dtype=np.float64)[0]
+    z = (x - np.asarray(gate["mean"], dtype=np.float64)) / np.asarray(gate["scale"], dtype=np.float64)
+    val = float(np.dot(z, np.asarray(gate["coef"], dtype=np.float64)) + float(gate["intercept"]))
+    rule = gate.get("theta_rule", {})
+    if gtype == "G2":
+        theta = rule.get("theta_ms", rule.get("pooled_theta_ms"))
+        theta = float("inf") if theta is None else float(theta)
+        t_hat = float(np.exp(np.clip(val, -50.0, 50.0)))
+        out.update(t_base_hat_ms=t_hat, theta_ms=None if not np.isfinite(theta) else theta,
+                   call_model=bool(np.isfinite(theta) and t_hat > theta))
+    elif gtype == "G3":
+        c_ms = float(rule.get("c_ms", 0.051))
+        out.update(t_base_hat_ms=val, theta_ms=c_ms, call_model=bool(val > c_ms))
+    else:
+        raise HTTPException(status_code=500, detail=f"unsupported gate type '{gtype}'")
+    return out
 
 
 def log_prediction(city: str, source: int, target: int, pick: str, confidence: float, tau: float,
@@ -177,11 +291,11 @@ def run_solver(city: str, source: int, target: int, repeat: int = 3) -> dict:
 
 @app.on_event("startup")
 def warm_cache() -> None:
-    """Load graphs and models up front so the first demo click is not slow."""
-    for city in CITY_LABELS:
+    """Load only the default graph up front; the others load on first use (RAM)."""
+    if is_deployed(DEFAULT_CITY):
         try:
-            context(city)
-            selector(city)
+            context(DEFAULT_CITY)
+            selector(DEFAULT_CITY)
         except Exception:
             pass
 
@@ -197,20 +311,24 @@ def health() -> dict:
 @app.get("/cities", response_model=list[CityInfo])
 def cities() -> list[CityInfo]:
     out = []
-    for city, label in CITY_LABELS.items():
+    for city in deployed_cities():
         stats_path = PROCESSED / f"{city}_graph.json"
         if not stats_path.exists():
             continue
         stats = json.loads(stats_path.read_text(encoding="utf-8"))
-        ctx = context(city)
+        cfg = _deploy_config(city)
         out.append(
             CityInfo(
                 city=city,
-                label=label,
-                nodes=int(stats.get("nodes", ctx.n_nodes)),
-                edges=int(stats.get("edges_directed", ctx.n_edges)),
+                label=GRAPHS[city]["label"],
+                nodes=int(stats["nodes"]),
+                edges=int(stats["edges_directed"]),
                 bbox=stats.get("bbox_lonlat", []),
-                has_model=(MODELS / city / "model.joblib").exists(),
+                has_model=True,
+                gate_type=cfg.get("gate_type"),
+                best_fixed=cfg.get("best_fixed"),
+                variant=cfg.get("variant"),
+                simplified_map=float(map_meta(city).get("min_edge_m", 0) or 0) > 0,
             )
         )
     return out
@@ -241,11 +359,15 @@ def nearest(city: str, lat: float = Query(...), lon: float = Query(...)) -> Samp
 
 
 @app.get("/queries/sample/{city}", response_model=list[SampleQuery])
-def queries_sample(city: str, n: int = 20, seed: int = 7) -> list[SampleQuery]:
+def queries_sample(city: str, n: int = 20, seed: int = 7, bucket: str | None = None) -> list[SampleQuery]:
     ctx = context(city)
     df = sample_queries(city)
     if df.empty:
         raise HTTPException(status_code=404, detail=f"no queries for '{city}'")
+    if bucket:
+        df = df[df["bucket"] == bucket]
+        if df.empty:
+            raise HTTPException(status_code=404, detail=f"no '{bucket}' queries for '{city}'")
     take = df.sample(n=min(n, len(df)), random_state=seed)
     s_lat, s_lon = ctx.coord(take["source"])
     t_lat, t_lon = ctx.coord(take["target"])
@@ -292,6 +414,7 @@ def query_by_id(city: str, query_id: int) -> SampleQuery:
 def query(req: QueryRequest) -> QueryResponse:
     ctx = context(req.city)
     sel = selector(req.city)
+    cfg = deploy_config(req.city)
     feats = sel.features
     tau = DEFAULT_TAU if req.tau is None else float(req.tau)
 
@@ -304,45 +427,61 @@ def query(req: QueryRequest) -> QueryResponse:
     results = live["results"]
     by_name = {r["algorithm"]: r for r in results}
 
-    # Model decision on exactly the features used in training.
-    row = ctx.features([req.source], [req.target])
+    # Features exactly as in training (v1 extraction + V2 transformation).
+    row = query_features(req.city, ctx, cfg, req.source, req.target)
     missing = [f for f in feats if f not in row.columns]
     if missing:
         raise HTTPException(status_code=500, detail=f"feature mismatch: missing {missing}")
 
-    cfg = deploy_config(req.city)
-    gate_km = float(cfg.get("gate_km", 10.0))
     euclidean_m = float(row["euclidean_m"].iloc[0])
-    gated = euclidean_m / 1000.0 < gate_km
+    gate = gate_decision(cfg, row)
+    gated = not gate["call_model"]
+    gate_cost_us = float(cfg.get("gate_cost_us", 0.0))
+    model_cost_us = float(cfg.get("overhead_us", 108.8347))
+    baseline = cfg.get("best_fixed", "bidir")
 
     if gated:
-        # Frozen policy: below the gate run the best fixed algorithm and do not
-        # pay the 51 us decision cost at all.
+        # Below the gate run B_dev and never pay for the model.
         proba = np.zeros(len(ALGOS))
         classes = list(ALGOS)
-        pick = cfg.get("best_fixed", "bidir")
+        pick = baseline
         confidence = 1.0
-        chosen = pick
-        decision_us = 3.0  # feature extraction only
+        decision_us = gate_cost_us
     else:
         X = row[feats].astype(float).fillna(0.0)
         proba = sel.predict_proba(X)[0]
         classes = list(sel.classes_)
         pick = classes[int(np.argmax(proba))]
         confidence = float(np.max(proba))
-        chosen = pick
-        decision_us = float(cfg.get("overhead_us", 51.0))
+        decision_us = gate_cost_us + model_cost_us
+    chosen = pick
 
-    fallback = False
     chosen_res = by_name.get(chosen) or results[0]
-
     live_best = min(results, key=lambda r: r["runtime_ms"])
     speedup_vs_live_best = float(live_best["runtime_ms"] / chosen_res["runtime_ms"]) if chosen_res["runtime_ms"] else None
 
     log_prediction(
         city=req.city, source=req.source, target=req.target, pick=pick, confidence=confidence, tau=tau,
-        fallback=fallback, applied=chosen, live_best=live_best["algorithm"],
+        fallback=False, applied=chosen, live_best=live_best["algorithm"],
         live_best_ms=float(live_best["runtime_ms"]), applied_ms=float(chosen_res["runtime_ms"]),
+    )
+
+    gtype = gate["type"]
+    km = euclidean_m / 1000.0
+    if gtype in ("G2", "G3"):
+        what = (f"T̂_base = {gate['t_base_hat_ms']:.2f} ms" if gtype == "G2"
+                else f"tiết kiệm dự đoán = {gate['t_base_hat_ms']:.3f} ms")
+        thr = (f"ngưỡng θ = {gate['theta_ms']:.2f} ms" if gtype == "G2"
+               else f"ngưỡng c = {gate['theta_ms']:.3f} ms")
+        head = f"Cổng {gtype} ({gate_cost_us:.1f} µs): {what} {'≤' if gated else '>'} {thr}"
+    else:
+        head = f"Cổng {gtype}: truy vấn {km:.2f} km"
+    note = (
+        f"{head}: không gọi model, dùng thuật toán cố định tốt nhất trên dev ({chosen}); "
+        f"chi phí quyết định ~{decision_us:.1f} µs."
+        if gated
+        else f"{head}: gọi model ({pick}, {confidence:.2f}); chi phí quyết định ~{decision_us:.0f} µs "
+             f"(cổng {gate_cost_us:.1f} + model và đặc trưng {model_cost_us:.0f})."
     )
 
     return QueryResponse(
@@ -350,7 +489,7 @@ def query(req: QueryRequest) -> QueryResponse:
         city=req.city,
         source=req.source,
         target=req.target,
-        euclidean_m=float(row["euclidean_m"].iloc[0]),
+        euclidean_m=euclidean_m,
         results=[
             AlgorithmResult(
                 name=r["algorithm"],
@@ -366,21 +505,22 @@ def query(req: QueryRequest) -> QueryResponse:
             algorithm=pick,
             confidence=confidence,
             probabilities={c: float(p) for c, p in zip(classes, proba)},
-            threshold=gate_km,
+            threshold=gate["theta_ms"],
             fallback=False,
             applied_algorithm=chosen,
             gated=gated,
             decision_us=decision_us,
+            gate_type=gtype,
+            gate_cost_us=gate_cost_us,
+            model_cost_us=model_cost_us,
+            t_base_hat_ms=gate["t_base_hat_ms"],
+            theta_ms=gate["theta_ms"],
+            baseline=baseline,
+            variant=cfg.get("variant"),
         ),
         path=[PointInPath(lat=p["lat"], lon=p["lon"], node=int(p["node"])) for p in chosen_res.get("path", [])],
         speedup_vs_live_best=speedup_vs_live_best,
-        note=(
-            f"Truy vấn {euclidean_m/1000:.2f} km < cổng {gate_km:.0f} km: không gọi model, "
-            f"dùng thuật toán cố định tốt nhất ({chosen}), chi phí quyết định ~3 µs."
-            if gated
-            else f"Truy vấn {euclidean_m/1000:.2f} km ≥ cổng {gate_km:.0f} km: gọi model "
-                 f"({pick}, {confidence:.2f}), chi phí quyết định ~{decision_us:.0f} µs."
-        ),
+        note=note,
     )
 
 
@@ -402,27 +542,24 @@ def history(limit: int = 20) -> list[dict]:
         return []
 
 
-@app.get("/benchmark/summary", response_model=BenchmarkSummary)
-def benchmark_summary() -> BenchmarkSummary:
-    """Holdout numbers of the frozen pipeline (single source: docs/results)."""
-    holdout_path = ROOT / "docs" / "results" / "holdout_results.json"
-    rows_by_name = {}
+def _v1_rows() -> list[dict]:
+    """Frozen v1 holdout numbers (read as they are; nothing recomputed here)."""
+    holdout_path = RESULTS / "holdout_results.json"
+    rows_by_name: dict = {}
     if holdout_path.exists():
         payload = json.loads(holdout_path.read_text(encoding="utf-8"))
         rows_by_name = {r["dataset"]: r for r in payload.get("rows", [])}
-
-    name_map = {"da_nang": "Da Nang", "ha_noi": "Ha Noi"}
     out = []
-    for city, label in CITY_LABELS.items():
+    for city in deployed_cities():
         stats_path = PROCESSED / f"{city}_graph.json"
-        if not stats_path.exists():
+        r = rows_by_name.get(GRAPHS[city]["label"])
+        if r is None or not stats_path.exists():
             continue
         stats = json.loads(stats_path.read_text(encoding="utf-8"))
-        r = rows_by_name.get(name_map[city], {})
         g = r.get("gated", {})
         out.append({
             "city": city,
-            "label": label,
+            "label": GRAPHS[city]["label"],
             "nodes": stats.get("nodes"),
             "edges": stats.get("edges_directed"),
             "best_model": "MLP + cổng 10 km",
@@ -435,6 +572,23 @@ def benchmark_summary() -> BenchmarkSummary:
             "p95_delta_pct": g.get("p95_delta_pct"),
             "oracle": r.get("oracle"),
             "baseline": r.get("baseline"),
-            "source": "holdout 2,000 queries",
+            "source": "v1: holdout 2,000 queries",
+            "version": "v1",
         })
-    return BenchmarkSummary(status="ok", cities=out)
+    return out
+
+
+@app.get("/benchmark/summary", response_model=BenchmarkSummary)
+def benchmark_summary() -> BenchmarkSummary:
+    """Both result sources, labelled. v2 (docs/results/RESULTS_FINAL_V2.json) is
+    passed through untouched once S10 has produced it; v1 is the fallback."""
+    v1 = _v1_rows()
+    v2_path = RESULTS / "RESULTS_FINAL_V2.json"
+    v2 = None
+    if v2_path.exists():
+        try:
+            v2 = {"version": "v2", "source": "docs/results/RESULTS_FINAL_V2.json",
+                  "data": json.loads(v2_path.read_text(encoding="utf-8"))}
+        except (OSError, ValueError):
+            v2 = None
+    return BenchmarkSummary(status="ok", cities=v1, primary="v2" if v2 else "v1", v1=v1, v2=v2)

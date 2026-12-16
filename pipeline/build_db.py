@@ -7,18 +7,29 @@ the `prediction` table, which is what makes the demo auditable.
 Usage:
     python pipeline/build_db.py --graph-dir data/processed --bench-dir data/benchmarks \
         --db data/routepick.db
+    python pipeline/build_db.py --cities da_nang,ha_noi,ha_noi_big,vn_north,hue,hai_phong,ho_chi_minh
+
+`--cities` defaults to the original pair (behaviour unchanged). Graphs outside the
+default pair read their dev queries/runs/features through the registry
+`ml.graphs`. NB: the schema step drops graph/query/run/feature tables, so list
+every city you want in the database in one invocation.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sqlite3
+import sys
 from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from ml.graphs import GRAPHS, path as registry_path  # noqa: E402
+
 ALGOS = ("dijkstra", "astar", "bidir")
 CITIES = ("da_nang", "ha_noi")
+DEFAULT_CITIES = ",".join(CITIES)
 
 
 def parse_args() -> argparse.Namespace:
@@ -26,7 +37,19 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--graph-dir", default="data/processed")
     p.add_argument("--bench-dir", default="data/benchmarks")
     p.add_argument("--db", default="data/routepick.db")
+    p.add_argument("--cities", default=DEFAULT_CITIES, help="comma-separated registry slugs")
     return p.parse_args()
+
+
+def artefact_paths(city: str, graph_dir: Path, bench_dir: Path) -> tuple[Path, Path, Path, Path]:
+    """(graph json, queries, features, runs). Default pair keeps its original files."""
+    if city in CITIES:
+        return (graph_dir / f"{city}_graph.json", graph_dir / f"{city}_queries.csv",
+                graph_dir / f"{city}_features.csv", bench_dir / f"{city}_runs.csv")
+    if city not in GRAPHS:
+        raise SystemExit(f"unknown city '{city}'; see python -m ml.graphs")
+    return (registry_path(city, "graph_json"), registry_path(city, "dev_q"),
+            registry_path(city, "dev_feat"), registry_path(city, "dev_runs"))
 
 
 SCHEMA = """
@@ -82,11 +105,8 @@ def main() -> None:
     con = sqlite3.connect(db_path)
     con.executescript(SCHEMA)
 
-    for city in CITIES:
-        stats_path = graph_dir / f"{city}_graph.json"
-        queries_path = graph_dir / f"{city}_queries.csv"
-        features_path = graph_dir / f"{city}_features.csv"
-        runs_path = bench_dir / f"{city}_runs.csv"
+    for city in [c.strip() for c in args.cities.split(",") if c.strip()]:
+        stats_path, queries_path, features_path, runs_path = artefact_paths(city, graph_dir, bench_dir)
         if not all(p.exists() for p in (stats_path, queries_path, runs_path)):
             print(f"skip {city}: missing artefacts")
             continue
