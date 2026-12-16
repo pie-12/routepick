@@ -1,0 +1,356 @@
+[
+  {
+    "id": "n_graphs_surveyed",
+    "value": 9,
+    "text": "9",
+    "source": "ml/graphs.py:GRAPHS"
+  },
+  {
+    "id": "n_graphs_active_all",
+    "value": 7,
+    "text": "7",
+    "source": "ml/freeze_v2.json:graphs"
+  },
+  {
+    "id": "n_graphs_excluded_small",
+    "value": 2,
+    "text": "2",
+    "source": "docs/results/new_graphs_summary.md:section_1"
+  },
+  {
+    "id": "min_nodes_screening_rule",
+    "value": 25000,
+    "text": "25.000",
+    "source": "docs/PIPELINE_FREEZE_V2.md:section_1.1"
+  },
+  {
+    "id": "can_tho_nodes",
+    "value": 17204,
+    "text": "17.204",
+    "source": "data/processed/can_tho_graph.json:nodes"
+  },
+  {
+    "id": "can_tho_edges",
+    "value": 42870,
+    "text": "42.870",
+    "source": "data/processed/can_tho_graph.json:edges_directed"
+  },
+  {
+    "id": "can_tho_avg_out_degree",
+    "value": 2.492,
+    "text": "2,492",
+    "source": "data/processed/can_tho_graph.json:avg_out_degree"
+  },
+  {
+    "id": "nha_trang_nodes",
+    "value": 18505,
+    "text": "18.505",
+    "source": "data/processed/nha_trang_graph.json:nodes"
+  },
+  {
+    "id": "nha_trang_edges",
+    "value": 44103,
+    "text": "44.103",
+    "source": "data/processed/nha_trang_graph.json:edges_directed"
+  },
+  {
+    "id": "nha_trang_avg_out_degree",
+    "value": 2.383,
+    "text": "2,383",
+    "source": "data/processed/nha_trang_graph.json:avg_out_degree"
+  },
+  {
+    "id": "da_nang_nodes",
+    "value": 24576,
+    "text": "24.576",
+    "source": "data/processed/da_nang_graph.json:nodes"
+  },
+  {
+    "id": "da_nang_edges",
+    "value": 64210,
+    "text": "64.210",
+    "source": "data/processed/da_nang_graph.json:edges_directed"
+  },
+  {
+    "id": "da_nang_avg_out_degree",
+    "value": 2.613,
+    "text": "2,613",
+    "source": "data/processed/da_nang_graph.json:avg_out_degree"
+  },
+  {
+    "id": "hue_nodes",
+    "value": 26075,
+    "text": "26.075",
+    "source": "data/processed/hue_graph.json:nodes"
+  },
+  {
+    "id": "hue_edges",
+    "value": 65495,
+    "text": "65.495",
+    "source": "data/processed/hue_graph.json:edges_directed"
+  },
+  {
+    "id": "hue_avg_out_degree",
+    "value": 2.512,
+    "text": "2,512",
+    "source": "data/processed/hue_graph.json:avg_out_degree"
+  },
+  {
+    "id": "hai_phong_nodes",
+    "value": 30513,
+    "text": "30.513",
+    "source": "data/processed/hai_phong_graph.json:nodes"
+  },
+  {
+    "id": "hai_phong_edges",
+    "value": 70777,
+    "text": "70.777",
+    "source": "data/processed/hai_phong_graph.json:edges_directed"
+  },
+  {
+    "id": "hai_phong_avg_out_degree",
+    "value": 2.32,
+    "text": "2,320",
+    "source": "data/processed/hai_phong_graph.json:avg_out_degree"
+  },
+  {
+    "id": "ha_noi_nodes",
+    "value": 50909,
+    "text": "50.909",
+    "source": "data/processed/ha_noi_graph.json:nodes"
+  },
+  {
+    "id": "ha_noi_edges",
+    "value": 124787,
+    "text": "124.787",
+    "source": "data/processed/ha_noi_graph.json:edges_directed"
+  },
+  {
+    "id": "ha_noi_avg_out_degree",
+    "value": 2.451,
+    "text": "2,451",
+    "source": "data/processed/ha_noi_graph.json:avg_out_degree"
+  },
+  {
+    "id": "ho_chi_minh_nodes",
+    "value": 82451,
+    "text": "82.451",
+    "source": "data/processed/ho_chi_minh_graph.json:nodes"
+  },
+  {
+    "id": "ho_chi_minh_edges",
+    "value": 189995,
+    "text": "189.995",
+    "source": "data/processed/ho_chi_minh_graph.json:edges_directed"
+  },
+  {
+    "id": "ho_chi_minh_avg_out_degree",
+    "value": 2.304,
+    "text": "2,304",
+    "source": "data/processed/ho_chi_minh_graph.json:avg_out_degree"
+  },
+  {
+    "id": "ha_noi_big_nodes",
+    "value": 116073,
+    "text": "116.073",
+    "source": "data/processed/ha_noi_big_graph.json:nodes"
+  },
+  {
+    "id": "ha_noi_big_edges",
+    "value": 288443,
+    "text": "288.443",
+    "source": "data/processed/ha_noi_big_graph.json:edges_directed"
+  },
+  {
+    "id": "ha_noi_big_avg_out_degree",
+    "value": 2.485,
+    "text": "2,485",
+    "source": "data/processed/ha_noi_big_graph.json:avg_out_degree"
+  },
+  {
+    "id": "vn_north_nodes",
+    "value": 297114,
+    "text": "297.114",
+    "source": "data/processed/vn_north_graph.json:nodes"
+  },
+  {
+    "id": "vn_north_edges",
+    "value": 733879,
+    "text": "733.879",
+    "source": "data/processed/vn_north_graph.json:edges_directed"
+  },
+  {
+    "id": "vn_north_avg_out_degree",
+    "value": 2.47,
+    "text": "2,470",
+    "source": "data/processed/vn_north_graph.json:avg_out_degree"
+  },
+  {
+    "id": "queries_dev_size",
+    "value": 3000,
+    "text": "3.000",
+    "source": "docs/PIPELINE_FREEZE_V2.md:section_1.2"
+  },
+  {
+    "id": "queries_hold1_size",
+    "value": 2000,
+    "text": "2.000",
+    "source": "docs/PIPELINE_FREEZE_V2.md:section_1.2"
+  },
+  {
+    "id": "queries_hold2_size",
+    "value": 2000,
+    "text": "2.000",
+    "source": "docs/PIPELINE_FREEZE_V2.md:section_1.2"
+  },
+  {
+    "id": "queries_hold2u_size",
+    "value": 1000,
+    "text": "1.000",
+    "source": "docs/PIPELINE_FREEZE_V2.md:section_1.2"
+  },
+  {
+    "id": "seed_dev",
+    "value": 42,
+    "text": "42",
+    "source": "ml/freeze_v2.json:seeds.dev"
+  },
+  {
+    "id": "seed_hold1",
+    "value": 2027,
+    "text": "2027",
+    "source": "ml/freeze_v2.json:seeds.hold1"
+  },
+  {
+    "id": "seed_hold2",
+    "value": 3031,
+    "text": "3031",
+    "source": "ml/freeze_v2.json:seeds.hold2"
+  },
+  {
+    "id": "seed_hold2u",
+    "value": 3032,
+    "text": "3032",
+    "source": "ml/freeze_v2.json:seeds.hold2u"
+  },
+  {
+    "id": "canary_query_count",
+    "value": 200,
+    "text": "200",
+    "source": "scripts/bench_canary.py:ensure_canary_queries"
+  },
+  {
+    "id": "canary_intra_drift_limit_pct",
+    "value": 10.0,
+    "text": "10%",
+    "source": "scripts/bench_canary.py:INTRA_DRIFT_LIMIT"
+  },
+  {
+    "id": "canary_baseline_warn_limit_pct",
+    "value": 15.0,
+    "text": "15%",
+    "source": "scripts/bench_canary.py:BASELINE_WARN_LIMIT"
+  },
+  {
+    "id": "variant_v0_dim",
+    "value": 38,
+    "text": "38",
+    "source": "pipeline/features_v2.py:V0_COLUMNS"
+  },
+  {
+    "id": "variant_v1_dim",
+    "value": 18,
+    "text": "18",
+    "source": "pipeline/features_v2.py:V1_COLUMNS"
+  },
+  {
+    "id": "variant_v1a_dim",
+    "value": 19,
+    "text": "19",
+    "source": "pipeline/features_v2.py:V1A_COLUMNS"
+  },
+  {
+    "id": "variant_v2_dim",
+    "value": 23,
+    "text": "23",
+    "source": "ml/freeze_v2.json:columns"
+  },
+  {
+    "id": "gate_g2_dim",
+    "value": 7,
+    "text": "7",
+    "source": "ml/freeze_v2.json:gate.columns"
+  },
+  {
+    "id": "gate_g2_theta_ms",
+    "value": 1.577884,
+    "text": "1,5779",
+    "source": "ml/freeze_v2.json:gate.theta_rule.pooled_theta_ms"
+  },
+  {
+    "id": "overhead_v1_us",
+    "value": 51.0,
+    "text": "51",
+    "source": "docs/PIPELINE_FREEZE.md:Chi_phi_quyet_dinh"
+  },
+  {
+    "id": "overhead_v2_onnx_single_row_us",
+    "value": 42.7827,
+    "text": "42,7827",
+    "source": "docs/results/overhead_v2.json:onnx.single_row_median_us"
+  },
+  {
+    "id": "overhead_v2_features_300_us",
+    "value": 66.052,
+    "text": "66,0520",
+    "source": "docs/results/overhead_v2.json:features.total_features_median_us_per_query"
+  },
+  {
+    "id": "overhead_v2_model_and_features_us",
+    "value": 108.8347,
+    "text": "108,8347",
+    "source": "ml/freeze_v2.json:overhead_us.model_and_features"
+  },
+  {
+    "id": "overhead_v2_gate_g2_us",
+    "value": 3.095,
+    "text": "3,095",
+    "source": "ml/freeze_v2.json:overhead_us.gate"
+  },
+  {
+    "id": "overhead_s07_gate_g3_us",
+    "value": 2.288,
+    "text": "2,288",
+    "source": "docs/results/decision_gate.md:Chi_phi_cong"
+  },
+  {
+    "id": "pytest_test_files_count",
+    "value": 8,
+    "text": "8",
+    "source": "tests/"
+  },
+  {
+    "id": "alt_tpeak_vmax_kmh",
+    "value": 76.5,
+    "text": "76,5",
+    "source": "docs/results/time_weights_setup.md:section_1"
+  },
+  {
+    "id": "alt_tinc_vmax_kmh",
+    "value": 90.0,
+    "text": "90,0",
+    "source": "docs/results/time_weights_setup.md:section_1"
+  },
+  {
+    "id": "alt_tinc_radius_m",
+    "value": 1500,
+    "text": "1.500",
+    "source": "docs/results/time_weights_setup.md:header"
+  },
+  {
+    "id": "alt_tinc_zones_count",
+    "value": 5,
+    "text": "5",
+    "source": "docs/results/time_weights_setup.md:header"
+  }
+]
