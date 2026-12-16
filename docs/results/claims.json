@@ -1,0 +1,458 @@
+[
+  {
+    "id": "net_v1_da_nang_hold1",
+    "value": 0.991,
+    "text": "0,991",
+    "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[0].reproduced_net"
+  },
+  {
+    "id": "net_v1_ha_noi_hold1",
+    "value": 1.005,
+    "text": "1,005",
+    "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[1].reproduced_net"
+  },
+  {
+    "id": "net_v1_ha_noi_big_hold1",
+    "value": 1.089,
+    "text": "1,089",
+    "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[2].reproduced_net"
+  },
+  {
+    "id": "net_v1_vn_north_hold1",
+    "value": 1.066,
+    "text": "1,066",
+    "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[3].reproduced_net"
+  },
+  {
+    "id": "net_v1_ha_noi_big_vs_bhold1",
+    "value": 1.048,
+    "text": "1,048",
+    "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[2].gated_vs_B_hold1.net"
+  },
+  {
+    "id": "overhead_v2_model_features_us",
+    "value": 108.8347,
+    "text": "108,8347",
+    "source": "RESULTS_FINAL_V2.json:frozen_config_summary.model_and_features_us"
+  },
+  {
+    "id": "overhead_v2_gate_g2_us",
+    "value": 3.095,
+    "text": "3,095",
+    "source": "RESULTS_FINAL_V2.json:frozen_config_summary.gate_cost_us"
+  },
+  {
+    "id": "gate_g2_theta_ms",
+    "value": 1.5779,
+    "text": "1,5779",
+    "source": "RESULTS_FINAL_V2.json:frozen_config_summary.theta_ms"
+  },
+  {
+    "id": "net_da_nang_hold2",
+    "value": 0.997,
+    "text": "0,997",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[0].headline.net"
+  },
+  {
+    "id": "net_ha_noi_hold2",
+    "value": 0.994,
+    "text": "0,994",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[1].headline.net"
+  },
+  {
+    "id": "net_ha_noi_big_hold2",
+    "value": 1.04,
+    "text": "1,040",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[2].headline.net"
+  },
+  {
+    "id": "net_ha_noi_big_hold2_bdev",
+    "value": 1.117,
+    "text": "1,117",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[2].vs_B_dev.net"
+  },
+  {
+    "id": "net_vn_north_hold2",
+    "value": 1.028,
+    "text": "1,028",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[3].headline.net"
+  },
+  {
+    "id": "net_hai_phong_hold2",
+    "value": 0.979,
+    "text": "0,979",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[4].headline.net"
+  },
+  {
+    "id": "net_hue_hold2",
+    "value": 0.983,
+    "text": "0,983",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[5].headline.net"
+  },
+  {
+    "id": "net_ho_chi_minh_hold2",
+    "value": 1.041,
+    "text": "1,041",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[6].headline.net"
+  },
+  {
+    "id": "mean_net_within_hold2",
+    "value": 1.009,
+    "text": "1,009",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.summary_hold2.mean_headline_net"
+  },
+  {
+    "id": "mean_net_within_bdev_hold2",
+    "value": 1.02,
+    "text": "1,020",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.summary_hold2.mean_b_dev_net"
+  },
+  {
+    "id": "net_da_nang_hold2u",
+    "value": 0.994,
+    "text": "0,994",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[0].headline.net"
+  },
+  {
+    "id": "net_ha_noi_hold2u",
+    "value": 0.99,
+    "text": "0,990",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[1].headline.net"
+  },
+  {
+    "id": "net_ha_noi_big_hold2u",
+    "value": 1.07,
+    "text": "1,070",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[2].headline.net"
+  },
+  {
+    "id": "net_vn_north_hold2u",
+    "value": 1.051,
+    "text": "1,051",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[3].headline.net"
+  },
+  {
+    "id": "net_hai_phong_hold2u",
+    "value": 0.982,
+    "text": "0,982",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[4].headline.net"
+  },
+  {
+    "id": "net_hue_hold2u",
+    "value": 0.982,
+    "text": "0,982",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[5].headline.net"
+  },
+  {
+    "id": "net_ho_chi_minh_hold2u",
+    "value": 1.046,
+    "text": "1,046",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[6].headline.net"
+  },
+  {
+    "id": "mean_net_within_hold2u",
+    "value": 1.016,
+    "text": "1,016",
+    "source": "RESULTS_FINAL_V2.json:section2_within_graph.summary_hold2u.mean_headline_net"
+  },
+  {
+    "id": "mean_net_logo_z0_hold2",
+    "value": 0.994,
+    "text": "0,994",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Z0.mean_headline_net"
+  },
+  {
+    "id": "mean_net_logo_f100_hold2",
+    "value": 1.003,
+    "text": "1,003",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.F100.mean_headline_net"
+  },
+  {
+    "id": "diff_logo_f100_vs_within_hold2",
+    "value": -0.006,
+    "text": "-0,006",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.F100.mean_diff_vs_within_headline"
+  },
+  {
+    "id": "mean_net_logo_fplus300_hold2",
+    "value": 1.008,
+    "text": "1,008",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Fplus_300.mean_headline_net"
+  },
+  {
+    "id": "diff_logo_fplus300_vs_within_hold2",
+    "value": -0.001,
+    "text": "-0,001",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Fplus_300.mean_diff_vs_within_headline"
+  },
+  {
+    "id": "mean_net_logo_fplus1000_hold2",
+    "value": 1.006,
+    "text": "1,006",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Fplus_1000.mean_headline_net"
+  },
+  {
+    "id": "mean_net_logo_fplus3000_hold2",
+    "value": 1.008,
+    "text": "1,008",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Fplus_3000.mean_headline_net"
+  },
+  {
+    "id": "mean_net_logo_f100_hold2u",
+    "value": 1.012,
+    "text": "1,012",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2u.F100.mean_headline_net"
+  },
+  {
+    "id": "mean_net_logo_fplus300_hold2u",
+    "value": 1.016,
+    "text": "1,016",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2u.Fplus_300.mean_headline_net"
+  },
+  {
+    "id": "net_f100_ha_noi_big_hold2",
+    "value": 1.054,
+    "text": "1,054",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.hold2[2].modes.F100.headline.net"
+  },
+  {
+    "id": "net_f100_vn_north_hold2",
+    "value": 1.013,
+    "text": "1,013",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.hold2[3].modes.F100.headline.net"
+  },
+  {
+    "id": "net_f100_ho_chi_minh_hold2",
+    "value": 1.031,
+    "text": "1,031",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.hold2[6].modes.F100.headline.net"
+  },
+  {
+    "id": "v1_single_source_transfer_min",
+    "value": 0.82,
+    "text": "0,820",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.v1_single_source_reference.min_net"
+  },
+  {
+    "id": "v1_single_source_transfer_max",
+    "value": 0.962,
+    "text": "0,962",
+    "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.v1_single_source_reference.max_net"
+  },
+  {
+    "id": "p_star_ha_noi_big_pct",
+    "value": 0.0,
+    "text": "0,0%",
+    "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[2].reweight_headline.p_star_pct"
+  },
+  {
+    "id": "p_star_vn_north_pct",
+    "value": 0.0,
+    "text": "0,0%",
+    "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[3].reweight_headline.p_star_pct"
+  },
+  {
+    "id": "p_star_ho_chi_minh_pct",
+    "value": 0.0,
+    "text": "0,0%",
+    "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[6].reweight_headline.p_star_pct"
+  },
+  {
+    "id": "far_share_hold2u_da_nang_pct",
+    "value": 43.3,
+    "text": "43,3%",
+    "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[0].hold2u_natural.far_share_pct"
+  },
+  {
+    "id": "far_share_hold2u_ha_noi_big_pct",
+    "value": 84.3,
+    "text": "84,3%",
+    "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[2].hold2u_natural.far_share_pct"
+  },
+  {
+    "id": "far_share_hold2u_vn_north_pct",
+    "value": 94.0,
+    "text": "94,0%",
+    "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[3].hold2u_natural.far_share_pct"
+  },
+  {
+    "id": "far_share_hold2u_ho_chi_minh_pct",
+    "value": 67.9,
+    "text": "67,9%",
+    "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[6].hold2u_natural.far_share_pct"
+  },
+  {
+    "id": "gate_within_g0_mean_net_hold2",
+    "value": 0.9441,
+    "text": "0,9441",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G0.mean_headline_net"
+  },
+  {
+    "id": "gate_within_g1_mean_net_hold2",
+    "value": 0.9947,
+    "text": "0,9947",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G1.mean_headline_net"
+  },
+  {
+    "id": "gate_within_g2_mean_net_hold2",
+    "value": 1.0089,
+    "text": "1,0089",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G2.mean_headline_net"
+  },
+  {
+    "id": "gate_within_g2_minus_g1_hold2",
+    "value": 0.0142,
+    "text": "+0,0142",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G2_vs_G1.macro_headline_diff"
+  },
+  {
+    "id": "gate_within_g2_mean_coverage_pct",
+    "value": 26.8,
+    "text": "26,8%",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G2.mean_coverage_pct"
+  },
+  {
+    "id": "gate_within_g2_mean_cost_us",
+    "value": 32.24,
+    "text": "32,24",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G2.mean_subtracted_cost_us"
+  },
+  {
+    "id": "gate_logo_f100_g1_mean_net_hold2",
+    "value": 0.9771,
+    "text": "0,9771",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.logo_f100_hold2.summary.G1.mean_headline_net"
+  },
+  {
+    "id": "gate_logo_f100_g2_mean_net_hold2",
+    "value": 1.0028,
+    "text": "1,0028",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.logo_f100_hold2.summary.G2.mean_headline_net"
+  },
+  {
+    "id": "gate_logo_f100_g2_minus_g1_hold2",
+    "value": 0.0258,
+    "text": "+0,0258",
+    "source": "RESULTS_FINAL_V2.json:section5_gates.logo_f100_hold2.summary.G2_vs_G1.macro_headline_diff"
+  },
+  {
+    "id": "breakeven_p1_mae_n300_len7",
+    "value": 0.032,
+    "text": "0,0320",
+    "source": "RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.P1_vs_within_hold2.mae"
+  },
+  {
+    "id": "breakeven_p2_mae_n300_len7",
+    "value": 0.02,
+    "text": "0,0200",
+    "source": "RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.P2_vs_pooled_hold2.mae"
+  },
+  {
+    "id": "breakeven_p1_mae_n300_p3_13",
+    "value": 0.0295,
+    "text": "0,0295",
+    "source": "RESULTS_FINAL_V2.json:section6_breakeven.portfolio_3_combined_13.aggregate_all.300.P1_vs_within_hold2.mae"
+  },
+  {
+    "id": "breakeven_p2_mae_n300_p3_13",
+    "value": 0.0208,
+    "text": "0,0208",
+    "source": "RESULTS_FINAL_V2.json:section6_breakeven.portfolio_3_combined_13.aggregate_all.300.P2_vs_pooled_hold2.mae"
+  },
+  {
+    "id": "alt_stale_astar_da_nang_tpeak",
+    "value": 1.95,
+    "text": "1,95",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[0].alt_speedup_ratios.stale_over_astar_speedup_total"
+  },
+  {
+    "id": "alt_fresh_astar_da_nang_tpeak",
+    "value": 5.33,
+    "text": "5,33",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[0].alt_speedup_ratios.fresh_over_astar_speedup_total"
+  },
+  {
+    "id": "alt_stale_astar_ha_noi_tpeak",
+    "value": 1.78,
+    "text": "1,78",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[2].alt_speedup_ratios.stale_over_astar_speedup_total"
+  },
+  {
+    "id": "alt_fresh_astar_ha_noi_tpeak",
+    "value": 7.69,
+    "text": "7,69",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[2].alt_speedup_ratios.fresh_over_astar_speedup_total"
+  },
+  {
+    "id": "alt_stale_astar_ha_noi_tinc",
+    "value": 5.55,
+    "text": "5,55",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[3].alt_speedup_ratios.stale_over_astar_speedup_total"
+  },
+  {
+    "id": "alt_stale_astar_ha_noi_big_tpeak",
+    "value": 1.51,
+    "text": "1,51",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[4].alt_speedup_ratios.stale_over_astar_speedup_total"
+  },
+  {
+    "id": "alt_fresh_astar_ha_noi_big_tpeak",
+    "value": 6.4,
+    "text": "6,40",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[4].alt_speedup_ratios.fresh_over_astar_speedup_total"
+  },
+  {
+    "id": "alt_stale_astar_ha_noi_big_tinc",
+    "value": 4.36,
+    "text": "4,36",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[5].alt_speedup_ratios.stale_over_astar_speedup_total"
+  },
+  {
+    "id": "alt_p5_net_g2_da_nang_tpeak",
+    "value": 0.989,
+    "text": "0,989",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[0].portfolio_5.selector_G2_frozen.headline.net"
+  },
+  {
+    "id": "alt_p5_net_g2_ha_noi_big_tinc",
+    "value": 0.942,
+    "text": "0,942",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[5].portfolio_5.selector_G2_frozen.headline.net"
+  },
+  {
+    "id": "alt_p5_n_gt_1_hold2",
+    "value": 0,
+    "text": "0",
+    "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.n_p5_selector_G2_net_gt_1"
+  },
+  {
+    "id": "drift_ha_noi_big_bidir_pct",
+    "value": -31.4,
+    "text": "-31,4%",
+    "source": "RESULTS_FINAL_V2.json:section8_session_drift.drift_rows[2].algorithms.bidir.drift_pct"
+  },
+  {
+    "id": "drift_ha_noi_big_label_flip_pct",
+    "value": 30.8,
+    "text": "30,8%",
+    "source": "RESULTS_FINAL_V2.json:section8_session_drift.drift_rows[2].label_flip_pct_on_500"
+  },
+  {
+    "id": "breakeven_p1_acc_n300_len7_pct",
+    "value": 100.0,
+    "text": "100,0%",
+    "source": "RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.P1_vs_within_hold2.decision_accuracy"
+  },
+  {
+    "id": "breakeven_p2_acc_n300_len7_pct",
+    "value": 92.9,
+    "text": "92,9%",
+    "source": "RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.P2_vs_pooled_hold2.decision_accuracy"
+  },
+  {
+    "id": "breakeven_p2_acc_n300_p3_13_pct",
+    "value": 94.9,
+    "text": "94,9%",
+    "source": "RESULTS_FINAL_V2.json:section6_breakeven.portfolio_3_combined_13.aggregate_all.300.P2_vs_pooled_hold2.decision_accuracy"
+  }
+]
