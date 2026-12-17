@@ -29,8 +29,7 @@ export default function App() {
   const [pick, setPick] = useState('source')
   const [points, setPoints] = useState({ source: null, target: null })
   const [result, setResult] = useState(null)
-  const [summary, setSummary] = useState([])
-  const [summaryMeta, setSummaryMeta] = useState({ primary: 'v1', hasV2: false })
+  const [summary, setSummary] = useState({ hold2: [], v1: [] })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [mapReady, setMapReady] = useState(false)
@@ -157,10 +156,14 @@ export default function App() {
     fetch(`${API}/benchmark/summary`)
       .then((r) => r.json())
       .then((d) => {
-        setSummary(Array.isArray(d?.cities) ? d.cities : [])
-        setSummaryMeta({ primary: d?.primary || 'v1', hasV2: Boolean(d?.v2) })
+        const hold2 = d?.v2?.data?.section2_within_graph?.hold2
+        const v1 = d?.v1 ?? d?.cities
+        setSummary({
+          hold2: Array.isArray(hold2) ? hold2 : [],
+          v1: Array.isArray(v1) ? v1 : [],
+        })
       })
-      .catch(() => setSummary([]))
+      .catch(() => setSummary({ hold2: [], v1: [] }))
   }, [])
 
   // --- click to place A / B ----------------------------------------------
@@ -294,7 +297,10 @@ export default function App() {
   }, [mapReady, city])
 
   const maxMs = result ? Math.max(...result.results.map((r) => r.runtime_ms)) : 1
-  const row = summary.find((c) => c.city === city)
+  // The frozen headline includes the companion metrics for the lower of the two net speedups.
+  const v2 = summary.hold2.find((r) => r.graph === city && Number.isFinite(r.headline?.net_speedup))
+  const row = v2 ? v2.headline : summary.v1.find((r) => r.city === city)
+  const source = v2 ? `v2 · hold2 · ${v2.headline_baseline_which}` : row ? 'v1 · hold1' : null
   const info = cities.find((c) => c.city === city)
   const gateType = result?.model?.gate_type || info?.gate_type
   const gateLabel = gateType === 'G2' ? 'G2 · hồi quy T̂ > θ' : gateType === 'G1' ? 'G1 · 10 km' : gateType || '—'
@@ -333,8 +339,8 @@ export default function App() {
         <div className="meta-item">Mô hình <b>MLP 64–32 · {info?.variant ?? '—'}</b></div>
         <div className="meta-item">Baseline (B_dev) <b>{info?.best_fixed ? ALGO_LABEL[info.best_fixed] || info.best_fixed : '—'}</b></div>
         <div className="meta-item">Cổng <b>{gateLabel}</b></div>
-        <div className="meta-item">
-          Net speedup (holdout v1) <b>{row?.net_speedup ? `${row.net_speedup.toFixed(3)}×` : 'chờ S10'}</b>
+        <div className="meta-item" title={v2 ? 'Tốc độ tăng ròng thấp hơn giữa B_dev và B_hold trên hold2' : undefined}>
+          Net speedup{source && ` (${source})`} <b>{row?.net_speedup != null ? `${row.net_speedup.toFixed(3)}×` : '—'}</b>
         </div>
         <div className="meta-item">
           Tổng thời gian <b>{row?.time_reduction_pct != null ? `${row.time_reduction_pct.toFixed(1)}%` : '—'}</b>
@@ -345,9 +351,6 @@ export default function App() {
         <div className="meta-item">
           Oracle <b>{row?.oracle ? `${row.oracle.toFixed(3)}×` : '—'}</b>
         </div>
-        {!summaryMeta.hasV2 && (
-          <div className="meta-item">Số liệu v2 <b>chờ S10</b></div>
-        )}
       </div>
 
       <main className="layout">

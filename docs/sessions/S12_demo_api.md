@@ -33,7 +33,7 @@ Demo chỉ phục vụ `da_nang` và `ha_noi` (`CITY_LABELS` cứng trong `api/m
 
 ### 4. Tóm tắt benchmark
 - [x] `/benchmark/summary`: đọc `docs/results/RESULTS_FINAL_V2.json` nếu có, nếu không thì rơi về `holdout_results.json` (v1). Trả cả hai nguồn kèm nhãn (`v1`, `v2`); không tính lại số nào trong API.
-- [ ] Sau khi S10 xong: kiểm tra `meta-strip` hiển thị đúng headline bảo thủ cho từng đồ thị.
+- [x] Sau khi S10 xong: kiểm tra `meta-strip` hiển thị đúng headline bảo thủ cho từng đồ thị.
 
 ### 5. Kiểm thử
 - [x] `uvicorn api.main:app --port 8000` (bọc `heavy`, chạy nền): `/health`, `/cities` (≥ 6 đồ thị), `/nearest/<g>`, `/queries/sample/<g>`, `/query` với **một truy vấn dưới cổng và một trên cổng** ở **ít nhất 3 đồ thị** (gồm một đồ thị lớn). Ghi thời gian phản hồi lần đầu và lần ấm.

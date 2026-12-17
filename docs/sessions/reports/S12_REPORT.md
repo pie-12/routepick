@@ -1,12 +1,13 @@
 # S12 — báo cáo
 
-**Trạng thái: PARTIAL**
-**Cập nhật lần cuối:** 2026-12-16 12:40 +07:00
+**Trạng thái: DONE**
+**Cập nhật lần cuối:** 2026-12-17 12:03 +07:00
 
 ## 1. Tóm tắt
 
 API và web demo đã chuyển sang phục vụ v2 theo `ml/freeze_v2.json`: danh sách thành phố động từ `ml.graphs`, đặc trưng `V2` (23 cột), cổng `G2` thuần NumPy, chi phí quyết định đo ở S08. `/cities` trả **7 đồ thị** (gồm `ha_noi_big`, `vn_north`). `/query` chạy ở cả hai nhánh cổng trên 5 đồ thị. Test khớp đặc trưng API với đặc trưng huấn luyện đạt (4 đồ thị, 20 truy vấn, sai số 1e-6).
-Còn chờ: (a) số liệu v2 cuối từ S10 (`RESULTS_FINAL_V2.json` chưa tồn tại; API đã sẵn sàng đọc, web hiện "chờ S10"); (b) 3 ảnh minh hoạ (subagent trình duyệt lỗi quota).
+
+Ngày 17/12, sau khi chốt S15, thanh thông tin đã hiển thị kết quả bảo thủ trên `hold2` cho cả 7 đồ thị. Phần bổ sung giao diện nằm ở commit sau tag `final-v2`, ngoài ZIP S15. Người dùng phụ trách ba ảnh minh hoạ ở mục 7.
 
 ## 2. Số quan trọng
 
@@ -40,7 +41,7 @@ Nhánh cổng đã kiểm (truy vấn gần nhất và xa nhất trong 300 mẫu
 - [x] `/cities` trả ≥ 6 đồ thị (7, có `ha_noi_big`, `vn_north`).
 - [x] `/query` hoạt động ở cả hai nhánh cổng; đồ thị lớn < 3 s khi ấm: `ha_noi_big` 0,9–1,1 s, `vn_north` 2,2 s (lần đo 2,8 s khi máy bận với S09; sát ngưỡng).
 - [x] Đặc trưng API khớp đặc trưng huấn luyện (test).
-- [ ] `S12_REPORT.md` đủ nội dung — phần số liệu v2 cuối chờ S10 (xem mục 8).
+- [x] Đã kiểm tra kết quả v2 từ S10 trên thanh thông tin. `npm run build` thành công, Vite cảnh báo kích thước gói JavaScript vượt 500 kB.
 
 ## 5. Lệch so với kế hoạch / quyết định đã tự đưa ra
 
@@ -48,7 +49,7 @@ Nhánh cổng đã kiểm (truy vấn gần nhất và xa nhất trong 300 mẫu
 - **Chỉ có 7 đồ thị** (không phải 9): `can_tho` và `nha_trang` bị loại ở S02, nên "hai đồ thị mới" là `ho_chi_minh` và `hai_phong`, cộng `hue` (ba đồ thị mới).
 - **Cổng G2 dùng tham số gộp toàn cục của freeze** (cùng hệ số và θ = 1,5779 ms cho mọi đồ thị), chép vào từng `deploy.json`; `gate_km = 10` ghi kèm chỉ để tham khảo.
 - **`/query` không còn dùng `tau`** (đã vô hiệu từ v1). `ModelChoice.threshold` nay là θ (ms) với G2; thêm các trường `gate_type, t_base_hat_ms, theta_ms, baseline, gate_cost_us, model_cost_us, variant`.
-- **`/benchmark/summary`**: `cities` giữ định dạng v1 để web cũ chạy được; `v1` là danh sách v1, `v2` là nội dung `RESULTS_FINAL_V2.json` nguyên văn (kèm nhãn), `primary` ghi nguồn ưu tiên. Không tính lại số nào. Chỉ 4 đồ thị có dòng v1 (đồ thị mới không có holdout v1; web hiện "chờ S10").
+- **`/benchmark/summary`** giữ `cities` cho web cũ. Giao diện đọc `v2.data.section2_within_graph.hold2` theo trường `graph`. Các chỉ số tốc độ tăng ròng, mức giảm thời gian, p95 và oracle cùng lấy từ `headline`. Nhãn hiển thị mốc `headline_baseline_which`. Khi thiếu v2, giao diện dùng v1 có nhãn riêng cho bốn vùng cũ và dấu gạch cho vùng thiếu dữ liệu.
 - `build_db.py` chạy lại đã tạo lại các bảng `graph/query/run/feature` cho 7 đồ thị (schema vốn DROP); bảng `prediction` giữ nguyên (67 dòng). Với đồ thị mới DB nạp tập dev (3.000 truy vấn) và API lấy truy vấn mẫu từ `dev_q` theo registry (da_nang/ha_noi: file 3k dev).
 - `npm run build` lần đầu lỗi `esbuild … remove … Temp: Access is denied` (lỗi môi trường tạm thời); chạy lại với `TEMP` trỏ về thư mục cục bộ thành công. Chunk JS 1,3 MB (cảnh báo kích thước, không ảnh hưởng).
 
@@ -63,10 +64,10 @@ Nhánh cổng đã kiểm (truy vấn gần nhất và xa nhất trong 300 mẫu
 
 - Chụp 3 ảnh `docs/figures/demo_v2_*.png` nếu muốn: chạy `uvicorn api.main:app --port 8000` và `npm run dev` trong `web/`, mở `?demo=1&city=da_nang&q=2438` (dưới cổng), `?demo=1&city=da_nang&q=2585` (trên cổng), `?demo=1&city=hue&q=1597` (đồ thị mới). Subagent trình duyệt không chạy được do hết quota (lỗi 429), chưa thử lại bằng mô hình khác vì chờ người dùng quyết định.
 
-## 8. Nếu được gọi tiếp (PARTIAL)
+## 8. Kiểm tra bổ sung sau S15
 
-- Lệnh kiểm tra: `Test-Path docs/results/RESULTS_FINAL_V2.json`
-- Việc còn lại: (1) đọc cấu trúc `RESULTS_FINAL_V2.json` rồi cho `meta-strip` hiển thị headline bảo thủ (số thấp hơn của `B_dev`/`B_hold`) cho từng đồ thị; (2) chụp 3 ảnh; (3) cập nhật báo cáo, commit.
+- Gọi trực tiếp ứng dụng ASGI cho `/cities` và `/benchmark/summary`, cả hai trả HTTP 200. Dùng dữ liệu phản hồi để kết xuất React tĩnh và kiểm tra cả 7 vùng. Giá trị hiển thị khớp số thấp hơn giữa hai mốc. Riêng Hà Nội mở rộng dùng `B_hold` (1,040×), trong khi `B_dev` cho 1,117×.
+- Đã kiểm tra trường hợp chỉ có số liệu v1 và trường hợp vùng mới thiếu kết quả. Chưa thử trên trình duyệt hay chụp ảnh trong lượt bổ sung này.
 
 ## 9. Nhật ký
 
@@ -78,3 +79,4 @@ Nhánh cổng đã kiểm (truy vấn gần nhất và xa nhất trong 300 mẫu
 | 12:34 | Xuất GeoJSON, `build_db`, `npm run build` (lần 2 thành công) |
 | 12:36 | Smoke test API 5 đồ thị × 2 nhánh; đo lạnh/ấm |
 | 12:38 | Dừng uvicorn/vite, nhả khoá heavy; `pytest` 21 passed |
+| 17/12/2026 12:01–12:03 | Đọc cấu trúc kết quả, cập nhật thanh thông tin, dựng web và đối chiếu dữ liệu API với kết quả hiển thị. |
