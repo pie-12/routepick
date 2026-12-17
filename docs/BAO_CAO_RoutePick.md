@@ -12,19 +12,7 @@ Học kỳ: 1, năm học 2026–2027
 
 ## TÓM TẮT
 
-Báo cáo nghiên cứu việc chọn thuật toán tìm đường theo từng truy vấn trên bốn đồ thị OpenStreetMap
-của Việt Nam (24.576 đến 297.114 đỉnh). Nhóm cài đặt Dijkstra, A* và Bidirectional Dijkstra trên
-cùng một biểu diễn CSR, đo 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout cho mỗi đồ thị với
-11 lần lặp, và huấn luyện một MLP 64–32 trên 38 đặc trưng hình học, cấu trúc và landmark. Kết quả
-chính, trong portfolio ba thuật toán cơ bản và với cơ cấu truy vấn 30/40/30 do nhóm thiết kế:
-mô hình đạt net speedup 1,089× ở 116.073 đỉnh và 1,066× ở 297.114 đỉnh trên tập holdout độc lập (giảm 8,2% và 6,2% tổng thời gian, cải thiện p95 12,3% và 9,2%), nhưng chỉ hoà ở
-hai đồ thị nhỏ: lỗ nhỏ 0,9% ở 24k và hoà ở 51k. Nhóm xác định nguyên nhân: lợi ích phụ thuộc *headroom* của
-portfolio và độ đắt của truy vấn, không phải riêng số đỉnh; chi phí quyết định 51 µs là hằng số nên
-ăn hết phần lợi ở truy vấn ~1 ms. Một cổng 10 km giữ median gần như không đổi trong khi vẫn giữ
-phần lớn lợi ích ở đuôi. Thêm ALT làm headroom sụp từ 19,3% xuống 0,4% — đến mức ngay cả một oracle hoàn hảo trên portfolio
-bốn thuật toán cũng lỗ sau khi trừ chi phí quyết định; giá trị của việc chọn bị chặn bởi headroom: khi có một thuật toán thống trị, headroom sụp về
-0,41% – nhỏ hơn xa chi phí quyết định, nên lợi ích ròng chắc chắn âm. Mô hình không chuyển giao được giữa các thành phố
-(0,82–0,96×).
+Báo cáo khảo sát việc chọn thuật toán tìm đường theo truy vấn (Dijkstra, A*, Bidirectional) trên bốn vùng đô thị OpenStreetMap Việt Nam cắt theo bbox ở v1 (`24.576`–`297.114` đỉnh) và chín vùng khảo sát ở v2 (bảy vùng hoạt động $\ge 25.000$ đỉnh). Ở mốc v1 đóng băng (`hold1`, cổng 10 km, `51` µs), MLP `64–32` đạt tốc độ tăng ròng `1,089` ở `116.073` đỉnh (`1,048` theo `B_hold1`), `1,066` ở `297.114` đỉnh và `0,991`–`1,005` ở hai vùng nhỏ. Ở mốc xác nhận v2 bảo thủ (`hold2`/`hold2u`, chi phí `108,8347` + `3,095` µs, lấy số thấp hơn giữa `B_dev` và `B_hold`), cả ba vùng trên `80.000` đỉnh đều đạt lãi ròng có ý nghĩa thống kê (`1,041`/`1,046` ở TP. Hồ Chí Minh, `1,040`/`1,070` ở Hà Nội mở rộng, `1,028`/`1,051` ở Bắc Bộ), còn bốn vùng $\le 50.909$ đỉnh đạt `0,979`–`0,997`. Thay cổng 10 km bằng cổng tuyến tính `G2` (`3,095` µs) tăng trung bình `+0,0142` (nội vùng) và `+0,0258` (chuyển giao). Huấn luyện gộp LOGO trên đặc trưng `V2` chuyển giao thành công (`1,003` ở `F100`, `1,008` ở `F+(300)` so với `0,820`–`0,962` ở v1). Với mẫu thử `300` truy vấn, bộ dự báo `P2` thắng đối chứng (`MAE = 0,0200`, chính xác quyết định `92,9%`), còn `P1` đạt `100,0%` chính xác quyết định nhưng `MAE = 0,0320` chưa thắng hằng `1,00`. Dưới trọng số động, `alt_fresh` luôn áp đảo (`5,33×`–`7,69×` A*, `0/6` tổ hợp có lãi), còn `alt_stale` thua Bidirectional `1,59×`–`1,87×` ở giờ cao điểm.
 
 ---
 
@@ -332,310 +320,428 @@ Trên mỗi tổ hợp trong 6 tổ hợp `(vùng đô thị, chế độ trọn
 
 ## CHƯƠNG 3. THỰC NGHIỆM VÀ KẾT QUẢ
 
-### 3.1. Môi trường thực nghiệm
+### 3.1. Môi trường thực nghiệm và giao thức kiểm soát đo
 
+Toàn bộ thực nghiệm được thực hiện trên một máy trạm cố định sử dụng bộ xử lý Intel Core i7-9850H (6 nhân vật lý, 12 luồng, xung cơ sở 2,60 GHz), bộ nhớ RAM 32 GB, hệ điều hành Windows 11, trình biên dịch `g++` 16.2 (`w64devkit`), môi trường Python 3.11.9, `scikit-learn` 1.9.1 và `onnxruntime` 1.31.1. Cả hai tệp thực thi C++17 (`routepick_bench.exe` đóng băng ở v1 và `routepick_bench_v2.exe` mở rộng cho thí nghiệm ALT) đều được biên dịch với cờ tối ưu `-O2 -DNDEBUG` và chạy hoàn toàn đơn luồng trên cấu trúc đồ thị CSR nạp sẵn trong bộ nhớ.
 
-Toàn bộ thí nghiệm chạy trên một máy: Intel Core i7-9850H (6 nhân, 12 luồng), 32 GB RAM, Windows 11, g++ 16.2 (w64devkit), Python 3.11.9, scikit-learn 1.9.1, onnxruntime 1.31.1. Benchmark C++ biên dịch với `-O2 -DNDEBUG`; mọi phép đo chạy đơn luồng, không có tiến trình nặng khác.
+Để bảo đảm các phép đo ở thang 0,1–10 ms không bị nhiễu nền hoặc hạ xung nhiệt làm sai lệch nhãn thuật toán nhanh nhất, mọi đợt thu thập dữ liệu của đợt hoàn thiện v2 đều vận hành qua cơ chế khoá đo `scripts/lock.ps1` và trình điều phối `scripts/run_bench_batch.ps1` như đã thiết lập ở Mục 2.4. Trước mỗi cửa sổ đo, hệ thống xác nhận máy đang cắm nguồn điện xoay chiều (AC), chuyển cấu hình nguồn sang chế độ hiệu năng cao (`SCHEME_MIN`), giữ khoá độc quyền `.bench_lock` tách biệt hoàn toàn với các tiến trình nặng giữ `.heavy_lock`, đợi tải CPU toàn máy hạ xuống dưới ngưỡng rảnh liên tục và chạy tập kiểm định canary 200 truy vấn vùng Hà Nội (`seed = 99`, 11 lần lặp) ở cả đầu lẫn cuối cửa sổ. Chỉ những cửa sổ có độ trôi trung vị cuối-so-với-đầu của cả ba thuật toán nằm trong ngưỡng $\le 10\%$ mới được ghi nhận `valid = true` trong sổ nhật ký `data/benchmarks/_manifest.jsonl` (toàn bộ 3 tác vụ `dev` vùng mới ở S03, 6 tác vụ `dev` ALT ở S06 và 27/27 tác vụ đánh giá cuối ở S09 đều đạt `valid = true`). Trước khi dùng `routepick_bench_v2.exe` cho thí nghiệm 5 thuật toán ALT, phép đo đối xứng ABBA 6 lượt xen kẽ với `routepick_bench.exe` v1 trên tập canary (66 lần lặp mỗi truy vấn, nguồn `docs/results/exe_equivalence.md`) ghi nhận độ lệch trung vị ghép cặp chỉ từ `+0,17%` (`astar`) đến `+0,89%` (`dijkstra`) và độ lệch tổng thời gian từ `+0,63%` đến `+1,91%`, nằm sâu trong ngưỡng tương đương $\le 5\%$.
 
-### 3.2. Kiểm chứng chất lượng benchmark
+### 3.2. Kiểm chứng chất lượng benchmark và chẩn đoán lệch phiên đo
 
+Trước khi huấn luyện và chấm điểm mô hình, chất lượng dữ liệu đo được kiểm chứng qua ba tiêu chí độc lập gồm tính đúng đắn của đường đi ngắn nhất, độ ổn định của nhãn thời gian chạy và mức độ lệch giữa các phiên đo.
 
-Ba kiểm tra độc lập trước khi dùng số liệu:
+Về tính đúng đắn, chế độ `verify` của binary C++17 đối chiếu độ dài đường đi ngắn nhất trả về bởi mọi thuật toán với Dijkstra trong dung sai số thực $10^{-6}$. Tổng hợp trên toàn bộ hai giai đoạn của đề tài, phép kiểm tra đã bao phủ `20.000` truy vấn trên bốn vùng cũ (`12.000` truy vấn `dev` và `8.000` truy vấn `hold1`), `5.000` truy vấn kiểm định khi dựng năm vùng khảo sát mới (`hai_phong`, `hue`, `ho_chi_minh`, `can_tho`, `nha_trang`, mỗi vùng `1.000` truy vấn đầu của `dev`, nguồn `docs/results/new_graphs_summary.md`), `21.000` truy vấn kiểm tra cuối của bảy vùng hoạt động (`14.000` truy vấn `hold2` và `7.000` truy vấn `hold2u`, với 0 cặp đỉnh không thứ tự trùng lặp giữa `dev`, `hold1`, `hold2` và `hold2u` sau khi thay thế 1 cặp trùng duy nhất tại vùng Huế `query_id = 324` bằng `seed = 3034`, nguồn `docs/results/hold2_integrity.md`), cùng `1.000` truy vấn ALT tĩnh ở `ha_noi_big`, `6.000` lượt kiểm tra 5 thuật toán ALT trên `dev` (6 tổ hợp × `1.000` truy vấn, nguồn `docs/results/time_weights_setup.md`) và `12.000` lượt kiểm tra 5 thuật toán ALT trên `hold2` (6 tổ hợp × `2.000` truy vấn, nguồn `docs/results/hold2_integrity.md`). Trên toàn bộ `65.000` lượt kiểm tra truy vấn–chế độ này, số sai lệch khoảng cách đều bằng `0` (`mismatches = 0`, `unreachable = 0`), phù hợp với kiểm tra tỉ số chiều dài cạnh trên khoảng cách mặt cầu $r_{\min} = 0,9994$–$0,9997$ nêu ở Mục 2.3.
 
-1. Đúng đắn: 20.000 truy vấn, ba thuật toán cho cùng khoảng cách, 0 sai lệch.
-2. Ổn định nhãn: chia đôi 11 lần đo thành hai nhóm, nhãn "thuật toán nhanh nhất" trùng nhau 92,3% (Đà Nẵng) và 93,4% (Hà Nội) – phần không trùng rơi vào các cặp có chênh lệch dưới 5%.
-3. Trọng số: $r_{\min} = 0{,}9994$ trên toàn bộ cạnh của bốn đồ thị, như đã nêu ở Mục 2.3.
+Về độ ổn định nhãn trong cùng phiên đo, kịch bản `scripts/label_quality.py` phân tích toàn bộ 11 tập dữ liệu đã đo trên các vùng hoạt động (7 tập `dev` 3.000 truy vấn và 4 tập `hold1` 2.000 truy vấn; hai vùng `can_tho` và `nha_trang` bị loại ở S02 do dưới ngưỡng 25.000 đỉnh nên không sinh tệp đo thời gian) bằng cách tính hệ số biến thiên (CV, bằng độ lệch chuẩn mẫu chia cho trung bình cộng) qua 11 lần lặp và so sánh nhãn thuật toán nhanh nhất khi chia đôi các lần chạy chẵn (`0, 2, ..., 10`) với các lần chạy lẻ (`1, 3, ..., 9`). Bảng 3.1 cho thấy cả 11 tập dữ liệu đều vượt xa ngưỡng kiểm soát chất lượng (độ trùng nhãn chia đôi $\ge 85\%$ và không có thuật toán đơn lẻ nào chiếm quá $90\%$ nhãn): độ trùng nhãn chia đôi đạt từ `92,30%` (`vn_north dev`) đến `98,07%` (`hai_phong dev`), trong đó ba vùng mới đo dưới giao thức khoá đo v2 đạt trung bình độ trùng nhãn `97,01%` và CV trung vị chỉ `3,92%` (so với `94,53%` và `7,79%` của bốn vùng cũ). Khoảng `70,6%`–`89,0%` số truy vấn có khoảng cách thời gian giữa thuật toán về nhì và thuật toán về nhất vượt trên `10%` (trung vị độ chênh đạt `20,2%`–`66,2%`), chứng tỏ phần nhỏ nhãn dao động giữa hai nửa lần đo chủ yếu rơi vào các truy vấn mà hai thuật toán dẫn đầu có thời gian chạy gần như ngang nhau.
 
-### 3.3. Runtime và nhãn theo quy mô
+**Bảng 3.1.** Hệ số biến thiên thời gian chạy và độ ổn định nhãn chia đôi trên chín vùng đô thị khảo sát (nguồn: `docs/results/label_quality.md` và `docs/results/label_quality.json`)
 
+| Vùng đô thị (`slug`) | Tập | Số đỉnh | Số truy vấn | CV trung vị / p90 / $>20\%$ | Trùng nhãn chia đôi | Cặp chênh $>10\%$ (trung vị) | Đánh giá ổn định |
+|---|---|---:|---:|---|---:|---|---|
+| Đà Nẵng (`da_nang`) | `dev` | 24.576 | 3.000 | 4,2% / 9,1% / 2,8% | 95,83% | 75,6% (23,3%) | Đạt |
+| Đà Nẵng (`da_nang`) | `hold1` | 24.576 | 2.000 | 8,3% / 23,9% / 14,1% | 94,40% | 74,5% (22,8%) | Đạt |
+| Hà Nội (`ha_noi`) | `dev` | 50.909 | 3.000 | 5,5% / 13,3% / 6,2% | 93,93% | 74,8% (22,8%) | Đạt |
+| Hà Nội (`ha_noi`) | `hold1` | 50.909 | 2.000 | 8,1% / 25,8% / 14,6% | 94,00% | 75,5% (22,8%) | Đạt |
+| Hà Nội mở rộng (`ha_noi_big`) | `dev` | 116.073 | 3.000 | 13,0% / 52,5% / 34,7% | 96,07% | 89,0% (66,2%) | Đạt (CV cao do trôi phiên v1) |
+| Hà Nội mở rộng (`ha_noi_big`) | `hold1` | 116.073 | 2.000 | 6,7% / 22,8% / 12,2% | 94,80% | 70,6% (20,2%) | Đạt |
+| Bắc Bộ (`vn_north`) | `dev` | 297.114 | 3.000 | 8,4% / 20,7% / 11,0% | 92,30% | 78,4% (29,6%) | Đạt |
+| Bắc Bộ (`vn_north`) | `hold1` | 297.114 | 2.000 | 5,5% / 12,1% / 1,6% | 96,25% | 79,3% (27,8%) | Đạt |
+| Hải Phòng (`hai_phong`) | `dev` | 30.513 | 3.000 | 3,0% / 10,1% / 3,6% | 98,07% | 82,2% (31,1%) | Đạt |
+| Huế (`hue`) | `dev` | 26.075 | 3.000 | 3,4% / 12,3% / 4,7% | 97,10% | 77,7% (25,6%) | Đạt |
+| TP. Hồ Chí Minh (`ho_chi_minh`) | `dev` | 82.451 | 3.000 | 5,4% / 15,6% / 5,6% | 95,87% | 77,4% (24,9%) | Đạt |
+| Cần Thơ (`can_tho`) | — | 17.204 | — | — | — | — | Loại ở S02 ($< 25.000$ đỉnh) |
+| Nha Trang (`nha_trang`) | — | 18.505 | — | — | — | — | Loại ở S02 ($< 25.000$ đỉnh) |
 
-**Bảng 3.1.** Trung vị runtime (ms) trên tập huấn luyện 3.000 truy vấn, và tỉ lệ truy vấn mà mỗi thuật toán là nhanh nhất.
+#### 3.2.1. Chẩn đoán lệch phiên đo (session drift)
 
-| Đồ thị | Dijkstra | A* | Bidir | Dijkstra thắng | A* thắng | Bidir thắng | Cố định tốt nhất |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Đà Nẵng (24k) | 0,98 | 0,58 | 0,67 | 15% | 35% | 50% | Bidirectional |
-| Hà Nội (51k) | 1,33 | 0,75 | 0,75 | 15% | 41% | 44% | Bidirectional |
-| Hà Nội mở rộng (116k) | 1,42 | 0,69 | 1,13 | 2% | 55% | 43% | **A\*** |
-| Bắc Bộ (297k) | 4,89 | 2,57 | 3,78 | 4% | 55% | 41% | **A\*** |
+Độ trùng nhãn chia đôi cao trong Bảng 3.1 đảm bảo tính lặp lại bên trong một cửa sổ chạy, nhưng chưa loại trừ khả năng hai tập dữ liệu đo ở hai thời điểm khác nhau chịu trạng thái nhiệt hoặc băng thông bộ nhớ khác nhau — đặc biệt tại `ha_noi_big`, nơi tệp `dev` gốc của v1 có CV phân vị thứ 90 lên tới `52,5%` và cơ cấu nhãn lệch hẳn so với `hold1` (`82,5%` so với `52,6%` truy vấn `astar` thắng). Để kiểm định giả thuyết này, nhóm thực hiện hai phép đo đối chứng độc lập: (i) ở phiên S01 (`docs/results/session_drift.md`), đo lại đồng thời 300 truy vấn `dev` và 300 truy vấn `hold1` của `ha_noi_big` cùng hai vùng đối chứng (`vn_north`, `ha_noi`) ngay trong cùng một cửa sổ sạch `S01_drift_r2`; và (ii) ở phiên S09–S10 (`docs/results/RESULTS_FINAL_V2.json:section8_session_drift`), chèn cố định 500 truy vấn `dev` (`query_id` chia hết cho 6) đo xen kẽ trực tiếp trong cửa sổ thu thập `hold2` của cả 7 vùng hoạt động (`dev500_in_hold2_window`).
 
-Hai điều đáng chú ý. Thứ nhất, không thuật toán nào thắng mọi truy vấn: tỉ lệ thắng trải từ 2% đến 55% và thay đổi theo quy mô. Thứ hai, thuật toán cố định tốt nhất tự nó đổi theo quy mô: Bidirectional ở hai đồ thị nhỏ, A* ở hai đồ thị lớn. Đây là bằng chứng thực nghiệm trực tiếp cho tiền đề của đề tài: một lựa chọn cố định không thể đúng cho mọi quy mô.
+**Bảng 3.2.** Độ lệch thời gian chạy ghép cặp `t_mới / t_cũ`, tỉ lệ đổi nhãn và sự dịch chuyển baseline giữa phiên đo mới và tệp `dev` gốc (nguồn: `docs/results/session_drift.md` và `docs/results/RESULTS_FINAL_V2.json`)
 
-![Hình 3.1. Phân bố runtime theo nhóm khoảng cách, Hà Nội mở rộng](figures/runtime_by_bucket_ha_noi_big.png)
+| Vùng / phép đo đối chứng | Số mẫu | Trung vị `t_mới/t_cũ` (`dijkstra`) | Trung vị `t_mới/t_cũ` (`astar`) | Trung vị `t_mới/t_cũ` (`bidir`) | Đổi nhãn (%) | Baseline tổng cũ → mới |
+|---|---:|---:|---:|---:|---:|---|
+| `ha_noi_big dev` (chẩn đoán S01) | 300 | 0,764 (-23,6%) | 1,016 (+1,6%) | 0,644 (-35,6%) | 27,33% | `astar` → `bidir` |
+| `ha_noi_big hold1` (đối chứng S01) | 300 | 1,055 (+5,5%) | 1,061 (+6,1%) | 1,061 (+6,1%) | 7,33% | `bidir` → `bidir` |
+| `da_nang dev500` (cửa sổ `hold2`) | 500 | 1,055 (+5,5%) | 1,062 (+6,2%) | 1,061 (+6,1%) | 5,0% | `bidir` → `bidir` |
+| `ha_noi dev500` (cửa sổ `hold2`) | 500 | 1,312 (+31,2%) | 1,308 (+30,8%) | 1,336 (+33,6%) | 8,4% | `bidir` → `bidir` |
+| `ha_noi_big dev500` (cửa sổ `hold2`) | 500 | 0,854 (-14,6%) | 1,017 (+1,7%) | 0,686 (-31,4%) | 30,8% | `astar` → `bidir` |
+| `vn_north dev500` (cửa sổ `hold2`) | 500 | 0,746 (-25,4%) | 0,776 (-22,4%) | 0,763 (-23,7%) | 6,6% | `astar` → `astar` |
+| `hai_phong dev500` (cửa sổ `hold2`) | 500 | 1,063 (+6,3%) | 1,064 (+6,4%) | 1,059 (+5,9%) | 3,4% | `bidir` → `bidir` |
+| `hue dev500` (cửa sổ `hold2`) | 500 | 1,121 (+12,1%) | 1,100 (+10,0%) | 1,127 (+12,7%) | 6,8% | `bidir` → `bidir` |
+| `ho_chi_minh dev500` (cửa sổ `hold2`) | 500 | 1,079 (+7,9%) | 1,065 (+6,5%) | 1,098 (+9,8%) | 8,0% | `bidir` → `bidir` |
 
-![Hình 3.2. Tỉ lệ thuật toán nhanh nhất theo nhóm khoảng cách, Hà Nội mở rộng](figures/label_share_ha_noi_big.png)
+Kết quả ở Bảng 3.2 khẳng định lệch phiên đo là hiện tượng vật lý có thật và cần được phân tách làm hai dạng. Ở dạng thứ nhất (lệch đồng hướng, xuất hiện trên 6/7 vùng trong cửa sổ `hold2` và cả 5 tập đối chứng của S01), thời gian tuyệt đối của ba thuật toán cùng co giãn theo một hệ số xấp xỉ nhau giữa hai ngày đo khác nhau, nên tỉ lệ truy vấn đổi nhãn giữ ở mức nhiễu nền tự nhiên (`3,4%`–`8,4%`) và thuật toán cố định có tổng thời gian nhỏ nhất hoàn toàn không đổi. Ở dạng thứ hai (lệch bất đối xứng theo thuật toán, xảy ra duy nhất trên tệp `ha_noi_big dev` thu thập từ thời kỳ v1 chưa có khoá đo và canary), `bidir` chạy nhanh hơn `35,6%` ở phép đo S01 (`t_mới/t_cũ = 0,644`, tái lập nhất quán qua cả ba lần chạy độc lập `0,632`, `0,644`, `0,568`) và nhanh hơn `31,4%` trong cửa sổ `hold2` (`0,686`), trong khi `astar` gần như đứng yên (`1,016` và `1,017`). Nhật ký canary trên bộ xử lý máy tính xách tay `i7-9850H` chỉ rõ cơ chế vật lý của hiện tượng này: khi máy chạy tải nặng kéo dài gây hạ xung nhiệt và nghẽn băng thông bộ nhớ đệm L3, Bidirectional Dijkstra — vốn duy trì đồng thời hai hàng đợi ưu tiên, hai mảng khoảng cách và duyệt cả đồ thị đảo — bị suy giảm tốc độ mạnh hơn nhiều so với A*.
 
-### 3.4. Kết quả trên tập holdout
+Phát hiện này giải thích trọn vẹn nghịch lý giữa `dev` và `hold1` của `ha_noi_big` ở phiên bản v1: trong phiên đo `dev` gốc của v1, `bidir` bị làm chậm bất thường khiến tỉ lệ `astar` thắng trên 300 truy vấn kiểm định vọt từ `53,33%` (giá trị đo sạch, khớp chặt với `55,67%` của `hold1` đo cùng cửa sổ) lên `80,67%`, đồng thời đẩy tổng thời gian của `bidir` vượt qua `astar` và làm đảo chiều thuật toán cố định tốt nhất từ `bidir` sang `astar`. Hệ quả phương pháp luận cho toàn bộ báo cáo là hai lớp bảo vệ bắt buộc: (i) mọi phép đo mới của v2 phải tách cửa sổ ngắn theo từng vùng có nghỉ hạ nhiệt để canary nội phiên đạt $\le 10\%$, và (ii) mọi kết quả đánh giá trên `hold1`, `hold2` và `hold2u` phải báo cáo minh bạch theo cả hai mốc `B_dev` lẫn `B_hold`, lấy giá trị thấp hơn làm kết quả chính thức để không hưởng lợi nhân tạo từ một `B_dev` bị lệch phiên.
 
+### 3.3. Thời gian thực thi và phân phối nhãn theo quy mô
 
-Đây là bảng chính của báo cáo. Cấu hình được đóng băng trước khi sinh truy vấn holdout, mỗi đồ thị chỉ chấm một lần, không tune lại.
+Bảng 3.3 tổng hợp thời gian thực thi trung vị, tổng thời gian phục vụ 3.000 truy vấn, cơ cấu tỉ lệ thắng theo từng truy vấn, biên lợi ích tối đa `headroom` và thuật toán cố định tốt nhất theo tổng thời gian (`B_dev`) trên tập phát triển `dev` 3.000 truy vấn của toàn bộ các vùng đô thị đã dựng (trích xuất trực tiếp từ `docs/results/label_quality.json`). So với bảng tương ứng trong bản báo cáo v1, Bảng 3.3 dưới đây đã khắc phục triệt để hai lỗi tổng hợp số liệu cũ: bản cũ đã ghép lẫn trung vị thời gian của đợt thử nghiệm sơ bộ 1.000 truy vấn ở Đà Nẵng và Hà Nội (`0,98 / 0,58 / 0,67` ms và `1,33 / 0,75 / 0,75` ms) vào bảng ghi nhãn 3.000 truy vấn, đồng thời chép nhầm cơ cấu tỉ lệ thắng ở `ha_noi_big` và `vn_north` thành `2% / 55% / 43%` và `4% / 55% / 41%` thay vì số liệu thật trên tệp `dev` 3.000 truy vấn là `1,8% / 82,5% / 15,7%` và `3,9% / 82,1% / 14,1%`.
 
-**Bảng 3.2.** Holdout 2.000 truy vấn mỗi đồ thị, cấu hình MLP + cổng 10 km, trừ 51 µs mỗi lần gọi mô hình.
+**Bảng 3.3.** Thời gian chạy trung vị, tổng thời gian, cơ cấu nhãn thắng và thuật toán cố định tốt nhất (`B_dev`) trên tập phát triển `dev` 3.000 truy vấn (nguồn: `docs/results/label_quality.json` và `docs/results/new_graphs_summary.md`)
 
-| Đồ thị | Baseline | Net speedup | CI 95% | Tổng giảm | Median | p95 | Oracle |
-|---|---|---:|---|---:|---:|---:|---:|
-| Đà Nẵng (24k) | Bidir | 0,991 | [0,984; 0,999] | −0,9% | +0,5% | −2,9% | 1,104 |
-| Hà Nội (51k) | Bidir | 1,005 | [0,996; 1,014] | +0,5% | +3,0% | −2,2% | 1,104 |
-| Hà Nội mở rộng (116k) | A* | **1,089** | [1,063; 1,115] | **+8,2%** | −0,4% | **+12,3%** | 1,211 |
-| Bắc Bộ (297k) | A* | **1,066** | [1,046; 1,087] | **+6,2%** | −0,1% | **+9,2%** | 1,122 |
+| Vùng đô thị (`slug`) | Số đỉnh | Trung vị D / A* / B (ms) | Tổng thời gian D / A* / B (s) | Tỉ lệ thắng D / A* / B (%) | Headroom $h$ | `B_dev` (theo tổng) |
+|---|---:|---|---|---|---:|---|
+| Cần Thơ (`can_tho`) | 17.204 | — | — | — | — | Loại ở S02 ($< 25.000$ đỉnh) |
+| Nha Trang (`nha_trang`) | 18.505 | — | — | — | — | Loại ở S02 ($< 25.000$ đỉnh) |
+| Đà Nẵng (`da_nang`) | 24.576 | 0,746 / 0,464 / 0,491 | 2,869 / 2,661 / 2,064 | 13,3 / 31,7 / 55,0 | 8,66% | Bidirectional |
+| Huế (`hue`) | 26.075 | 0,494 / 0,315 / 0,298 | 2,393 / 2,380 / 1,801 | 20,4 / 26,9 / 52,7 | 11,61% | Bidirectional |
+| Hải Phòng (`hai_phong`) | 30.513 | 0,467 / 0,367 / 0,289 | 2,471 / 2,629 / 1,593 | 23,7 / 17,1 / 59,2 | 6,88% | Bidirectional |
+| Hà Nội (`ha_noi`) | 50.909 | 0,961 / 0,564 / 0,556 | 5,088 / 3,877 / 3,317 | 15,0 / 39,3 / 45,7 | 9,72% | Bidirectional |
+| TP. Hồ Chí Minh (`ho_chi_minh`) | 82.451 | 1,938 / 0,916 / 1,060 | 9,476 / 6,654 / 6,306 | 10,7 / 53,4 / 35,8 | 17,83% | Bidirectional |
+| Hà Nội mở rộng (`ha_noi_big`) | 116.073 | 1,422 / 0,692 / 1,128 | 12,148 / 8,011 / 8,554 | 1,8 / 82,5 / 15,7 | 16,20% | A* (lệch phiên `dev` v1) |
+| Bắc Bộ (`vn_north`) | 297.114 | 4,890 / 2,571 / 3,780 | 46,577 / 29,954 / 34,087 | 3,9 / 82,1 / 14,1 | 9,86% | A* |
 
-Quy ước dấu trong bảng: dương = nhanh hơn (thời gian giảm), âm = chậm hơn. Vì vậy median −0,4%
-nghĩa là chậm hơn 0,4%, còn p95 +12,3% nghĩa là nhanh hơn 12,3%.
+Ba quy luật thực nghiệm nổi bật từ Bảng 3.3. Thứ nhất, trên cả bảy vùng hoạt động, không có thuật toán đơn lẻ nào thống trị tuyệt đối mọi truy vấn: Dijkstra vẫn thắng `10,7%`–`23,7%` số truy vấn trên các vùng đến 82.451 đỉnh (chủ yếu ở cự ly rất ngắn dưới 2 km nơi chi phí khởi tạo hai hàng đợi hoặc tính lượng giác lớn hơn phần đỉnh tiết kiệm được), Bidirectional chiếm ưu thế trên các vùng đô thị nhỏ và vừa (`45,7%`–`59,2%`), còn A* tăng dần tỉ lệ thắng khi hành lang tìm kiếm dài ra (`53,4%` ở TP. Hồ Chí Minh và `82,1%` ở Bắc Bộ). Thứ hai, trường hợp TP. Hồ Chí Minh (`82.451` đỉnh) cung cấp bằng chứng trực quan vì sao `B_dev` phải xác định theo tổng thời gian thay vì đếm số truy vấn thắng: A* về nhất ở `53,4%` số truy vấn (và có trung vị `0,916` ms thấp hơn `1,060` ms của Bidirectional), nhưng trên những truy vấn xuyên các trục đường quanh co hoặc bị sông kênh chia cắt mà heuristic đường chim bay lỏng, A* chịu đuôi trễ nặng làm tổng thời gian lên tới `6,654` s so với `6,306` s của Bidirectional, đồng thời tạo ra biên lợi ích `headroom` lớn nhất trong bảy vùng (`17,83%`). Thứ ba, thuật toán cố định tốt nhất thực sự chuyển dịch theo quy mô mạng đường — từ Bidirectional trên năm vùng từ `24.576` đến `82.451` đỉnh (cũng như trên các phép đo sạch của `ha_noi_big` `116.073` đỉnh như đã chứng minh ở Mục 3.2.1) sang A* trên mạng liên tỉnh Bắc Bộ `297.114` đỉnh (`29,954` s so với `34,087` s của Bidirectional) — xác nhận một luật cố định toàn cục không thể tối ưu trên mọi miền đồ thị.
 
-Coverage (tỉ lệ truy vấn thực sự gọi mô hình) là 30% ở ba đồ thị đầu và 49% ở Bắc Bộ; tỉ lệ headroom khai thác lần lượt là âm / 5% / 42% / 54%.
+![Hình 3.1. Phân bố thời gian chạy theo tầng khoảng cách trên vùng Hà Nội mở rộng](figures/runtime_by_bucket_ha_noi_big.png)
 
-**Bảng 3.3.** Cùng cấu hình, tách theo tầng khoảng cách. Tầng gần và trung bình không gọi mô hình nên bằng đúng baseline; toàn bộ lợi ích nằm ở tầng xa.
+![Hình 3.2. Cơ cấu thuật toán nhanh nhất theo tầng khoảng cách trên vùng Hà Nội mở rộng](figures/label_share_ha_noi_big.png)
 
-| Đồ thị | Tầng xa: net | Tầng xa: thời gian giảm | Tầng xa: median |
+### 3.4. Kết quả đóng băng v1 trên tập `hold1` (`seed = 2027`)
+
+Bảng 3.4 trình bày kết quả đánh giá đóng băng thế hệ một (`freeze-v1`) trên tập `hold1` gồm 2.000 truy vấn phân tầng độc lập cho mỗi vùng trong bốn vùng cũ, sử dụng cấu hình v1 gồm 38 đặc trưng `V0`, mô hình MLP `64–32`, cổng khoảng cách cố định 10 km (`G1`) và chi phí quyết định $c = 51$ µs cho mỗi lần mở cổng. Trước khi tiến hành đánh giá mở rộng v2, kịch bản `scripts/final_eval_v2.py` đã chạy kiểm tra tái hiện độc lập cấu hình v1 trên `hold1` và thu được độ lệch tuyệt đối `|Δ| = 0,00000` trên cả bốn vùng so với hồ sơ đóng băng gốc `docs/results/holdout_results.json`. Để khắc phục thiếu sót của bản báo cáo v1 chỉ đối chiếu theo thuật toán mặc định chọn trên tập phát triển (`B_dev`), Bảng 3.4 bổ sung cột thuật toán cố định có tổng thời gian nhỏ nhất ngay trên `hold1` (`B_hold1`) cùng tốc độ tăng ròng tương ứng `Net (B_hold1)`.
+
+**Bảng 3.4.** Kết quả đóng băng v1 trên tập `hold1` (2.000 truy vấn/vùng, `V0` 38 cột, MLP + cổng 10 km, trừ 51 µs/lần mở cổng) và đối chiếu hậu nghiệm theo `B_hold1` (nguồn: `docs/results/holdout_results.json` và `docs/results/RESULTS_FINAL_V2.json`)
+
+| Vùng đô thị (`OLD`) | `B_dev` | Net v1 (`B_dev`) | CI 95% (`B_dev`) | `B_hold1` | Net (`B_hold1`) | Tổng giảm (`B_dev`) | Median | p95 | Oracle (`B_dev`) |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|
+| Đà Nẵng (24.576) | Bidir | 0,991 | [0,984; 0,999] | Bidir | 0,991 | -0,9% | +0,5% | -2,9% | 1,104 |
+| Hà Nội (50.909) | Bidir | 1,005 | [0,996; 1,014] | Bidir | 1,005 | +0,5% | +3,0% | -2,2% | 1,104 |
+| Hà Nội mở rộng (116.073) | A* | 1,089 | [1,063; 1,115] | Bidir | 1,048 | +8,2% | -0,4% | +12,3% | 1,211 |
+| Bắc Bộ (297.114) | A* | 1,066 | [1,046; 1,087] | A* | 1,066 | +6,2% | -0,1% | +9,2% | 1,122 |
+
+Theo quy ước dấu thống nhất từ Mục 2.7, giá trị phần trăm dương biểu thị chính sách nhanh hơn baseline (thời gian giảm) và giá trị âm biểu thị chậm hơn; chẳng hạn ở Bắc Bộ, độ trễ trung vị chỉ chậm đi `0,1%` (`-0,1%`) trong khi phân vị thứ 95 cải thiện `9,2%` (`+9,2%`). Tỉ lệ mở cổng (`coverage`) của `G1` là `30,0%` ở ba vùng đầu và `48,85%` ở Bắc Bộ. Trên ba vùng Đà Nẵng, Hà Nội và Bắc Bộ, `B_dev` trùng khớp với `B_hold1` nên con số đóng băng v1 giữ nguyên (`0,991`, `1,005` và `1,066`).
+
+Riêng tại vùng Hà Nội mở rộng (`116.073` đỉnh), việc đặt cạnh hai cột `B_dev` và `B_hold1` chỉ ra một điều chỉnh nhận định quan trọng cần nêu thẳng thắn. Do tập `dev` gốc của `ha_noi_big` chịu lệch phiên bất đối xứng làm chậm `bidir` như đã chứng minh tại Mục 3.2.1 (`8,554` s so với `8,011` s của `astar`), hệ thống v1 đã chốt `B_dev = astar`; tuy nhiên trên tập `hold1` không bị lệch phiên, tổng thời gian của Bidirectional là `4,386` s, thấp hơn `4,555` s của A* và `6,879` s của Dijkstra (`B_hold1 = bidir`, `oracle` tính theo `B_hold1` là `1,166` thay vì `1,211`). Do đó, mức tăng tốc `1,089` của headline v1 đã hưởng lợi một phần từ việc so với mốc `astar` chậm hơn trên `hold1`. Khi giữ nguyên chính sách v1 đã thực thi (vẫn chạy `astar` cho 70% truy vấn dưới cổng 10 km) nhưng chấm nghiêm ngặt so với `B_hold1 = bidir`, tốc độ tăng ròng giảm xuống còn `1,048` với khoảng tin cậy 95% là `[1,030; 1,068]` (tổng thời gian giảm `4,6%`; còn nếu nhánh dưới cổng cũng dùng `bidir` thì đạt `1,060` `[1,044; 1,077]`). Như vậy, lợi ích thực sự trên `hold1` ở quy mô 116.073 đỉnh khiêm tốn hơn khoảng một nửa so với con số `1,089` báo cáo theo `B_dev`, song cận dưới khoảng tin cậy 95% vẫn vượt rõ ngưỡng `1,00`.
+
+**Bảng 3.5.** Kết quả đóng băng v1 tách riêng trên tầng truy vấn xa ($> 10$ km) của tập `hold1` theo mốc `B_dev` (nguồn: `docs/results/RESULTS_FINAL.md` và `docs/results/holdout_results.json`)
+
+| Vùng đô thị (`OLD`) | Tầng xa: Net (`B_dev`) | Tầng xa: Thời gian giảm | Tầng xa: Median |
 |---|---:|---:|---:|
-| Đà Nẵng | 0,987 | −1,3% | −2,2% |
-| Hà Nội | 1,007 | +0,7% | −0,7% |
-| Hà Nội mở rộng | **1,110** | **+9,9%** | −0,7% |
-| Bắc Bộ | **1,073** | **+6,8%** | −0,7% |
+| Đà Nẵng | 0,987 | -1,3% | -2,2% |
+| Hà Nội | 1,007 | +0,7% | -0,7% |
+| Hà Nội mở rộng | 1,110 | +9,9% | -0,7% |
+| Bắc Bộ | 1,073 | +6,8% | -0,7% |
 
-Ba con số "khai thác headroom" và cách phân biệt. Trong báo cáo chỉ dùng một định nghĩa cho tuyên bố
-chính: *khoảng cách tới oracle đã lấp* $= (\text{net}-1)/(\text{oracle}-1)$, bằng 42% ở 116k và
-54% ở 297k. Con số $\varphi$ trong Bảng 3.4 là trước khi trừ chi phí (50,6% và 59,9%), cao hơn
-vì chưa trừ 51 µs; sau khi trừ, phần headroom còn lại là 46,8% và 57,1%. Ba số khác nhau vì khác
-mẫu số và khác việc đã trừ chi phí hay chưa — không dùng lẫn.
+Bảng 3.5 cho thấy dưới cổng cố định 10 km của v1, hai tầng gần và trung bình hoàn toàn không gọi mô hình nên bằng đúng `B_dev`, còn toàn bộ mức cải thiện (hoặc hao hụt chi phí ở Đà Nẵng) tập trung ở tầng truy vấn xa. Khi đọc mức khai thác biên lợi ích của v1 (theo `B_dev`), cần phân biệt rõ ba đại lượng đã định nghĩa tại Mục 2.7: tỉ lệ khoảng cách tốc độ tăng tới oracle đã lấp $(net - 1) / (oracle - 1)$ đạt `42,1%` ở 116.073 đỉnh và `54,2%` ở 297.114 đỉnh (âm ở Đà Nẵng và `4,7%` ở Hà Nội); hệ số khai thác thời gian trước khi trừ chi phí $\varphi$ đạt `50,6%` và `59,9%`; còn phần thời gian tiết kiệm ròng tính trên biên thời gian $\varphi - \rho / h$ đạt `46,8%` và `57,1%`. Đối chiếu với kiểm chứng chéo 5-fold ngoài fold trên tập `dev` 3.000 truy vấn (`0,975 / 1,003 / 1,099 / 1,056`), độ lệch giữa `hold1` và `dev` lần lượt là `+0,016 / +0,002 / -0,010 / +0,010`, đều nằm dưới mức `0,02`, xác nhận kết quả v1 không do tinh chỉnh quá khớp trên tập đánh giá.
 
-Đối chiếu với cross-validation. Cùng pipeline, chấm trên tập huấn luyện 3.000 truy vấn: 0,975 / 1,003 / 1,099 / 1,056. Lệch so với holdout lần lượt +0,016 / +0,002 / −0,010 / +0,010 – mọi lệch đều dưới ngưỡng 0,02 đặt trước, nên không có dấu hiệu chọn mô hình trên chính dữ liệu đánh giá.
+### 3.5. Kết quả xác nhận v2 trên tập `hold2` và `hold2u`
 
-### 3.5. Quy mô, headroom và vì sao không đơn điệu
+Để kiểm chứng xem lợi ích ở quy mô lớn có lặp lại bền vững trên các vùng đô thị mới, trên tập kiểm tra sinh mới hoàn toàn, dưới phân phối truy vấn không phân tầng và dưới mức chi phí quyết định nghiêm ngặt hơn gấp đôi hay không, kịch bản `scripts/final_eval_v2.py` chấm cấu hình đóng băng `freeze-v2` (`ml/freeze_v2.json`: biến thể `V2` 23 cột, MLP `64–32`, cổng tuyến tính `G2_pooled` với $θ = 1,5779$ ms, trừ `108,8347` µs mỗi lần mở cổng cộng `3,095` µs cổng trên mọi truy vấn) đúng một lần duy nhất trên tập phân tầng `hold2` (2.000 truy vấn/vùng, `seed = 3031`) và tập ngẫu nhiên đều tự nhiên `hold2u` (1.000 truy vấn/vùng, `seed = 3032`). Tuân thủ quy tắc `D6`, headline chính thức của mỗi vùng luôn là giá trị nhỏ hơn giữa `Net (B_dev)` và `Net (B_hold)`.
 
+**Bảng 3.6.** Kết quả đánh giá đóng băng v2 trên tập phân tầng `hold2` (2.000 truy vấn/vùng, `seed = 3031`) cho toàn bộ chín vùng khảo sát (nguồn: `docs/results/RESULTS_FINAL_V2.json`)
 
-![Hình 3.3. Net speedup và headroom theo bốn quy mô; cột phải là cái giá của việc quyết định ở median](figures/scaling.png)
+| Vùng đô thị (`slug`) | Số đỉnh | `B_dev` | Net (`B_dev`) | `B_hold2` | Net (`B_hold2`) | Headline bảo thủ | CI 95% (headline) | Median Δ% | p95 Δ% | Oracle | Coverage |
+|---|---:|---|---:|---|---:|---:|---|---:|---:|---:|---:|
+| Đà Nẵng (`da_nang`) | 24.576 | `bidir` | 0,997 | `bidir` | 0,997 | 0,997 | [0,993; 1,003] | +0,47% | -2,61% | 1,112 | 4,0% |
+| Huế (`hue`) | 26.075 | `bidir` | 0,983 | `bidir` | 0,983 | 0,983 | [0,981; 0,985] | -0,94% | -4,44% | 1,140 | 8,2% |
+| Hải Phòng (`hai_phong`) | 30.513 | `bidir` | 0,979 | `bidir` | 0,979 | 0,979 | [0,975; 0,982] | -1,11% | -5,15% | 1,090 | 6,3% |
+| Hà Nội (`ha_noi`) | 50.909 | `bidir` | 0,994 | `bidir` | 0,994 | 0,994 | [0,988; 1,000] | -0,44% | -1,01% | 1,106 | 20,5% |
+| TP. Hồ Chí Minh (`ho_chi_minh`) | 82.451 | `bidir` | 1,041 | `bidir` | 1,041 | 1,041 | [1,020; 1,061] | +4,12% | -1,86% | 1,223 | 38,8% |
+| Hà Nội mở rộng (`ha_noi_big`) | 116.073 | `astar` | 1,117 | `bidir` | 1,040 | 1,040 | [1,025; 1,056] | +5,74% | -2,08% | 1,142 | 36,1% |
+| Bắc Bộ (`vn_north`) | 297.114 | `astar` | 1,028 | `astar` | 1,028 | 1,028 | [1,012; 1,045] | -5,87% | +4,38% | 1,104 | 73,6% |
+| Cần Thơ (`can_tho`) | 17.204 | — | — | — | — | — | — | — | — | — | Loại ở S02 |
+| Nha Trang (`nha_trang`) | 18.505 | — | — | — | — | — | — | — | — | — | Loại ở S02 |
 
-Kết quả không tăng đơn điệu theo số đỉnh: 0,991 → 1,005 → 1,089 → 1,066. Nguyên nhân nằm ở headroom, không nằm ở số đỉnh:
+Bảng 3.6 xác lập một sự phân tách thực nghiệm sắc nét theo quy mô vùng đô thị trên bảy vùng hoạt động (trung bình cộng headline đạt `1,009`; tính theo `B_dev` đạt `1,020`). Toàn bộ 3/3 vùng đô thị quy mô lớn trên 80.000 đỉnh — bao gồm vùng bổ sung mới hoàn toàn ở miền Nam là TP. Hồ Chí Minh (`82.451` đỉnh, đạt `1,041` `[1,020; 1,061]`, bộ đếm thắng/hoà/thua `380/0/1620`), Hà Nội mở rộng (`116.073` đỉnh, đạt `1,040` `[1,025; 1,056]` theo mốc khắt khe `B_hold2 = bidir`, `1212/0/788`) và Bắc Bộ (`297.114` đỉnh, đạt `1,028` `[1,012; 1,045]`, `135/0/1865`) — đều đạt $net > 1$ với cận dưới của khoảng tin cậy 95% lớn hơn `1,012`. Ngược lại, toàn bộ 4/4 vùng đô thị quy mô nhỏ và vừa từ `50.909` đỉnh trở xuống (`da_nang` `0,997`, `ha_noi` `0,994`, `hue` `0,983`, `hai_phong` `0,979`) đều rơi vào vùng $net \le 1$, dù cổng `G2` đã chủ động nén tỉ lệ gọi mô hình ở ba vùng nhỏ nhất xuống chỉ còn `4,0%`–`8,2%` để giới hạn mức lỗ ròng không quá `2,1%`.
 
-- Ở 116k, oracle là 1,211: A* thắng 55% nhưng thua rất đậm ở một số truy vấn, nên còn nhiều đất để chọn.
-- Ở 297k, oracle chỉ còn 1,122: mạng liên tỉnh có đường dài, ít lựa chọn thay thế, A* đã gần tối ưu. Bộ chọn vẫn khai thác 54% headroom nhưng headroom nhỏ hơn nên lợi ích tuyệt đối nhỏ hơn.
+**Bảng 3.7.** Kết quả trên tập ngẫu nhiên đều tự nhiên `hold2u` (1.000 truy vấn/vùng, `seed = 3032`) và đối chiếu song song v1 (`hold1`) ↔ v2 (`hold2`, `hold2u`) (nguồn: `docs/results/RESULTS_FINAL_V2.json`)
 
-Phân rã định lượng. Gọi $h = 1 - \text{oracle}/\text{baseline}$ là headroom (theo thời gian),
-$\varphi$ là tỉ lệ headroom mà chính sách lấy được, và $\rho = c \cdot \text{coverage} / \bar{T}_{\text{base}}$
-là chi phí quyết định tính theo tỉ lệ thời gian trung bình. Khi đó
+| Vùng đô thị (`ALL`) | Cơ cấu `hold2u` (`near/mid/far`) | `B_dev` / `B_hold2u` | Headline `hold2u` | CI 95% (`hold2u`) | Median Δ% (`hold2u`) | p95 Δ% (`hold2u`) | Oracle (`hold2u`) | Coverage (`hold2u`) | Đối chiếu v1 (`hold1` `B_dev` / `B_hold1`) |
+|---|---|---|---|---|---|---:|---:|---:|---|
+| `da_nang` | 42 / 525 / 433 | `bidir` / `bidir` | 0,994 | [0,990; 0,999] | -0,54% | -1,08% | 1,102 | 5,9% | 0,991 / 0,991 |
+| `hue` | 24 / 279 / 697 | `bidir` / `bidir` | 0,982 | [0,979; 0,985] | -0,84% | -3,56% | 1,156 | 21,2% | — |
+| `hai_phong` | 18 / 265 / 717 | `bidir` / `bidir` | 0,982 | [0,981; 0,984] | -0,51% | -3,38% | 1,083 | 15,2% | — |
+| `ha_noi` | 25 / 302 / 673 | `bidir` / `bidir` | 0,990 | [0,982; 0,998] | -0,34% | -1,43% | 1,101 | 48,4% | 1,005 / 1,005 |
+| `ho_chi_minh` | 19 / 302 / 679 | `bidir` / `bidir` | 1,046 | [1,023; 1,069] | +18,41% | -5,32% | 1,221 | 73,5% | — |
+| `ha_noi_big` | 6 / 151 / 843 | `astar` / `bidir` | 1,070 | [1,054; 1,085] | +13,80% | -0,83% | 1,152 | 86,3% | 1,089 / 1,048 |
+| `vn_north` | 3 / 57 / 940 | `astar` / `astar` | 1,051 | [1,029; 1,072] | -1,48% | +14,11% | 1,120 | 97,7% | 1,066 / 1,066 |
 
-$$\text{net} = \frac{1}{1 - \varphi h + \rho}, \qquad \text{net} > 1 \iff \varphi h > \rho.$$
+Đối chiếu giữa hai thế hệ tập kiểm tra trên bốn vùng cũ trong Bảng 3.6 và Bảng 3.7 làm sáng tỏ ba điểm thay đổi số học giữa v1 và v2. Thứ nhất, tại `ha_noi_big` (`116.073` đỉnh), tổng thời gian trên `hold2` (`dijkstra = 7,104` s, `astar = 4,848` s, `bidir = 4,514` s) và `hold2u` (`10,379` s, `6,918` s, `6,707` s) tiếp tục khẳng định `bidir` là baseline cố định nhanh nhất; nếu chấm theo `B_dev = astar` như v1 thì v2 đạt `1,117` trên `hold2` và `1,103` trên `hold2u`, còn khi lấy mốc bảo thủ `B_hold = bidir` thì đạt `1,040` trên `hold2` (khớp sát mức `1,048` của `hold1` theo `B_hold1`) và `1,070` trên phân phối tự nhiên `hold2u`. Thứ hai, tại `ha_noi` (`50.909` đỉnh), kết quả dịch chuyển từ mức hoà biên dương `1,005` `[0,996; 1,014]` ở v1 sang `0,994` `[0,988; 1,000]` trên `hold2` và `0,990` trên `hold2u`; phép chẩn đoán giữ nguyên dự đoán `G2` nhưng thay chi phí quyết định về mức `51` µs của v1 cho `net = 1,002` trên `hold2` (`1,000` ở `da_nang`, `1,128` ở `ha_noi_big`, `1,035` ở `vn_north`), chứng minh việc `ha_noi` tụt xuống dưới `1,00` là hệ quả trực tiếp của mức phạt chi phí thực tế gấp đôi (`108,83 + 3,10` µs). Thứ ba, tại `vn_north` (`297.114` đỉnh), mức tăng tốc trên tập phân tầng giảm từ `1,066` (`hold1`) xuống `1,028` (`hold2`) do đồng thời chịu chi phí `108,83` µs ở độ phủ `73,6%` (lấy đi khoảng `0,007` điểm `net`) và biên `oracle` trên mẫu ngẫu nhiên `hold2` thấp hơn (`1,104` so với `1,122` của `hold1`), nhưng khi chuyển sang tập lấy mẫu đều tự nhiên `hold2u` nơi `94,0%` cặp đỉnh cách nhau trên 10 km (`oracle = 1,120`), `vn_north` phục hồi lên `1,051` `[1,029; 1,072]` với phân vị thứ 95 cải thiện `+14,11%` (trung bình cộng headline 7 vùng trên `hold2u` đạt `1,016`). Trong phân tích phụ hiệu chỉnh nhân hệ số lệch phiên từ Bảng 3.2 (`docs/results/RESULTS_FINAL_V2.md`, Mục 8.2, không thay thế headline chính thức), cả `vn_north` (`1,032` khi hiệu chỉnh `dev`, `1,026` khi quy chuẩn `hold2`) lẫn `ho_chi_minh` (`1,039` và `1,023`) đều giữ vững $net > 1$, trong khi `ha_noi_big` nhạy mạnh với giả định hiệu chỉnh nhân đồng nhất trên toàn tập (`1,000` khi nhân hệ số lên `dev` và `0,940` khi chia ngược `hold2` về mặt bằng `dev` bị nhiễu).
 
-**Bảng 3.4.** Phân rã trên tập holdout ($c = 51$ µs). $\varphi$ là tỉ lệ headroom **trước khi trừ chi phí**;
-cột cuối là phần headroom còn lại sau khi trừ chi phí, đúng bằng $\varphi - \rho/h$.
+Để kiểm tra xem kết luận trên tập `hold2` có phụ thuộc vào hạn ngạch thiết kế 30/40/30 hay không, mô-đun `scripts/mix_reweight.py` giữ cố định tỉ lệ tương đối `near:mid = 3:4` và quét tỉ lệ truy vấn xa $p$ từ `0%` đến `60%`, nội suy ngưỡng tỉ lệ xa tối thiểu $p^*$ để đạt $net > 1$ (Bảng 3.8 và Hình 3.3). Khác với cấu hình cổng cứng 10 km ở v1 vốn ép toàn bộ truy vấn dưới 10 km có $net = 1,000$, cổng tuyến tính `G2` mở cổng theo thời gian chạy dự đoán nên vẫn khai thác được các truy vấn tầng trung bình (`2`–`10` km) đủ đắt trên đồ thị lớn: nhờ vậy cả ba vùng `ho_chi_minh`, `ha_noi_big` và `vn_north` đều đạt $net > 1$ ngay tại $p = 0\%$ (`1,008`, `1,015` và `1,011`, tức $p^* = 0,0\%$) và tăng đơn điệu lên `1,048`, `1,044`, `1,029` tại $p = 60\%$. Ở chiều ngược lại, cả bốn vùng từ `50.909` đỉnh trở xuống không đạt $net > 1$ ở bất kỳ cơ cấu nào trong dải `[0%, 60%]` ($p^* =$ không đạt), và phép đối chiếu với tập lấy mẫu đều độc lập `hold2u` (có tỉ lệ xa tự nhiên trải từ `43,3%` ở Đà Nẵng đến `94,0%` ở Bắc Bộ) cho kết quả nhất quán hoàn toàn với đường cong gán lại trọng số.
 
-| Đồ thị | $h$ | Phần $h$ nằm trong vùng cổng | Khai thác trong vùng cổng | $\varphi$ | $\rho$ | net |
-|---|---:|---:|---:|---:|---:|---:|
-| Đà Nẵng (24k) | 9,44% | 58,4% | 17,1% | 0,10 | 1,80% | 0,991 |
-| Hà Nội (51k) | 9,46% | 66,6% | 27,5% | 0,18 | 1,24% | 1,005 |
-| Hà Nội mở rộng (116k) | 17,43% | 80,3% | 63,0% | 0,51 | 0,67% | 1,089 |
-| Bắc Bộ (297k) | 10,86% | 95,0% | 63,1% | 0,60 | 0,31% | 1,066 |
+**Bảng 3.8.** Tốc độ tăng ròng bảo thủ trên `hold2` khi biến thiên tỉ lệ truy vấn xa $p \in [0\%, 60\%]$ (`near:mid = 3:4`), ngưỡng hoà vốn $p^*$ và đối chiếu tập tự nhiên `hold2u` (nguồn: `docs/results/RESULTS_FINAL_V2.json`)
 
-Việc tách hai cột giữa cho thấy cổng không phải nút thắt ở đồ thị nhỏ: 58–67% headroom vẫn nằm
-trong vùng cổng, nhưng ở đó mô hình chỉ lấy được 17–27%. Vậy nguyên nhân chính ở 24k–51k là **chất
-lượng mô hình**, không phải cổng. Ở 116k–297k, mô hình lấy được 63% headroom trong vùng cổng, và
-phần lớn headroom (80–95%) nằm trong vùng đó, nên kết quả tốt.
+| Vùng đô thị (`ALL`) | $p=0\%$ | $p=10\%$ | $p=20\%$ | $p=30\%$ (`hold2`) | $p=40\%$ | $p=60\%$ | Ngưỡng $p^*$ | Tỉ lệ xa tự nhiên `hold2u` | Net `hold2u` (dự đoán gán lại) |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| `da_nang` | 0,992 | 0,995 | 0,996 | 0,997 | 0,998 | 0,999 | Không đạt | 43,3% | 0,994 (0,998) |
+| `hue` | 0,988 | 0,985 | 0,984 | 0,983 | 0,983 | 0,982 | Không đạt | 69,7% | 0,982 (0,982) |
+| `hai_phong` | 0,984 | 0,981 | 0,980 | 0,979 | 0,979 | 0,978 | Không đạt | 71,7% | 0,982 (0,978) |
+| `ha_noi` | 0,994 | 0,994 | 0,994 | 0,994 | 0,994 | 0,994 | Không đạt | 67,3% | 0,990 (0,994) |
+| `ho_chi_minh` | 1,008 | 1,027 | 1,036 | 1,041 | 1,044 | 1,048 | 0,0% | 67,9% | 1,046 (1,049) |
+| `ha_noi_big` | 1,015 | 1,031 | 1,037 | 1,040 | 1,042 | 1,044 | 0,0% | 84,3% | 1,070 (1,046) |
+| `vn_north` | 1,011 | 1,022 | 1,025 | 1,027 | 1,028 | 1,029 | 0,0% | 94,0% | 1,051 (1,030) |
 
-Từ đây suy ra một ngưỡng cho từng đồ thị: chỉ nên cài bộ chọn khi thời gian truy vấn trung bình
-$\bar{T}_{\text{base}} > \dfrac{c \cdot \text{coverage}}{\varphi h}$. Đây là cách phát biểu lại điều kiện
-$\varphi h > \rho$ bằng mili giây, không phải quy tắc chung cho đồ thị chưa biết, vì $\varphi$ và $h$
-phải đo trước. Với $c = 51$ µs và
-$\varphi \approx 0{,}1$–$0{,}6$ đo được, ngưỡng lần lượt là 1,62 ms (Đà Nẵng, thực tế 0,85 ms →
-lỗ), 0,90 ms (Hà Nội, thực tế 1,23 ms → lãi nhẹ), 0,17 ms (116k, thực tế 2,28 ms → lãi rõ) và
-0,38 ms (297k, coverage 49%, thực tế 8,08 ms → lãi). Với ALT, $h = 0{,}41\%$ nên ngưỡng là 12,4 ms nếu gọi model mọi truy vấn
-(gấp 24 lần thời gian ALT thực tế 0,52 ms) và 3,7 ms nếu dùng cổng 10 km (vẫn gấp 7 lần) —
-không thể hoà vốn ở cả hai chế độ.
+![Hình 3.3. Đường cong tốc độ tăng ròng theo tỉ lệ truy vấn xa p trên hold2 và vị trí thực nghiệm của tập tự nhiên hold2u](figures/net_vs_far_share.png)
 
-Cách đọc: $\varphi$ tăng theo quy mô (0,10 → 0,18 → 0,51 → 0,60) vì mô hình dự đoán tốt hơn khi
-truy vấn đắt và tín hiệu landmark rõ hơn; $\rho$ giảm vì chi phí 51 µs chia cho thời gian truy vấn
-lớn hơn. Ở 24k, $\varphi h = 0{,}94\%$ nhỏ hơn $\rho = 1{,}80\%$ nên lỗ; ở 116k, $\varphi h = 8{,}9\%$
-lớn hơn nhiều lần $\rho = 0{,}67\%$ nên lãi. Đây là phân rã giải thích, không phải định luật:
-$\varphi$ đo được chứ chưa dự đoán được trước khi huấn luyện.
+### 3.6. Quy mô, headroom và phân tích hoà vốn
 
-Nói cách khác, giá trị của việc chọn phụ thuộc headroom × độ đắt của truy vấn, không phải riêng $|V|$. Ở hai đồ thị nhỏ, truy vấn chỉ tốn ~1 ms nên 51 µs chi phí quyết định ăn hết phần lợi; ở hai đồ thị lớn, truy vấn đắt hơn nhiều lần nên chi phí đó không đáng kể.
+![Hình 3.4. Tốc độ tăng ròng, biên lợi ích headroom và tác động chi phí quyết định ở trung vị trên bốn quy mô của giai đoạn v1](figures/scaling.png)
 
-Một điểm cần nói rõ: giữa bốn đồ thị không chỉ khác số đỉnh mà còn khác vùng địa lý và độ dài truy vấn. Ba đồ thị Hà Nội lồng nhau nên chuỗi 51k → 116k → 297k tách được phần nào ảnh hưởng quy mô; Đà Nẵng là thành phố khác nên chỉ dùng làm bản lặp, không nối vào cùng một đường xu hướng.
+Trên cả kết quả đóng băng v1 (`0,991 → 1,005 → 1,089 → 1,066`, Hình 3.4) lẫn kết quả xác nhận v2 trên bảy vùng hoạt động (`0,997`, `0,983`, `0,979`, `0,994` ở bốn vùng $\le 50.909$ đỉnh; `1,041` ở 82.451 đỉnh, `1,040` ở 116.073 đỉnh và `1,028` ở 297.114 đỉnh), tốc độ tăng ròng không tăng đơn điệu theo số đỉnh $|V|$. Ba vùng phía Bắc được cắt theo hộp giới hạn lồng nhau (`ha_noi` ⊂ `ha_noi_big` ⊂ `vn_north`) cho phép tách ảnh hưởng quy mô khỏi hình thái địa lý và chỉ rõ nguyên nhân nằm ở sự tương tác giữa biên lợi ích `headroom`, khả năng khai thác của mô hình và độ đắt của truy vấn: trên các vùng đô thị dày đặc cỡ 82.000–116.000 đỉnh (`ho_chi_minh`, `ha_noi_big`), mạng lưới có nhiều hành lang song song khiến A* và Bidirectional bù trừ mạnh cho nhau (`oracle` trên `hold2` đạt `1,223` và `1,142`), trong khi khi mở rộng ra mạng liên tỉnh thưa 297.114 đỉnh (`vn_north`), các trục quốc lộ dài ít nhánh thay thế giúp A* đã gần tối ưu trên đa số truy vấn (`oracle = 1,104` trên `hold2` và `1,122` trên `hold1`), làm biên lợi ích tối đa co lại dù thời gian mỗi truy vấn lớn hơn.
 
-### 3.6. Cái giá của việc quyết định và cổng 10 km
+Phân tích hoà vốn giải thích định lượng toàn bộ các quan sát này thông qua đẳng thức phân rã đã xác lập ở Mục 2.7. Gọi $\bar T_{base}$ là thời gian thực thi trung bình của mốc thuật toán cố định, $h = 1 - 1 / oracle$ là biên thời gian tối đa có thể tiết kiệm được, $\varphi$ là tỉ lệ biên thời gian đó mà chính sách thu hồi được trước khi trừ chi phí suy luận, và $\rho = \bar c / \bar T_{base}$ là chi phí quyết định tương đối (với $\bar c = c \cdot coverage + c_{gate}$):
 
+$$net = 1 / (1 - \varphi \cdot h + \rho), \qquad net > 1 \iff \varphi \cdot h > \rho$$
 
-**Bảng 3.5.** Cùng mô hình, cùng dữ liệu, khác nhau ở chỗ có gọi mô hình cho mọi truy vấn hay không.
+Ở giai đoạn đóng băng v1 trên tập `hold1` ($c = 51$ µs, cổng 10 km `G1`), bốn vùng cũ có $(h, \varphi, \rho, net)$ lần lượt là `(9,44%, 0,10, 1,80%, 0,991)` ở Đà Nẵng, `(9,46%, 0,18, 1,24%, 1,005)` ở Hà Nội, `(17,43%, 0,51, 0,67%, 1,089)` ở Hà Nội mở rộng (theo `B_dev`) và `(10,86%, 0,60, 0,31%, 1,066)` ở Bắc Bộ; riêng phần `headroom` nằm trong vùng cổng 10 km ở hai vùng nhỏ vẫn chiếm `58,4%`–`66,6%`, nhưng mô hình chỉ khai thác được `17,1%`–`27,5%` phần đó (so với `63,0%`–`63,1%` trên `80,3%`–`95,0%` ở hai vùng lớn). Bảng 3.9 mở rộng phân tích hoà vốn này sang toàn bộ chín vùng khảo sát trên tập kiểm tra độc lập `hold2` dưới cấu hình đóng băng v2 ($c = 108,8347$ µs, $c_{gate} = 3,095$ µs, mốc headline bảo thủ).
 
-| Đồ thị | Chế độ | Coverage | Net speedup | Median | p95 |
-|---|---|---:|---:|---:|---:|
-| Hà Nội mở rộng | Không cổng | 94% | 1,107 | −9,5% | +16,4% |
-| Hà Nội mở rộng | **Có cổng 10 km** | 30% | **1,089** | **−0,4%** | **+12,3%** |
-| Bắc Bộ | Không cổng | 98% | 1,057 | −2,7% | +9,5% |
-| Bắc Bộ | **Có cổng 10 km** | 49% | **1,066** | **−0,1%** | **+9,2%** |
+**Bảng 3.9.** Phân tích hoà vốn ($\bar T_{base}, h, \varphi, \rho, net$) trên tập `hold2` của chín vùng khảo sát theo mốc headline bảo thủ (nguồn: `docs/results/RESULTS_FINAL_V2.json`)
 
-Ở 116k, bản không cổng mất 9,5% median – đúng bằng 51 µs trên một truy vấn median 0,54 ms. Cổng 10 km đưa median về gần như trung tính (−0,4%) mà chỉ giảm 1,8 điểm phần trăm net speedup, và vẫn giữ +12,3% ở p95. Đây là đánh đổi đúng cho một dịch vụ định tuyến: không làm chậm ca phổ biến, chỉ trả chi phí quyết định ở nơi có khả năng thu hồi.
+| Vùng đô thị (`slug`) | Số đỉnh | Mốc headline | $\bar T_{base}$ (ms) | Coverage `G2` | $h$ (%) | $\varphi$ (có cổng / không cổng) | $\varphi \cdot h$ (%) | $\rho$ (%) | Net `hold2` |
+|---|---:|---|---:|---:|---:|---|---:|---:|---:|
+| Đà Nẵng (`da_nang`) | 24.576 | `bidir` | 0,831 | 3,95% | 10,08% | 0,063 / 0,215 | +0,64% | 0,89% | 0,997 |
+| Huế (`hue`) | 26.075 | `bidir` | 0,671 | 8,15% | 12,31% | 0,005 / 0,149 | +0,06% | 1,78% | 0,983 |
+| Hải Phòng (`hai_phong`) | 30.513 | `bidir` | 0,500 | 6,30% | 8,28% | -0,016 / -0,016 | -0,13% | 1,99% | 0,979 |
+| Hà Nội (`ha_noi`) | 50.909 | `bidir` | 1,372 | 20,55% | 9,56% | 0,127 / 0,319 | +1,22% | 1,86% | 0,994 |
+| TP. Hồ Chí Minh (`ho_chi_minh`) | 82.451 | `bidir` | 2,377 | 38,75% | 18,26% | 0,318 / 0,387 | +5,80% | 1,90% | 1,041 |
+| Hà Nội mở rộng (`ha_noi_big`) | 116.073 | `bidir` (`B_hold2`) | 2,257 | 36,15% | 12,44% | 0,462 / 0,464 | +5,75% | 1,88% | 1,040 |
+| Bắc Bộ (`vn_north`) | 297.114 | `astar` | 6,818 | 73,60% | 9,39% | 0,424 / 0,424 | +3,99% | 1,22% | 1,028 |
+| Cần Thơ (`can_tho`) | 17.204 | — | — | — | — | — | — | — | Loại ở S02 |
+| Nha Trang (`nha_trang`) | 18.505 | — | — | — | — | — | — | — | Loại ở S02 |
 
-### 3.7. Chuyển giao giữa các thành phố
+Bảng 3.9 làm rõ hai cơ chế đồng thời phân ranh giới hoà vốn giữa các vùng. Trên bốn vùng từ `50.909` đỉnh trở xuống, thời gian truy vấn trung bình chỉ đạt `0,500`–`1,372` ms nên chi phí quyết định chiếm $\rho = 0,89\%$–$1,99\%$, trong khi tín hiệu hình học–landmark trên hành lang ngắn quá yếu khiến hệ số khai thác có cổng $\varphi$ chỉ đạt `-0,016` đến `0,127`, dẫn tới $\varphi \cdot h$ (`-0,13%` đến `+1,22%`) luôn nhỏ hơn $\rho$. Trên ba vùng vượt quá `80.000` đỉnh (`ho_chi_minh`, `ha_noi_big`, `vn_north`), $\bar T_{base}$ tăng lên `2,257`–`6,818` ms và mô hình khai thác ổn định $\varphi = 0,318$–$0,462$ biên lợi ích, nâng tích số thu hồi thô $\varphi \cdot h$ lên `3,99%`–`5,80%`, cao gấp hơn hai đến ba lần tỉ lệ chi phí $\rho$ (`1,22%`–`1,90%`).
 
+Vì đẳng thức $net = 1 / (1 - \varphi \cdot h + \rho)$ tự bản thân chỉ là một phép phân rã chẩn đoán hậu nghiệm sau khi đã biết $\varphi$, đề tài kiểm định tiếp câu hỏi liệu có thể dự báo trước tốc độ tăng ròng và quyết định triển khai ($net > 1$) cho một vùng mới chỉ từ mẫu thử nhỏ $N \in \{50, 100, 300, 1000\}$ truy vấn rút từ tập `dev` (lặp 50 lần độc lập, `seed = 202607`, Mục 2.9) hay không. Trên tập `dev` ngoài fold của 13 điểm Portfolio 3 (`docs/results/breakeven_dev.md`), bộ dự báo phân rã không cần mô hình `P1` đạt `MAE = 0,0208` và độ chính xác quyết định `100,0%` tại $N = 300$ (vượt cả đối chứng hằng số `net = 1,00` có `MAE = 0,0224`, `Acc = 76,9%` lẫn đối chứng trung bình vùng khác có `MAE = 0,0293`, `Acc = 23,1%`), còn trên 7 vùng chiều dài `P2` đạt `MAE = 0,0145` (`Acc = 95,7%`). Khi chấm kiểm định độc lập với giá trị `net` thật trên tập `hold2` (`docs/results/RESULTS_FINAL_V2.json:section6_breakeven`), kết quả của cả hai bộ dự báo theo từng cỡ mẫu $N$ được tổng hợp ở Bảng 3.10 và Hình 3.5.
 
-**Bảng 3.6.** Huấn luyện trên một đồ thị, chấm trên đồ thị khác, cùng giao thức net và 51 µs.
+**Bảng 3.10.** Sai số tuyệt đối trung bình (MAE) và độ chính xác quyết định nhị phân ($net > 1$) của hai bộ dự báo hoà vốn `P1`, `P2` từ mẫu thử cỡ $N$ khi đối chiếu với `net` thật trên `hold2` (nguồn: `docs/results/RESULTS_FINAL_V2.json`)
 
-| Hướng | Accuracy | Net speedup | CI 95% | Tổng thời gian giảm |
-|---|---:|---:|---|---:|
-| Đà Nẵng → Hà Nội | 0,565 | 0,962 | [0,956; 0,968] | −3,9% |
-| Hà Nội → Đà Nẵng | 0,470 | 0,820 | [0,806; 0,834] | −22,0% |
-| Đà Nẵng → Hà Nội mở rộng | 0,316 | 0,937 | [0,912; 0,960] | −6,7% |
-| Hà Nội mở rộng → Hà Nội | 0,428 | 0,883 | [0,868; 0,898] | −13,3% |
+| Tập điểm kiểm định (`hold2`) | Cỡ pilot $N$ | MAE `P1` (vs Trong) | MAE `net=1` / `TB khác` (vs Trong) | Acc quyết định `P1` (`net=1` / `TB`) | MAE `P2` (vs Gộp) | MAE `net=1` / `TB khác` (vs Gộp) | Acc quyết định `P2` (`net=1` / `TB`) |
+|---|---:|---:|---|---:|---:|---|---:|
+| 7 vùng chiều dài (P3) | 50 | 0,0331 | 0,0223 / 0,0307 | 98,9% (57,1% / 28,6%) | 0,0289 | 0,0246 / 0,0322 | 82,0% (57,1% / 28,6%) |
+| 7 vùng chiều dài (P3) | 100 | 0,0311 | 0,0223 / 0,0307 | 99,4% (57,1% / 28,6%) | 0,0250 | 0,0246 / 0,0322 | 84,6% (57,1% / 28,6%) |
+| 7 vùng chiều dài (P3) | 300 | 0,0320 | 0,0223 / 0,0307 | 100,0% (57,1% / 28,6%) | 0,0200 | 0,0246 / 0,0322 | 92,9% (57,1% / 28,6%) |
+| 7 vùng chiều dài (P3) | 1000 | 0,0309 | 0,0223 / 0,0307 | 100,0% (57,1% / 28,6%) | 0,0196 | 0,0246 / 0,0322 | 94,0% (57,1% / 28,6%) |
+| 13 điểm P3 (7 dài + 6 động) | 300 | 0,0295 | 0,0182 / 0,0210 | 100,0% (76,9% / 15,4%) | 0,0208 | 0,0196 / 0,0285 | 94,9% (76,9% / 15,4%) |
+| 6 điểm ALT P5 (riêng) | 300 | 0,0567 | 0,0343 / 0,0225 | 100,0% (100% / 100%) | — | — | — |
 
-Kết quả trung thực là: mô hình không chuyển giao được. Ở mọi hướng, net speedup dưới 1,0; hướng tệ nhất mất 22% tổng thời gian. Nguyên nhân là phân bố nhãn và độ trễ tương đối giữa các thuật toán khác nhau theo thành phố: A* chiếm ưu thế ở Hà Nội mở rộng nhưng chỉ ngang Bidirectional ở Đà Nẵng, nên mô hình học "thiên vị" của thành phố nguồn sẽ chọn sai ở thành phố đích.
+Kết quả trên `hold2` ở Bảng 3.10 cần được ghi nhận trung thực ở cả mặt đạt được lẫn mặt không thắng đối chứng. Đối với bộ dự báo `P2` (chạy trực tiếp mô hình gộp không mẫu đích trên mẫu thử để dự báo hiệu năng mô hình gộp trên `hold2`), từ cỡ mẫu hợp lý $N = 300$ trở đi, `P2` thắng đồng thời cả hai mốc đối chứng ngây thơ trên 7 vùng chiều dài với `MAE = 0,0200` (so với `0,0246` của hằng số `1,00` và `0,0322` của trung bình vùng khác) cùng độ chính xác quyết định `92,9%` (`100,0%` theo trung vị 7/7 vùng; trên 13 điểm P3 đạt `MAE = 0,0208` và độ chính xác quyết định `94,9%`). Đối với bộ dự báo công thức không cần mô hình `P1`, điểm mạnh nhất là độ chính xác phân loại quyết định triển khai ($net > 1$ hay $net \le 1$) đạt `100,0%` tuyệt đối ngay tại $N = 300$ trên cả 7 vùng chiều dài (`7/7`) lẫn 13 điểm Portfolio 3 (`13/13`), bỏ xa hai đối chứng (`57,1%`/`76,9%` và `28,6%`/`15,4%`). Tuy nhiên, xét riêng sai số định lượng `MAE` trên `hold2`, `P1` (`0,0320` trên 7 vùng chiều dài, `0,0295` trên 13 điểm P3 và `0,0567` trên 6 điểm ALT P5) không thắng đối chứng hằng số `net = 1,00` (`0,0223`, `0,0182` và `0,0343`). Nguyên nhân nằm ở cấu trúc hai lớp: cổng `G2` kéo `net` thật của các vùng âm về rất sát `1,00` (`0,979`–`0,997`, tạo lợi thế tự nhiên cho dự báo hằng số `1,00`), trong khi `P1` ước lượng $\hat\rho$ theo độ phủ cứng 10 km và đường hồi quy tuyến tính $\hat\varphi = a + b \cdot \log \bar T_{pilot}$ ngoại suy cao hơn giá trị thực ở `vn_north` cũng như không phản ánh sự lệch phiên `B_dev`–`B_hold2` tại `ha_noi_big`. Tăng cỡ mẫu thử từ $N = 300$ lên $N = 1000$ chỉ giảm `MAE` dưới `0,0011`, xác nhận $N = 300$ (10% cỡ tập `dev`) là ngưỡng mẫu thử thực dụng để quyết định nhị phân có nên triển khai bộ chọn hay không.
 
-Đây là lý do nhóm không đưa chuyển giao vào kết quả chính. Bộ chọn phải được huấn luyện lại cho từng đồ thị; cái chuyển giao được là quy trình, không phải trọng số mô hình. Chi phí trọn gói cho mỗi đồ thị mới gồm ba phần: tính 16 landmark hai chiều (32 lần Dijkstra, vài giây),
-chạy benchmark sinh nhãn 3.000 truy vấn × 11 lần × 3 thuật toán (khoảng 10 phút ở 116k và 25 phút ở 297k
-trên máy thử), và huấn luyện MLP (vài giây) — tổng khoảng 15–30 phút cho một đồ thị mới. Đây là chi phí
-offline, không nằm trên đường phục vụ, và vẫn rẻ hơn nhiều so với triển khai một mô hình sai.
+![Hình 3.5. Phân bố sai số dự báo hoà vốn từ mẫu thử theo kích thước pilot N trên tập phát triển](figures/breakeven_pilot_error.png)
 
-### 3.8. Ablation đặc trưng
+### 3.7. Cái giá của việc quyết định và đánh giá cổng chi phí
 
+Ở giai đoạn v1 trên tập `hold1` ($c = 51$ µs), phép so sánh giữa chế độ gọi mô hình cho mọi truy vấn (`G0`) và cổng khoảng cách cố định 10 km (`G1`) đã cho thấy vai trò sống còn của cơ chế cổng đối với độ trễ trung vị: trên vùng `ha_noi_big`, bỏ cổng làm độ trễ trung vị chậm đi `9,3%`–`9,5%` (do 51 µs cộng thẳng vào các truy vấn trung vị ~0,55 ms), trong khi đặt cổng 10 km (`coverage = 30%`) giữ trung vị gần như trung tính (`-0,4%`) và bảo toàn `+12,3%` cải thiện ở `p95`; trên vùng `vn_north`, cổng 10 km (`coverage = 49%`) đưa trung vị từ `-2,4%`–`-2,7%` về `-0,1%` với `net = 1,066`. Tuy nhiên, khi mở rộng sang 7 vùng đa quy mô ở v2 với chi phí quyết định thực tế `108,8347` µs, ngưỡng khoảng cách cố định 10 km bộc lộ nhược điểm kép: trên vùng nhỏ như Hải Phòng hay Đà Nẵng, truy vấn dài trên 10 km vẫn chỉ chạy dưới 1 ms nên mở cổng 30% gây lỗ chi phí nặng; ngược lại trên vùng lớn như Bắc Bộ hay TP. Hồ Chí Minh, nhiều truy vấn trong dải `2`–`10` km đã tốn vài mili-giây nhưng bị cổng 10 km bỏ qua.
 
-**Bảng 3.7.** Bỏ bớt nhóm đặc trưng, 5-fold CV trên 116k (metric speedup trung bình so với baseline).
+Trên tập phát triển gộp 21.000 truy vấn của phiên S07 (`docs/results/decision_gate.md`), phép kiểm định quy tắc chấp nhận đăng ký trước giữa cổng tuyến tính dự đoán thời gian mặc định `G2` (`G2_pooled`, $θ = 1,5779$ ms, chi phí đo ở S07 là `2,953` µs và đo đóng băng ở S08 là `3,095` µs/truy vấn) và cổng hồi quy mức tiết kiệm trực tiếp `G3` (`2,288` µs/truy vấn) cho kết quả phân minh: `G2_pooled` tăng tốc độ tăng ròng gộp từ `1,0300` (`G1`) lên `1,0369` (hiệu `+0,0069`, CI 95% `[+0,0056; +0,0084]`, hiệu trung bình theo vùng `+0,0172` `[+0,0151; +0,0193]`, vượt ngưỡng $\ge +0,005$), trong khi `G3` làm giảm kết quả xuống `1,0257` (hiệu `-0,0044`, CI 95% `[-0,0059; -0,0028]`, không đạt quy tắc). Khi đưa cổng đóng băng `G2_pooled` sang chấm độc lập trên tập `hold2` đối chiếu với hai mốc `G0` và `G1` (đã trừ đủ `3,095` µs cổng trên mọi truy vấn và `108,8347` µs mô hình khi mở cổng), kết quả tổng hợp và chi tiết theo từng vùng được trình bày tại Bảng 3.11.
 
-| Nhóm đặc trưng | Số chiều | Accuracy | Speedup |
-|---|---:|---:|---:|
-| Hình học | 6 | 0,815 | 1,005 |
-| Cấu trúc cục bộ | 10 | 0,820 | 1,008 |
-| Landmark | 6 | 0,874 | 1,033 |
-| Hình học + cấu trúc | 16 | 0,830 | 1,012 |
-| Hình học + landmark | 12 | 0,896 | 1,040 |
-| Tất cả | 22 | 0,894 | 1,041 |
+**Bảng 3.11.** Đối chiếu ba cơ chế cổng (`G0` không cổng, `G1` cố định 10 km, `G2` tuyến tính đóng băng) trên tập `hold2` ở cả mô hình nội vùng và mô hình gộp LOGO `F100` (nguồn: `docs/results/RESULTS_FINAL_V2.json`)
 
-Nhóm landmark đóng góp nhiều nhất: chỉ 6 chiều landmark đã cho speedup 1,033, trong khi 16 chiều hình học cộng cấu trúc chỉ đạt 1,012. Kết quả này hợp lý về mặt cơ chế: cận dưới landmark đo trực tiếp mức độ "thẳng" của hành lang tìm kiếm, đúng đại lượng quyết định A* có lợi hay không.
+| Vùng / chế độ tổng hợp | `G0` không cổng: Net (Cov / Med Δ%) | `G1` 10 km: Net (Cov / Med Δ%) | `G2` đóng băng: Net (Cov / Med Δ% / Chi phí TB) | Hiệu `G2 − G1` (CI 95%) |
+|---|---|---|---|---|
+| `da_nang` (Nội vùng) | 0,901 (100% / -10,5%) | 0,972 (30,0% / +1,3%) | 0,997 (4,0% / +0,5% / 7,4 µs) | +0,0260 [+0,0217; +0,0300] |
+| `hue` (Nội vùng) | 0,874 (100% / -31,3%) | 0,967 (30,0% / -0,6%) | 0,983 (8,2% / -0,9% / 12,0 µs) | +0,0161 [+0,0080; +0,0240] |
+| `hai_phong` (Nội vùng) | 0,820 (100% / -38,9%) | 0,938 (30,0% / -0,3%) | 0,979 (6,3% / -1,1% / 10,0 µs) | +0,0417 [+0,0375; +0,0461] |
+| `ha_noi` (Nội vùng) | 0,953 (100% / -6,6%) | 0,997 (30,0% / +1,1%) | 0,994 (20,5% / -0,4% / 25,5 µs) | -0,0034 [-0,0095; +0,0029] |
+| `ho_chi_minh` (Nội vùng) | 1,026 (100% / +11,4%) | 1,039 (30,0% / +1,9%) | 1,041 (38,8% / +4,1% / 45,3 µs) | +0,0017 [-0,0026; +0,0063] |
+| `ha_noi_big` (Nội vùng) | 1,010 (100% / -8,1%) | 1,024 (30,0% / +7,8%) | 1,040 (36,1% / +5,7% / 42,4 µs) | +0,0165 [+0,0095; +0,0244] |
+| `vn_north` (Nội vùng) | 1,024 (100% / -5,7%) | 1,027 (49,0% / -1,7%) | 1,028 (73,6% / -5,9% / 83,2 µs) | +0,0012 [-0,0011; +0,0037] |
+| Trung bình 7 vùng (Nội vùng) | 0,9441 (100% / -12,81%) | 0,9947 (32,7% / +1,37%) | 1,0089 (26,8% / +0,28% / 32,24 µs) | +0,0142 [+0,0121; +0,0163] |
+| Trung bình 7 vùng (LOGO `F100`) | 0,9221 (100% / -16,73%) | 0,9771 (32,7% / +2,82%) | 1,0028 (26,8% / +1,54% / 32,24 µs) | +0,0258 [+0,0225; +0,0289] |
 
-![Hình 3.4. Mức quan trọng đặc trưng (random forest, Hà Nội mở rộng)](figures/importance_ha_noi_big.png)
+Bảng 3.11 xác nhận cổng học được `G2` vượt trội có ý nghĩa thống kê so với cả `G0` lẫn cổng cố định 10 km `G1` trên tập kiểm tra độc lập `hold2`. Không dùng cổng (`G0`) làm trung bình `net` tụt xuống `0,9441` và làm độ trễ trung vị xấu đi `-12,81%` (riêng ở Hải Phòng và Huế mất `-38,9%` và `-31,3%` ở trung vị). So với `G1` (`0,9947`, chi phí trung bình `35,60` µs/truy vấn), cổng `G2` tự động thích nghi độ phủ theo quy mô thật của vùng — co độ phủ xuống `4,0%`–`8,2%` ở Đà Nẵng, Hải Phòng, Huế (giúp thu hồi từ `+0,0161` đến `+0,0417` điểm `net`) và mở rộng độ phủ lên `36,1%`–`73,6%` ở ba vùng lớn (tăng thêm `+0,0165` `[+0,0095; +0,0244]` tại `ha_noi_big`) — qua đó đưa trung bình `net` nội vùng qua ngưỡng hoà vốn lên `1,0089` (hiệu `+0,0142`, CI 95% `[+0,0121; +0,0163]`, chi phí quyết định trung bình giảm còn `32,24` µs/truy vấn) và nâng trung bình `net` chuyển giao LOGO `F100` từ mức lỗ `0,9771` lên mức có lãi `1,0028` (hiệu `+0,0258`, CI 95% `[+0,0225; +0,0289]`).
 
-### 3.9. Phụ lục: ALT và bài học về độ đa dạng portfolio
+### 3.8. Huấn luyện gộp đa vùng và chuyển giao
 
+Ở giai đoạn v1, khi huấn luyện mô hình đơn nguồn trên 38 đặc trưng gốc `V0` (chứa 26 cột mang đơn vị mét tuyệt đối) của một vùng rồi đem chấm trực tiếp trên vùng khác dưới cổng 10 km và chi phí 51 µs (`docs/results/cross_city_net.json`), chuyển giao thất bại hoàn toàn ở cả bốn hướng thử nghiệm: Đà Nẵng → Hà Nội đạt `net = 0,962` (`[0,956; 0,968]`, độ chính xác phân lớp `0,565`), Hà Nội → Đà Nẵng đạt `0,820` (`[0,806; 0,834]`, `0,470`), Đà Nẵng → Hà Nội mở rộng đạt `0,937` (`[0,912; 0,960]`, `0,316`) và Hà Nội mở rộng → Hà Nội đạt `0,883` (`[0,868; 0,898]`, `0,428`), trung bình chỉ đạt `0,900`. Để kiểm tra xem thất bại đó là giới hạn bản chất của bài toán hay là hệ quả của đặc trưng phụ thuộc quy mô và huấn luyện đơn nguồn, phiên S04b thực hiện lưới kiểm chứng chéo bỏ-một-đồ-thị (LOGO) trên tập `dev` của 7 vùng hoạt động (mỗi lượt gộp 6 vùng = `18.000` mẫu nguồn, chấm trên `3.000` mẫu vùng đích còn lại dưới cổng 10 km, $c = 51$ µs, theo `B_dev`). Bảng 3.12 và Hình 3.6 tóm tắt kết quả chọn biến thể từ `docs/results/logo_dev.md` và `docs/results/decision_variant.md`.
 
-Nhóm cài thêm ALT (A* với heuristic landmark hai chiều ở Mục 2.5) để trả lời câu hỏi "sao không dùng thuật toán mạnh hơn?". ALT được kiểm chứng đúng đắn (0 sai lệch trên 1.000 truy vấn) và đo trên 116k.
+**Bảng 3.12.** Trung bình tốc độ tăng ròng LOGO trên tập `dev` của 7 vùng hoạt động (cổng 10 km, 51 µs, theo `B_dev`) qua bốn biến thể đặc trưng và bốn họ mô hình (nguồn: `docs/results/logo_dev.md`, `docs/results/logo_dev_cs.md` và `docs/results/decision_variant.md`)
 
-**Bảng 3.8.** Tổng thời gian 3.000 truy vấn ở 116k khi thêm ALT.
+| Biến thể | Số cột | `logreg` | `mlp` (không CS) | `histgb` (không CS) | `rf` | `mlp` (có CS) | `histgb` (có CS) | Số vùng `Net > 1` (`mlp` không CS) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `V0` (gốc v1, có mét) | 38 | 0,9064 | 0,9219 | 0,9213 | 0,9250 | 0,9183 | 0,9163 | 2 / 7 |
+| `V1` (thuần vô hướng) | 18 | 0,9838 | 0,9760 | 0,9847 | 0,9768 | 0,9654 | 0,9755 | 2 / 7 |
+| `V1a` (`V1` + `log_euclidean`) | 19 | 0,9880 | 0,9820 | 0,9796 | 0,9732 | 0,9812 | 0,9716 | 2 / 7 |
+| `V2` (`V1a` + 4 cột `g_*`) | 23 | 0,9020 | 0,9987 | 0,9998 | 0,9597 | 0,9970 | 0,9958 | 3 / 7 |
 
-| Thuật toán | Tổng thời gian | Ghi chú |
+Bảng 3.12 cho thấy ngay cả khi đã huấn luyện gộp 6 vùng nguồn, biến thể `V0` chứa đơn vị mét vẫn sụp đổ với trung bình `net = 0,9219` trên `mlp` (kém mô hình nội vùng `V0` `1,0274` tới `-0,1055`). Việc khử đơn vị mét tuyệt đối ở `V1` kéo trung bình `net` nhảy vọt `+0,0541` điểm lên `0,9760`; thêm tín hiệu độ đắt `log_euclidean` ở `V1a` nâng lên `0,9820`; và bổ sung 4 bất biến ngữ cảnh cấp đồ thị (`g_log_n`, `g_lbtight`, `g_oneway_share`, `g_mean_edge_len`) ở `V2` đưa trung bình `net` lên `0,9987` (`3/7` vùng lớn đạt $net > 1$: `ha_noi_big` `1,111`, `vn_north` `1,035`, `ho_chi_minh` `1,012`), thu hẹp hơn 83% khoảng cách so với mô hình nội vùng `V2` (`1,0158`). Áp dụng đúng quy tắc đăng ký trước, `V2` đứng đầu với khoảng cách `+0,0167 > 0,005` so với `V1a` (Quy tắc 1), `histgb` (`0,9998`) chỉ nhỉnh hơn `mlp` `0,0012 <= 0,01` nên giữ kiến trúc triển khai `mlp` (Quy tắc 3), và gán trọng số nhạy chi phí (`0,9970`) không vượt bản thường nên đặt `cost_sensitive = false` (Quy tắc 4).
+
+![Hình 3.6. So sánh tốc độ tăng ròng LOGO trên tập phát triển giữa bốn biến thể đặc trưng V0..V2 với mô hình huấn luyện nội vùng](figures/logo_net_by_graph.png)
+
+Trên tập kiểm tra độc lập `hold2` và `hold2u` dưới cấu hình đóng băng v2 (`V2 + mlp + G2`, trừ `108,8347` µs mô hình và `3,095` µs cổng, lấy headline bảo thủ), Bảng 3.13 và Hình 3.7 trình bày kết quả của cả năm mức ngân sách dữ liệu vùng đích gồm `Z0` (0 mẫu đích, tự đoán baseline mặc định bằng hồi quy log-runtime gộp), `F100` (100 mẫu `dev` đích chỉ dùng để chọn baseline mặc định, giữ nguyên MLP nguồn), và `F+(N)` ($N \in \{300, 1000, 3000\}$ mẫu `dev` đích gộp vào 18.000 mẫu nguồn huấn luyện lại MLP).
+
+**Bảng 3.13.** Kết quả chuyển giao LOGO (`Z0`, `F100`, `F+`) so với mô hình nội vùng trên tập `hold2` và `hold2u` (headline bảo thủ; đối chiếu chuyển giao đơn nguồn v1 `0,820–0,962`, TB `0,900`; nguồn: `docs/results/RESULTS_FINAL_V2.json`)
+
+| Vùng đích / tổng hợp | Nội vùng (`3.000` đích) | `Z0` (0 mẫu, `B̂`) | `F100` (100 mẫu chọn `B̂`) | Hiệu `F100 − Nội vùng` (CI 95%) | `F+(300)` | `F+(1000)` | `F+(3000)` |
+|---|---:|---|---|---|---:|---:|---:|
+| `da_nang` (`hold2`) | 0,997 | 0,982 (`bidir`) | 0,982 (`bidir`) | -0,016 [-0,027; -0,006] | 0,987 | 0,987 | 0,988 |
+| `hue` (`hold2`) | 0,983 | 0,982 (`bidir`) | 0,982 (`bidir`) | -0,001 [-0,002; +0,000] | 0,983 | 0,983 | 0,987 |
+| `hai_phong` (`hold2`) | 0,979 | 0,976 (`bidir`) | 0,976 (`bidir`) | -0,003 [-0,007; +0,000] | 0,980 | 0,980 | 0,980 |
+| `ha_noi` (`hold2`) | 0,994 | 0,949 (`astar`) | 0,982 (`bidir`) | -0,012 [-0,018; -0,006] | 0,987 | 0,989 | 0,994 |
+| `ho_chi_minh` (`hold2`) | 1,041 | 1,031 (`astar`) | 1,031 (`astar`) | -0,010 [-0,023; +0,004] | 1,044 | 1,048 | 1,040 |
+| `ha_noi_big` (`hold2`) | 1,040 | 1,047 (`bidir`) | 1,054 (`astar`) | +0,014 [+0,005; +0,023] | 1,045 | 1,030 | 1,035 |
+| `vn_north` (`hold2`) | 1,028 | 0,993 (`bidir`) | 1,013 (`astar`) | -0,016 [-0,024; -0,006] | 1,027 | 1,026 | 1,028 |
+| TB 7 vùng (`hold2` bảo thủ) | 1,009 | 0,994 (2/7 `>1`) | 1,003 (3/7 `>1`) | -0,006 | 1,008 | 1,006 | 1,008 |
+| TB 7 vùng (`hold2u` tự nhiên) | 1,016 | 1,010 (3/7 `>1`) | 1,012 (3/7 `>1`) | -0,004 | 1,016 | 1,014 | 1,018 |
+
+Kết luận mới từ Bảng 3.13 đảo ngược hoàn toàn nhận định "mô hình không chuyển giao được" của giai đoạn v1. Ngay ở chế độ không đo một truy vấn đích nào (`Z0`), mô hình gộp đạt trung bình `0,994` trên `hold2` và `1,010` trên `hold2u` (cao hơn gần 10 điểm phần trăm so với mức trung bình `0,900` của chuyển giao đơn nguồn v1), và nút thắt còn lại của `Z0` không nằm ở bộ phân loại MLP mà nằm ở việc đoán nhầm thuật toán mặc định dưới cổng (`Z0` chỉ đoán đúng `B_dev` trên `3/7` vùng, ví dụ đoán `astar` thay vì `bidir` ở `ha_noi` làm `net` tụt xuống `0,949` và đoán `bidir` thay vì `astar` ở `vn_north` làm `net` còn `0,993`). Chỉ cần đo đúng `100` truy vấn đích để chọn thuật toán mặc định mà không huấn luyện lại một trọng số nào của MLP (`F100`, nhận diện đúng `B_dev` trên `6/7` vùng), tốc độ tăng ròng trung bình vượt ngưỡng hoà vốn lên `1,003` trên `hold2` (`1,012` trên `hold2u`), đạt $net > 1$ trên cả 3/3 vùng lớn (`ha_noi_big` `1,054`, vượt cả mô hình nội vùng `1,040` thêm `+0,014` `[+0,005; +0,023]` nhờ không bị quá khớp vào nhãn `dev` lệch phiên; `ho_chi_minh` `1,031`; `vn_north` `1,013`) và chỉ còn kém mô hình nội vùng `3.000` mẫu trung bình `-0,006`. Khi bổ sung `300` truy vấn đích vào huấn luyện gộp (`F+(300)`), hiệu năng đạt `1,008` trên `hold2` (cả 3/3 vùng lớn đều có cận dưới CI 95% $> 1$, chỉ lệch `-0,001` so với `1,009` của nội vùng) và `1,016` trên `hold2u` (bằng khít mô hình nội vùng), cắt giảm 10 lần chi phí đo benchmark thu thập nhãn cho vùng đô thị mới.
+
+![Hình 3.7. Đường cong chuyển giao LOGO theo số lượng truy vấn đích N và đối chiếu từng vùng trên tập kiểm tra độc lập hold2](figures/transfer_hold2.png)
+
+### 3.9. Ablation đặc trưng và mức đóng góp của biến thể chọn
+
+Trong quá trình kiểm toán mã nguồn cho đợt hoàn thiện v2, nhóm phát hiện bảng ablation đặc trưng của báo cáo v1 (chạy bởi tệp đóng băng `ml/ablation.py`) chỉ lọc nhóm landmark theo tiền tố `lb_` và `euclid_over`, vô tình bỏ sót toàn bộ 16 cột cận dưới sắp thứ tự `lm_1..lm_16` nên chỉ đánh giá 6/22 cột landmark và 22/38 cột tổng cộng. Mô-đun `ml/ablation_v2.py` khôi phục đầy đủ phân hoạch 38 cột của `V0` gồm `geometry` (6 cột), `graph` (10 cột) và `landmark` (22 cột: `lm_1..lm_16` cộng 6 cột thống kê tổng hợp) và chạy kiểm chứng chéo phân tầng 5-fold (`HistGradientBoostingClassifier`, `seed = 42`, cổng 10 km, 51 µs) trên tập `dev` của cả 7 vùng hoạt động. Bảng 3.14 tổng hợp kết quả đầy đủ từ `docs/results/ablation_v2.md`.
+
+**Bảng 3.14.** Kết quả cắt bỏ nhóm đặc trưng đầy đủ 38 cột (5-fold CV trên tập `dev` của 7 vùng hoạt động: Độ chính xác phân lớp / Tốc độ tăng ròng có cổng 10 km; bản v1 cũ chỉ dùng 22 cột do thiếu `lm_1..lm_16`; nguồn: `docs/results/ablation_v2.md`)
+
+| Vùng đô thị (`ALL`) | `geometry` (6 cột) | `graph` (10 cột) | `landmark` (22 cột) | `geom+graph` (16 cột) | `geom+lm` (28 cột) | `graph+lm` (32 cột) | `all` (38 cột) |
+|---|---|---|---|---|---|---|---|
+| `da_nang` | 0,545 / 0,956 | 0,548 / 0,959 | 0,601 / 0,978 | 0,567 / 0,965 | 0,644 / 0,992 | 0,614 / 0,981 | 0,653 / 0,988 |
+| `hue` | 0,509 / 0,949 | 0,532 / 0,951 | 0,602 / 0,968 | 0,561 / 0,965 | 0,621 / 0,985 | 0,624 / 0,984 | 0,633 / 0,994 |
+| `hai_phong` | 0,615 / 0,923 | 0,651 / 0,943 | 0,700 / 0,975 | 0,667 / 0,945 | 0,719 / 0,983 | 0,718 / 0,980 | 0,732 / 0,984 |
+| `ha_noi` | 0,503 / 0,962 | 0,535 / 0,971 | 0,604 / 1,004 | 0,530 / 0,978 | 0,611 / 1,011 | 0,612 / 1,002 | 0,616 / 1,013 |
+| `ho_chi_minh` | 0,531 / 1,038 | 0,519 / 0,976 | 0,598 / 1,042 | 0,561 / 1,045 | 0,631 / 1,081 | 0,616 / 1,048 | 0,645 / 1,080 |
+| `ha_noi_big` | 0,815 / 1,045 | 0,820 / 1,054 | 0,892 / 1,103 | 0,830 / 1,057 | 0,896 / 1,108 | 0,889 / 1,104 | 0,895 / 1,107 |
+| `vn_north` | 0,807 / 1,023 | 0,815 / 1,015 | 0,839 / 1,037 | 0,834 / 1,038 | 0,858 / 1,051 | 0,849 / 1,044 | 0,859 / 1,058 |
+
+Khi khôi phục đủ 16 cột `lm_1..lm_16`, vai trò chủ đạo của thông tin cận dưới landmark càng thể hiện rõ nét và nhất quán trên tất cả 7 vùng: trên `ha_noi_big`, riêng nhóm `landmark` 22 cột nâng độ chính xác lên `0,892` (cao hơn mức `0,874` khi chỉ dùng 6 cột tóm tắt ở bản cũ) và đạt `net = 1,103`, bỏ xa tổ hợp 16 cột không có landmark `geometry+graph` (`0,830 / 1,057`); quy luật tương tự lặp lại trên `vn_north` (`landmark` `1,037` và `geom+lm` `1,051` so với `graph` `1,015`), `ho_chi_minh` (`geom+lm` `1,081` so với `graph` `0,976`) và `ha_noi` (`landmark` `1,004` là nhóm đơn lẻ duy nhất vượt `1,000`). Sự bổ trợ giữa `geometry` và `landmark` (`geom+lm`, 28 cột) nắm giữ hầu hết năng lực phân biệt của toàn bộ 38 cột (`all`), vì tỉ lệ giữa cận dưới đường đi qua mốc và khoảng cách đường chim bay đo trực tiếp mức độ thẳng hay vòng vèo của hành lang tìm kiếm — đúng yếu tố quyết định xem heuristic của A* có cắt giảm đủ số đỉnh mở rộng để thắng Bidirectional hay không.
+
+![Hình 3.8. Mức quan trọng đặc trưng trên vùng Hà Nội mở rộng cho thấy các cận dưới landmark dẫn đầu](figures/importance_ha_noi_big.png)
+
+Phân tích mức quan trọng từng đặc trưng trong mô hình nội vùng (Hình 3.8, nguồn `ml/models/ha_noi_big_3k/feature_importance.json`, nơi hai cột dẫn đầu là `lm_1 = 0,1854` và `lb_over_euclid = 0,0526`, tương tự trên `vn_north` là `lm_1 = 0,0556` và `lb_over_euclid = 0,0362`) cùng mức đóng góp biên của các thành phần trong biến thể đóng băng `V2` (23 cột) giải thích vì sao `V2` vừa gọn hơn `V0` 15 cột vừa chuyển giao được qua các vùng. Trong `V2`, nhóm tỉ số landmark vô hướng (`lb_over_euclid`, `euclid_over_lb`, `s_lm1_over_euclid`..`s_lm4_over_euclid`, `s_lbmean_over_euclid`) và số chặng chuẩn hoá (`hops_estimate`, `lb_hops`, `s_log_hops`) bảo toàn thông tin độ chặt hành lang mà không bị lệch thang mét (mang lại bước nhảy `+0,0541` điểm LOGO từ `V0` lên `V1` ở Bảng 3.12); cột `log_euclidean` khôi phục tín hiệu độ đắt theo quy mô truy vấn (`+0,0060` điểm ở `V1a`); còn bốn đặc trưng ngữ cảnh đồ thị (`g_log_n` trải từ `10,110` đến `12,602`, `g_mean_edge_len` từ `81,64` đến `134,92` m, `g_oneway_share` từ `0,0331` đến `0,0855`, và `g_lbtight` trong dải hẹp `1,1609`–`1,2392` với CV ≈ 2,3%, nguồn `S04b_REPORT.md`) đóng góp thêm `+0,0167` điểm LOGO và đồng thời là nhóm biến trụ cột trong phương trình chuẩn hoá của cổng `G2_pooled` (`docs/results/decision_gate.md`), nơi trọng số hồi quy chuẩn hoá lớn nhất thuộc về `log_euclidean` (`+1,4885`), `g_log_n` (`+0,4689`), `g_lbtight` (`-0,1554`) và cặp tỉ số độ chặt landmark `lb_over_euclid` / `s_lm1_over_euclid` (`+0,1096`).
+
+### 3.10. Thuật toán ALT: độ đa dạng portfolio và landmark lỗi thời
+
+Để trả lời bằng số liệu thực nghiệm câu hỏi vì sao không đưa thẳng thuật toán dùng chỉ mục landmark ALT vào tập ứng viên hoặc thay thế hoàn toàn bộ chọn học máy, đề tài khảo sát cả hai kịch bản: trọng số chiều dài tĩnh (giai đoạn v1 trên 3.000 truy vấn `dev` của `ha_noi_big`) và trọng số thời gian biến động khi bảng landmark bị lỗi thời (giai đoạn v2 trên tập độc lập `hold2` với 6 tổ hợp `3 vùng × 2 chế độ`).
+
+Ở chế độ trọng số chiều dài tĩnh trên vùng `ha_noi_big` (`116.073` đỉnh, Bảng 3.15 và Hình 3.9), khi bảng 16 landmark hai chiều khớp chính xác với trọng số cạnh đang tìm đường, ALT hoàn thành 3.000 truy vấn chỉ trong `1.566` ms — nhanh gấp `5,1` lần A* (`8.011` ms) và thắng `97,6%` số truy vấn. Hệ quả trực tiếp là bộ chọn lý tưởng `oracle` của tập bốn thuật toán đạt `1.560` ms (`oracle / ALT = 1,004`), làm biên lợi ích sụp từ `19,3%` (tỉ số vượt tốc `(8.011 - 6.713) / 6.713` trên tập ba thuật toán cơ bản, ứng với $h = 16,20\%$) xuống còn `0,41%`. Với $h = 0,41\%$, ngay cả một bộ chọn lý tưởng biết trước tương lai trên bốn thuật toán, nếu phải trả `51` µs mỗi lần gọi mô hình, cũng chỉ đạt $1.566 / (1.560 + 0,051 \times 3.000) = 0,914$ khi không dùng cổng và `0,973` khi dùng cổng 10 km — nghĩa là chắc chắn lỗ ròng.
+
+**Bảng 3.15.** Tổng thời gian chạy 3.000 truy vấn `dev` trên vùng Hà Nội mở rộng (116.073 đỉnh, trọng số chiều dài tĩnh) khi bổ sung ALT vào portfolio (nguồn: `docs/results/RESULTS_FINAL.md`)
+
+| Thuật toán | Tổng thời gian (ms) | Tương quan trong portfolio 4 thuật toán |
 |---|---:|---|
-| Dijkstra | 12.148 ms | |
-| A* | 8.011 ms | baseline của portfolio 3 thuật toán |
-| Bidirectional | 8.554 ms | |
-| **ALT** | **1.566 ms** | nhanh 5,1× so với A*, thắng 97,6% truy vấn |
+| Dijkstra | 12.148 | Không chỉ mục, duyệt rộng làm chuẩn kiểm chứng |
+| A* | 8.011 | Mốc `B_dev` của portfolio 3 thuật toán không chỉ mục |
+| Bidirectional Dijkstra | 8.554 | Không chỉ mục, tìm kiếm hai phía |
+| ALT (16 landmark tĩnh) | 1.566 | Nhanh gấp 5,1× A*, thắng 97,6% truy vấn, làm headroom còn 0,41% |
 
-![Hình 3.5. Thêm ALT làm headroom của bài toán chọn sụp từ 19,3% xuống 0,4%](figures/alt_portfolio.png)
+![Hình 3.9. Bổ sung ALT tĩnh làm biên lợi ích của bài toán chọn thuật toán trên vùng Hà Nội mở rộng sụp từ 19,3% xuống 0,4%](figures/alt_portfolio.png)
 
-Khi thêm ALT, oracle của portfolio 4 thuật toán là 1.560 ms, tức oracle / luôn-ALT = 1,004: headroom sụp từ 19,3% xuống 0,4%. Vì oracle lấy giá trị nhỏ nhất trên các lần đo có nhiễu nên nó hơi lạc quan; headroom thật còn thấp hơn 0,4%.
+Để kiểm tra giả thuyết liệu sự biến động của giao thông thực tế làm bảng landmark thông thoáng (`tfree`) bị lỗi thời có mở lại dư địa có lãi cho bộ chọn học máy hay không, thí nghiệm v2 đo 5 thuật toán (`dijkstra`, `astar`, `bidir`, `alt_stale`, `alt_fresh`) trên 3 vùng (`da_nang`, `ha_noi`, `ha_noi_big`) dưới hai chế độ trọng số thời gian chỉ tăng gồm giờ cao điểm toàn cục (`tpeak`, toàn mạng chậm đi `1,18`–`2,50` lần) và sự cố cục bộ (`tinc`, `2,28%`–`11,74%` số cạnh trong 5 vùng bán kính 1.500 m bị nhân 3 thời gian). Sau khi phân tích trên tập `dev` tại phiên S06 (`docs/results/alt_regimes_dev.md`), toàn bộ 6 tổ hợp được chấm độc lập một lần trên tập `hold2` (2.000 truy vấn/tổ hợp, cấu hình đóng băng `V2 + mlp + G2`, trừ `108,8347` µs và `3,095` µs cổng). Kết quả đầy đủ từ `docs/results/RESULTS_FINAL_V2.json:section7_alt_hold2` và `docs/results/landmark_recompute_time.json` được tổng hợp tại Bảng 3.16 và Hình 3.10.
 
-Điều này dẫn tới một kết luận mạnh hơn "headroom co lại": trên portfolio có ALT, bộ chọn không thể có lãi. Ngay cả một oracle hoàn hảo trên bốn thuật toán, trừ 51 µs cho mỗi lần gọi, cũng chỉ đạt
-$1.566/(1.560 + 0{,}051\times3.000) = 0{,}914$ khi gọi model mọi truy vấn, và $0{,}973$ khi dùng cổng
-10 km. Không có mô hình nào, dù hoàn hảo, cứu được bài toán.
+**Bảng 3.16.** Kết quả 6 tổ hợp ALT với landmark lỗi thời (`alt_stale`) và landmark tính mới (`alt_fresh`) trên tập `hold2` (2.000 truy vấn/tổ hợp; nguồn: `docs/results/RESULTS_FINAL_V2.json` và `docs/results/landmark_recompute_time.json`)
 
-Bài học có cơ chế: giá trị của algorithm selection bị chặn bởi headroom của portfolio. Khi có một thuật toán thống trị, headroom không bằng 0 tuyệt đối mà sụp về 0,41%, nhỏ hơn xa chi phí quyết định — nên lợi ích ròng chắc chắn âm. Một portfolio "đa dạng" nhưng có ALT vẫn không có headroom. Ba thuật toán giáo trình tuy yếu hơn ALT nhưng tương đối ngang sức, nên chọn đúng giữa chúng có ý nghĩa.
+| Vùng / chế độ | Tổng thời gian D / A* / B / Stale / Fresh (s) | `Stale/A*` · `Fresh/A*` | Độ chặt `lb/d` stale → fresh | Headroom P3 / P5 | Net P5 `G2` [CI 95%] (`G1` / `G0`) | Tính lại landmark & hoà vốn |
+|---|---|---|---|---|---|---|
+| `da_nang tpeak` | 2,442 / 3,977 / 1,277 / 2,039 / 0,746 | 1,95× · 5,33× | 0,523 → 0,781 | 4,74% / 7,72% | 0,989 [0,987; 0,990] (0,920 / 0,775) | 1,45 s → 2.236 truy vấn |
+| `da_nang tinc` | 2,606 / 3,991 / 1,560 / 1,129 / 0,702 | 3,54× · 5,69× | 0,795 → 0,859 | 4,40% / 6,08% | 0,988 [0,987; 0,990] (0,915 / 0,763) | 1,68 s → 7.890 truy vấn |
+| `ha_noi tpeak` | 4,821 / 6,388 / 2,103 / 3,594 / 0,830 | 1,78× · 7,69× | 0,540 → 0,805 | 2,12% / 1,84% | 0,966 [0,963; 0,969] (0,927 / 0,792) | 2,43 s → 1.759 truy vấn |
+| `ha_noi tinc` | 4,412 / 5,426 / 2,326 / 0,977 / 0,779 | 5,55× · 6,97× | 0,853 → 0,862 | 2,20% / 13,38% | 0,960 [0,953; 0,966] (0,911 / 0,757) | 2,99 s → 30.207 truy vấn |
+| `ha_noi_big tpeak` | 7,150 / 7,861 / 2,787 / 5,206 / 1,227 | 1,51× · 6,40× | 0,500 → 0,763 | 1,96% / 3,84% | 0,949 [0,946; 0,952] (0,949 / 0,849) | 7,09 s → 3.563 truy vấn |
+| `ha_noi_big tinc` | 6,343 / 6,925 / 3,106 / 1,588 / 1,073 | 4,36× · 6,45× | 0,814 → 0,838 | 1,56% / 6,86% | 0,942 [0,939; 0,945] (0,943 / 0,831) | 6,99 s → 27.139 truy vấn |
 
-Kết quả này khớp với ablation ở Mục 3.8: nhóm landmark là nhóm đặc trưng mạnh nhất (speedup 1,033 khi chỉ dùng 6 chiều), đúng thứ thông tin mà ALT khai thác trực tiếp. Bộ chọn học được giá trị của landmark, nhưng ALT biến giá trị đó thành thuật toán tốt hơn là chọn giữa ba thuật toán yếu hơn.
+![Hình 3.10. Tổng thời gian thực thi năm thuật toán và biên lợi ích Portfolio 3 so với Portfolio 5 dưới trọng số thời gian động trên hold2](figures/alt_regimes_hold2.png)
 
-Vì sao không bỏ ML để dùng thẳng ALT? Vì ALT chỉ đảm bảo đúng khi cận dưới landmark admissible trên
-đúng bộ trọng số đang dùng. Chỉ cần trọng số đổi theo giờ cao điểm, loại đường hoặc lệnh cấm là bảng
-landmark tĩnh mất tính hợp lệ và phải tính lại; trong khi đó đặc trưng landmark vẫn dùng được như tín hiệu
-xấp xỉ cho mô hình học, không cần ràng buộc admissible. Nói cách khác, ALT cần bảng landmark tính cho đúng bộ trọng số đang dùng; nếu trọng số chỉ tăng (kẹt xe),
-landmark của trạng thái free-flow vẫn là cận dưới hợp lệ nhưng độ chặt giảm. Thí nghiệm trọng số thời gian
-ở Phụ lục C cho thấy khi hàm trọng số đổi, headroom có thể sụp xuống dưới chi phí quyết định và bộ chọn
-cũng mất giá trị. Vì vậy cả ALT lẫn bộ chọn đều phải đo lại headroom cho từng chế độ trọng số.
+Bảng 3.16 cung cấp câu trả lời định lượng trọn vẹn cho bài toán ALT dưới trọng số động qua ba phát hiện rõ ràng:
 
-Hệ quả thực tiễn: nếu mục tiêu là tốc độ tuyệt đối trên trọng số tĩnh, hãy cài ALT; nếu mục tiêu là
-nghiên cứu *khi nào việc chọn có lợi*, portfolio phải được thiết kế để không có thuật toán nào áp đảo.
+1. Thứ nhất, khi hệ thống duy trì được bảng landmark cập nhật (`alt_fresh`), thuật toán này thống trị tuyệt đối ở cả 6/6 tổ hợp: nhanh gấp `5,33×`–`7,69×` so với A* (vốn bị suy yếu nặng hơn cả Dijkstra do cận dưới đường chim bay chia cho vận tốc tối đa `76,5`–`90,0` km/h quá lỏng so với vận tốc đô thị thực tế) và nhanh gấp `1,97×`–`2,89×` so với Bidirectional. Vì thời gian trung bình một truy vấn của `alt_fresh` chỉ còn `0,35`–`0,61` ms trong khi `alt_fresh` luôn là cả `B_dev` lẫn `B_hold`, bộ chọn học máy trên Portfolio 5 thuật toán đạt `0/6` tổ hợp có $net > 1$ (`0,942`–`0,989` với cổng `G2`, cận trên CI 95% đều dưới `1,00`; `0,911`–`0,949` với cổng `G1`; `0,757`–`0,849` khi không cổng; trên tập `dev` tại S06 cũng đạt `0/6` với `0,916`–`0,973`).
+2. Thứ hai, hiệu năng của ALT dùng landmark lỗi thời (`alt_stale`) phân nhánh mạnh theo bản chất biến động giao thông. Dưới sự cố cục bộ (`tinc`), vì phần lớn mạng đường ngoài 5 vùng sự cố giữ nguyên thời gian đi tự do nên tỉ số độ chặt trung bình của cận dưới `lb/d` giữ ở mức cao `0,795`–`0,853`; nhờ đó `alt_stale` vẫn nhanh gấp `3,54×`–`5,55×` A* và nhanh hơn Bidirectional từ `1,38×` đến `2,38×` trên cả ba vùng, khiến việc tính lại 16 landmark (`1,68`–`6,99` s) cần tới `7.890`–`30.207` truy vấn mới thu hồi đủ thời gian tiền xử lý. Ngược lại, dưới ùn tắc giờ cao điểm toàn cục (`tpeak`), độ chặt `lb/d` của bảng mốc thông thoáng sụt xuống chỉ còn `0,500`–`0,540`: dù vẫn nhanh hơn A* `1,51×`–`1,95×`, `alt_stale` bị chậm hơn ngược lại so với Bidirectional không cần chỉ mục từ `1,59×` đến `1,87×` (`2,039` so với `1,277` s ở Đà Nẵng; `3,594` so với `2,103` s ở Hà Nội; `5,206` so với `2,787` s ở Hà Nội mở rộng), và chi phí tính lại bảng mốc mới (`1,45`–`7,09` s) hoà vốn rất nhanh chỉ sau `1.759`–`3.563` truy vấn.
+3. Thứ ba, ngay cả khi loại bỏ cả hai biến thể ALT để chỉ xét Portfolio 3 thuật toán không chỉ mục dưới trọng số thời gian (`Headroom P3` trong Bảng 3.16), việc A* mất hiệu lực heuristic làm Bidirectional thống trị gần như toàn diện và kéo `headroom` sụp xuống chỉ còn `1,56%`–`4,74%` (`net` trên `dev` chỉ đạt `0,977`–`0,990`). Như vậy, nếu hệ thống cho phép tiền xử lý và cập nhật định kỳ chỉ mục landmark vài giây mỗi khi chuyển khung giờ cao điểm thì dùng thẳng `alt_fresh` là lựa chọn tối ưu; bài toán chọn thuật toán không chỉ mục theo truy vấn chỉ đặt ra và sinh lãi ròng trong các môi trường không duy trì chỉ mục tiền xử lý theo bộ trọng số (như hàm truy vấn không trạng thái kiểu pgRouting hoặc đồ thị có trọng số tuỳ biến theo từng yêu cầu) trên quy mô mạng đủ lớn để các thuật toán trong tập ứng viên cân sức.
 
-### 3.10. Chi phí suy luận
+### 3.11. Chi phí suy luận và chi phí cổng
 
+Chi phí quyết định trên đường phục vụ trực tuyến được đo trực tiếp bằng `onnxruntime` trên CPU đơn luồng (lấy trung vị của 7 vòng × 300 lần lặp sau bước khởi động, trong cửa sổ giữ khoá độc quyền `.bench_lock`). Bảng 3.17 đặt cạnh số đo độ trễ suy luận ONNX của năm cấu hình mô hình ở giai đoạn v1 (`V0` 38 cột, nguồn `docs/PIPELINE_FREEZE.md`) và bảng phân rã đầy đủ toàn chuỗi trích đặc trưng, suy luận ONNX và đánh giá cổng `G2` ở giai đoạn đóng băng v2 (`V2` 23 cột, đo trên vùng Hà Nội tại phiên S08, nguồn `docs/results/overhead_v2.json`).
 
-Chi phí quyết định đo trực tiếp trên ONNX Runtime, một dòng, CPU đơn luồng, trung vị của 7 vòng × 300 lần:
+**Bảng 3.17.** Độ trễ suy luận ONNX đơn dòng, theo lô 256 dòng và phân rã chi phí quyết định đóng băng v1–v2 (nguồn: `docs/PIPELINE_FREEZE.md` và `docs/results/overhead_v2.json`)
 
-**Bảng 3.9.** Độ trễ suy luận một dòng (µs).
+| Thành phần / cấu hình đo | Đơn dòng (µs / truy vấn) | Theo lô lớn (µs / dòng) | Ghi chú cấu hình và quy tắc áp dụng |
+|---|---:|---:|---|
+| Logistic Regression (`V0`, 38 cột, ONNX v1) | 29,1 | 0,9 (lô 256) | Đối chứng tuyến tính giai đoạn v1 |
+| Random Forest 50 / 100 / 400 cây (`V0`, ONNX v1) | 28,2 / 31,9 / 43,7 | 1,6 / 2,5 / 6,3 (lô 256) | Chi phí gọi ONNX Runtime (~27–30 µs) chiếm phần chính |
+| MLP `64–32` (`V0`, 38 cột, ONNX đóng băng v1) | 48,1 (+3,0 đặc trưng = 51,0) | 1,8 (lô 256) | Hằng số đóng băng $c = 51,0$ µs của `freeze-v1` |
+| MLP `64–32` (`V2`, 23 cột, chỉ ONNX tại S08) | 42,78 | 0,68 (lô 256) | Khớp nhãn 100,0% với `scikit-learn`; tệp ONNX 16.414 byte |
+| Trích đặc trưng `CityContext` + `add_v2_columns` (S08) | 66,05 (lô 300 dòng) | 8,86 (lô 3.000 dòng) | Gồm `30,31` µs `CityContext.features` + `33,46` µs `add_v2_columns` |
+| Tổng `model_and_features` đóng băng v2 (Quy tắc `D8`) | 108,8347 | — | Lệch `+113,40% > 20%` so với 51 µs → áp dụng làm $c$ cho S10 |
+| Cổng tuyến tính `G2_pooled` (7 cột, thuần NumPy, S08) | 3,095 | — | Trung vị 7 vòng × 10.000 lần (S07: `2,953` µs), đạt ngưỡng $\le 5,0$ µs |
 
-| Mô hình | ONNX một dòng | Batch 256 dòng / dòng |
-|---|---:|---:|
-| Logistic Regression | 29,1 | 0,9 |
-| Random Forest 50 cây | 28,2 | 1,6 |
-| Random Forest 100 cây | 31,9 | 2,5 |
-| Random Forest 400 cây | 43,7 | 6,3 |
-| **MLP 64–32 (triển khai)** | **48,1** | **1,8** |
+Ba nhận xét kỹ thuật rút ra từ Bảng 3.17. Thứ nhất, bản thân thời gian suy luận mạng nơ-ron qua ONNX Runtime ở mức đơn dòng chỉ tốn `42,78` µs cho biến thể `V2` 23 cột (nhanh hơn `11,1%` so với `48,1` µs của `V0` 38 cột) và gần như không nhạy với độ lớn mô hình do chi phí chuyển tiếp qua khung gọi Python–C++ của ONNX Runtime (~`27`–`30` µs) chiếm tỷ trọng áp đảo; khi gom truy vấn thành lô 256 dòng, chi phí suy luận mỗi dòng hạ xuống chỉ còn `0,68` µs (`V2`) đến `1,8` µs (`V0`). Thứ hai, việc tổng chi phí `model_and_features` ở v2 tăng lên `108,8347` µs (kích hoạt Quy tắc `D8`) đến từ việc phép đo S08 tính trung thực toàn bộ chi phí khởi tạo và sao chép khung dữ liệu `pandas.DataFrame` trên lô 300 truy vấn (`66,05` µs/truy vấn, trong khi trên lô 3.000 truy vấn chi phí phân bổ này giảm còn `8,86` µs/truy vấn); giữ nguyên mức phạt `108,8347` µs giúp mọi tuyên bố $net > 1$ trên `hold2` và `hold2u` mang tính bảo thủ cao, không giả định hệ thống phải viết lại bước trích đặc trưng sang C++. Thứ ba, phép cổng tuyến tính `G2_pooled` thực thi bằng phép nhân vô hướng NumPy 7 chiều chỉ tiêu tốn `3,095` µs mỗi truy vấn — nhỏ hơn 35 lần chi phí mở cổng gọi mô hình — nên hoàn toàn khả thi để đứng chắn phía trước mọi yêu cầu định tuyến trực tuyến.
 
-Hai quan sát. Thứ nhất, độ trễ gần như không phụ thuộc kích thước mô hình: RF 50 cây và RF 400 cây chỉ chênh 15 µs, vì chi phí gọi ONNX Runtime (~27–30 µs) chiếm phần lớn. Vì vậy giảm số cây – khuyến nghị ban đầu của một reviewer – không cải thiện đáng kể net speedup; nhóm đã kiểm chứng và báo cáo lại. Thứ hai, chạy theo lô hạ chi phí xuống 1–6 µs/dòng, tức gần như miễn phí so với thời gian tìm đường.
+### 3.12. Kiểm thử hệ thống và ứng dụng minh hoạ
 
-### 3.11. Kiểm thử hệ thống và demo
+Toàn bộ ngăn xếp phần mềm sau khi nâng cấp lên cấu hình đóng băng `freeze-v2` được kiểm chứng đồng bộ từ kiểm thử đơn vị tự động đến giao diện bản đồ ngoại tuyến (`docs/sessions/reports/S12_REPORT.md`). Khi thực thi `python -m pytest -q`, toàn bộ `21` bài kiểm thử tự động trong 8 tệp thuộc thư mục `tests/` đều vượt qua hoàn toàn, trong đó bài kiểm thử tích hợp mới `tests/test_api_features_v2.py` đối chiếu trực tiếp vector 23 đặc trưng `V2` trích trực tuyến bởi tầng FastAPI với bảng đặc trưng huấn luyện ngoại tuyến trên 4 vùng (`da_nang`, `ha_noi`, `hue`, `ha_noi_big`, mỗi vùng 20 truy vấn) đạt sai số tuyệt đối dưới $10^{-6}$, và độ khớp dự đoán giữa mô hình `scikit-learn` với tệp xuất ONNX trong `ml/models/<slug>_deploy_v2/` đạt `100,0%` trên cả 7 vùng.
 
+Ở tầng phục vụ và giao diện trực quan, điểm cuối `GET /cities` đã được mở rộng từ hai vùng ban đầu lên đầy đủ `7` vùng đô thị hoạt động trong `ml.graphs.ALL` (`da_nang`, `ha_noi`, `ha_noi_big`, `vn_north`, `hai_phong`, `hue`, `ho_chi_minh`; hai vùng dưới ngưỡng 25.000 đỉnh là `can_tho` và `nha_trang` không triển khai). Dữ liệu bản đồ nền ngoại tuyến định dạng GeoJSON có dung lượng từ `4,53` MB (`hue`) đến `20,28` MB (`ha_noi_big`), riêng mạng liên tỉnh `vn_north` áp dụng tham số giản lược hiển thị `--min-edge-m 60` (lọc các đoạn ngắn dưới 60 m chỉ trên lớp vẽ bản đồ, giữ nguyên 100% cạnh khi tìm đường C++) để giảm dung lượng từ `50,78` MB xuống `29,87` MB kèm ghi chú tường minh trên giao diện. Kiểm thử thực thi đầu–cuối điểm cuối `POST /query` trên cả hai nhánh cổng xác nhận các truy vấn ngắn (`0,14`–`0,46` km, thời gian mặc định dự đoán $\hat T_{base} \le 0,06$ ms $< θ = 1,5779$ ms) đóng cổng với chi phí hiển thị `3,1` µs, trong khi các truy vấn dài (`28`–`95` km, $\hat T_{base} = 3$–$42$ ms $> θ$) mở cổng gọi mô hình ONNX với tổng chi phí hiển thị `111,93` µs (`108,83` + `3,095` µs); thời gian phản hồi tổng thể khi bộ đệm ấm đạt `0,22`–`0,27` s ở các vùng nhỏ, `0,59`–`1,11` s ở `ho_chi_minh` và `ha_noi_big`, và `2,22` s ở `vn_north` (dưới ngưỡng 3 giây, trong đó phần lớn thời gian nằm ở thao tác nạp lại tệp đồ thị của tiến trình `solve` C++ độc lập). Hình 3.11 và Hình 3.12 minh hoạ trực quan hai nhánh quyết định đóng cổng và mở cổng trên giao diện bản đồ ngoại tuyến của hệ thống.
 
-Demo chạy thật ba thuật toán trên bản đồ offline, gọi đúng binary benchmark, và áp đúng cấu hình đóng băng: MLP ONNX, cổng 10 km, 51 µs.
+![Hình 3.11. Minh hoạ nhánh truy vấn dưới ngưỡng cổng trên ứng dụng bản đồ ngoại tuyến: hệ thống không gọi mô hình ONNX mà chạy thẳng thuật toán cố định mặc định](figures/demo_gated.png)
 
-![Hình 3.6. Truy vấn dưới cổng: không gọi mô hình, dùng thuật toán cố định tốt nhất](figures/demo_gated.png)
+![Hình 3.12. Minh hoạ nhánh truy vấn vượt ngưỡng cổng trên ứng dụng bản đồ ngoại tuyến: hệ thống gọi mô hình MLP và thực thi thuật toán được chọn](figures/demo_ha_noi.png)
 
-![Hình 3.7. Truy vấn trên cổng: MLP chọn A* với độ tin cậy 77%](figures/demo_ha_noi.png)
-
-Hai ảnh cho thấy đúng hai nhánh của chính sách. Ở truy vấn 8,30 km (dưới cổng), hệ thống không gọi mô hình, chạy Bidirectional và ghi rõ chi phí quyết định ~3 µs. Ở truy vấn 18,58 km, hệ thống gọi MLP, mô hình chọn A* với 77% và A* thắng thật (1,16 ms so với 10,6 ms của Dijkstra).
+Tổng kết lại toàn bộ thực nghiệm của Chương 3 trên chín vùng đô thị khảo sát (bảy vùng hoạt động, `65.000` lượt kiểm tra đường đi ngắn nhất 0 sai lệch và hai thế hệ tập kiểm tra đóng băng độc lập), bài toán chọn thuật toán tìm đường không chỉ mục theo từng truy vấn thể hiện một ranh giới thực nghiệm nhất quán và giải thích được bằng phân tích hoà vốn. Dưới mức phạt chi phí quyết định bảo thủ `108,8347` µs cộng `3,095` µs cổng và quy tắc lấy giá trị thấp hơn giữa hai baseline `B_dev`/`B_hold`, toàn bộ 3/3 vùng đô thị quy mô lớn trên 80.000 đỉnh (`ho_chi_minh` `1,041`, `ha_noi_big` `1,040`, `vn_north` `1,028` trên `hold2`; `1,046`, `1,070`, `1,051` trên `hold2u`) đều thu được lợi ích ròng có khoảng tin cậy 95% nằm trọn trên `1,00` và không cần hạn ngạch truy vấn xa ($p^* = 0,0\%$), trong khi cả 4/4 vùng từ `50.909` đỉnh trở xuống đều có $net \le 1$ (`0,979`–`0,997`) do $\varphi \cdot h < \rho$. Chẩn đoán lệch phiên đo làm sáng tỏ nguyên nhân đảo chiều baseline từ `astar` sang `bidir` trên vùng `ha_noi_big`, chứng minh mức tăng tốc thực chất so với `B_hold = bidir` là `1,048` (`hold1`) và `1,040`–`1,070` (`hold2`/`hold2u`) thay vì con số `1,089` tính theo `B_dev` bị trôi nhiệt ở v1. Cổng chi phí tuyến tính học được `G2` (`3,095` µs) vượt qua cổng cố định 10 km có ý nghĩa thống kê ở cả chế độ nội vùng (`+0,0142`) lẫn chế độ chuyển giao (`+0,0258`). Đặc biệt, biểu diễn đặc trưng vô hướng kết hợp ngữ cảnh đồ thị `V2` cùng huấn luyện gộp LOGO đã khắc phục thất bại chuyển giao đơn nguồn của v1 (`0,820`–`0,962`), đạt trung bình `1,003` chỉ với `100` truy vấn chọn mặc định (`F100`) và đạt `1,008` tại `F+(300)` (sát mức `1,009` của mô hình nội vùng `3.000` truy vấn), đồng thời cho phép dự báo điều kiện hoà vốn từ mẫu thử `300` truy vấn với độ chính xác quyết định `92,9%`–`100,0%` (dù sai số định lượng `MAE` của công thức `P1` chưa thấp hơn hằng số `1,00`). Cuối cùng, thí nghiệm ALT dưới trọng số thời gian động xác nhận `alt_fresh` luôn nhanh gấp `5,33×`–`7,69×` A* khiến bộ chọn trên Portfolio 5 đạt `0/6` tổ hợp có lãi, nhưng cũng chỉ ra `alt_stale` thua ngược Bidirectional `1,59×`–`1,87×` dưới ùn tắc toàn cục, định vị rõ phạm vi ứng dụng thực tế của từng phương pháp.
 
 ---
 
 ## CHƯƠNG 4. THẢO LUẬN
 
-### 4.1. Ba chế độ của bài toán chọn thuật toán
+### 4.1. Chế độ của bài toán chọn thuật toán theo phân tích hoà vốn
 
-Kết quả thực nghiệm cho phép phát biểu một quy tắc định lượng theo độ đắt của truy vấn. Khi truy vấn rẻ (dưới khoảng 1 ms), chi phí quyết định, tức thời gian suy luận của mô hình cho mỗi lần gọi, lớn hơn phần lợi tiềm năng, nên chọn thuật toán không có lãi và nên dùng một luật cố định; đây là trường hợp của Đà Nẵng và Hà Nội. Khi truy vấn đắt vừa (2–10 ms), headroom, tức phần thời gian tối đa có thể tiết kiệm nhờ luôn chọn đúng thuật toán, lớn trong khi chi phí quyết định chiếm tỉ lệ nhỏ, nên việc chọn có lãi rõ. Hà Nội mở rộng thuộc nhóm này, với mức giảm 8,2% tổng thời gian và 12,3% p95 (phân vị 95 của thời gian truy vấn). Khi truy vấn rất đắt nhưng ít lựa chọn (trên 10 ms), chi phí quyết định không đáng kể nhưng headroom co lại, nhiều khả năng vì một thuật toán đã gần tối ưu, như oracle (bộ chọn lý tưởng) chỉ đạt 1,122 ở 297k so với 1,211 ở 116k. Việc chọn vẫn có lãi nhưng ít hơn, với mức giảm 6,2% tổng thời gian ở Bắc Bộ.
+Kết quả thực nghiệm xuyên suốt bảy vùng đô thị hoạt động trên cả hai thế hệ tập kiểm tra cho phép phân chia hành vi của bài toán chọn thuật toán tìm đường không chỉ mục thành ba chế độ rõ rệt theo độ đắt thời gian của truy vấn và biên lợi ích tối đa của tập thuật toán (Bảng 3.9). Ở chế độ truy vấn rẻ (thời gian mặc định trung bình $\bar T_{base}$ khoảng `0,50`–`1,37` ms trên bốn vùng từ `24.576` đến `50.909` đỉnh gồm Đà Nẵng, Huế, Hải Phòng và Hà Nội), chi phí quyết định chiếm tỉ trọng đáng kể so với phần thời gian tìm đường có thể rút ngắn, nên mọi cấu hình chọn đều rơi vào vùng $net \le 1$ (`0,979`–`0,997` trên `hold2`) và lựa chọn kỹ thuật đúng là chạy thẳng thuật toán cố định Bidirectional. Ở chế độ truy vấn đắt vừa trên mạng đô thị dày nhiều hành lang song song ($\bar T_{base}$ khoảng `2,26`–`2,38` ms tại TP. Hồ Chí Minh `82.451` đỉnh và Hà Nội mở rộng `116.073` đỉnh), A* và Bidirectional bù trừ mạnh cho nhau tạo ra biên lợi ích lớn ($h = 12,44\%$–$18,26\%$ theo mốc bảo thủ), giúp bộ chọn đạt lãi ròng cao nhất (`1,041` và `1,040` trên `hold2`; `1,046` và `1,070` trên `hold2u`). Ở chế độ truy vấn rất đắt trên mạng liên tỉnh thưa ($\bar T_{base} = 6,82$ ms tại Bắc Bộ `297.114` đỉnh), chi phí quyết định trở nên nhỏ tương đối ($\rho = 1,22\%$) nhưng các hành lang quốc lộ dài ít nhánh thay thế làm biên lợi ích của `oracle` co lại còn $h = 9,39\%$, nên tốc độ tăng ròng vẫn dương vững chắc nhưng nhỏ hơn vùng đô thị dày (`1,028` trên `hold2` và `1,051` trên `hold2u`, với phân vị thứ 95 cải thiện `+4,38%` và `+14,11%`).
 
-Quy tắc này giải thích vì sao đường cong net speedup theo quy mô không đơn điệu. Nó cũng cho người thiết kế hệ thống một tiêu chí đo được trước khi quyết định có cài bộ chọn hay không. Cụ thể, cần đo headroom $h$ và chi phí quyết định tương đối $\rho$ (chi phí các lần gọi mô hình tính theo tỉ lệ so với thời gian truy vấn trung bình), rồi chỉ cài bộ chọn nếu $\varphi h > \rho$, trong đó $\varphi$ là tỉ lệ headroom mà mô hình khai thác được và $\varphi \approx 0{,}5$ là mức thực nghiệm trên dữ liệu này. Ở 297k, $\varphi h = 6{,}5\%$ vẫn lớn hơn $\rho = 0{,}31\%$ nên bộ chọn vẫn có lãi.
+Ba chế độ trên được thống nhất về mặt định lượng thông qua phân tích hoà vốn $net = 1 / (1 - \varphi \cdot h + \rho)$, trong đó điều kiện cần và đủ để việc chọn thuật toán sinh lãi ròng ($net > 1$) là $\varphi \cdot h > \rho$. Cần nhấn mạnh đúng bản chất phương pháp luận: đẳng thức này là một phép phân rã đại số chính xác có giá trị chẩn đoán hậu nghiệm (bóc tách rạch ròi lỗi do thiếu biên lợi ích $h$, lỗi do chất lượng phân lớp $\varphi$ thấp, hay lỗi do chi phí suy luận $\rho$ quá đắt), không phải một tiên đề tự thân dự báo được tương lai khi chưa biết $\varphi$. Giá trị dự báo thực sự trước khi huấn luyện đã được kiểm định riêng bằng giao thức mẫu thử ở Mục 3.6 (Bảng 3.10) và phải được kết luận tách bạch theo bằng chứng trên `hold2`: với mẫu thử nhỏ $N = 300$ truy vấn, bộ dự báo `P2` (chấm trực tiếp mô hình huấn luyện gộp không mẫu đích trên mẫu thử) thắng đồng thời cả hai mốc đối chứng ngây thơ về sai số định lượng trên bảy vùng chiều dài (`MAE = 0,0200` so với `0,0246` của hằng số `1,00` và `0,0322` của trung bình vùng khác; độ chính xác quyết định `92,9%`), xác nhận khả năng dự báo định lượng khi kết hợp với mô hình gộp; ngược lại, bộ dự báo công thức không cần mô hình `P1` tuy đạt độ chính xác phân loại quyết định triển khai ($net > 1$) tuyệt đối `100,0%` trên cả `7/7` vùng chiều dài lẫn `13/13` điểm Portfolio 3, nhưng sai số định lượng `MAE` (`0,0320` và `0,0295`) chưa thắng được đối chứng hằng số `net = 1,00` (`0,0223` và `0,0182`). Do đó, công thức `P1` chỉ nên dùng làm bộ sàng lọc quyết định nhị phân có/không triển khai, còn ước lượng biên độ lãi ròng cụ thể trên vùng mới cần dựa vào phép đo thử `P2`.
 
-### 4.2. Vì sao lợi ích khiêm tốn ở quy mô nhỏ
+### 4.2. Vì sao lợi ích khiêm tốn hoặc âm ở quy mô nhỏ và vừa
 
-Lợi ích ở quy mô nhỏ khiêm tốn do ba nguyên nhân cộng lại. Thứ nhất, thời gian tìm đường nhỏ: ở 24k đỉnh, median (trung vị thời gian truy vấn) chỉ 0,67 ms, nên chi phí quyết định 51 µs chiếm 7,6% thời gian đó. Thứ hai, headroom nhỏ: oracle chỉ đạt 1,104 vì ba thuật toán tương đối ngang nhau trên mạng đô thị nhỏ. Thứ ba, nhiễu đo cùng bậc với tín hiệu: ở nhiều truy vấn, chênh lệch giữa các thuật toán dưới 0,1 ms, trong khi nhãn thuật toán nhanh nhất có thể đổi ở khoảng 7–8% truy vấn khi chia đôi số lần đo. Ở quy mô lớn, cả ba nguyên nhân đảo chiều: truy vấn đắt hơn, headroom lớn hơn và nhiễu tương đối nhỏ hơn.
+Việc mở rộng thực nghiệm từ bốn vùng ban đầu lên chín vùng khảo sát (trong đó Cần Thơ `17.204` đỉnh và Nha Trang `18.505` đỉnh bị sàng lọc ngay từ bước dựng đồ thị do dưới ngưỡng 25.000 đỉnh, còn bốn vùng Đà Nẵng `24.576`, Huế `26.075`, Hải Phòng `30.513` và Hà Nội `50.909` đỉnh đều cho $net \le 1$ từ `0,979` đến `0,997` trên `hold2` và `0,982` đến `0,994` trên `hold2u`) khẳng định việc không có lãi ở quy mô nhỏ và vừa là đặc tính mang tính cấu trúc, đến từ ba nguyên nhân cộng hưởng. Thứ nhất, quỹ thời gian tuyệt đối của mỗi truy vấn quá ngắn: trên bốn vùng này, trung vị thời gian chạy của Bidirectional trên tập `dev` chỉ nằm trong khoảng `0,289`–`0,556` ms (Bảng 3.3) và trung bình trên `hold2` chỉ đạt `0,500`–`1,372` ms (Bảng 3.9), khiến một lần gọi mô hình `108,8347` µs cộng `3,095` µs cổng đã tiêu tốn tương đương 8%–22% thời gian trung bình của một truy vấn đơn lẻ. Thứ hai, khả năng phân tách thuật toán từ đặc trưng trước khi chạy rất hạn chế trên hành lang đô thị ngắn: dù biên lợi ích lý tưởng $h$ không bằng không (`8,28%`–`12,31%` trên `hold2`), sự khác biệt giữa A* và Bidirectional trên quãng đường vài kilômét phụ thuộc mạnh vào chi tiết nút giao cục bộ nằm sâu bên trong hành lang mà 16 mốc biên và bậc đỉnh hai đầu không phản ánh hết, làm hệ số khai thác có cổng $\varphi$ chỉ đạt `-0,016` đến `0,127` ($\varphi \cdot h \le 1,22\% < \rho$). Thứ ba, chênh lệch tuyệt đối giữa thuật toán về nhất và về nhì trên các truy vấn ngắn thường dưới `0,1` ms, nằm sát biên độ dao động vi mô của bộ nhớ đệm hệ điều hành (`2,0%`–`6,1%` nhãn đổi khi chia đôi lần chạy ở Bảng 3.1). Khi quy mô vùng vượt ngưỡng 80.000 đỉnh (`ho_chi_minh`, `ha_noi_big`, `vn_north`), cả ba yếu tố cùng đảo chiều: thời gian chạy trung bình tăng lên `2,26`–`6,82` ms, tín hiệu độ thẳng hành lang qua mốc rõ nét đẩy $\varphi$ lên `0,318`–`0,462`, và phần tiết kiệm hàng mili-giây ở đuôi phân phối vượt xa chi phí suy luận.
 
-### 4.3. Bài học từ ALT: portfolio quyết định giá trị của bộ chọn
+### 4.3. Bài học từ ALT dưới trọng số tĩnh và trọng số thời gian động
 
-Kết quả ALT (Mục 3.9) là bài học quan trọng nhất về mặt phương pháp. ALT là thuật toán A* dùng heuristic landmark hai chiều, còn portfolio là tập các thuật toán mà bộ chọn được phép lựa chọn. Một bộ chọn chỉ có ý nghĩa khi các lựa chọn trong portfolio so kè được với nhau. Nếu một thuật toán áp đảo, headroom tiến về 0 và ngay cả một bộ chọn hoàn hảo cũng không bù nổi chi phí quyết định: sau khi trừ 51 µs cho mỗi lần gọi, bộ chọn hoàn hảo trên bốn thuật toán chỉ đạt 0,914 so với luôn dùng ALT khi gọi mô hình cho mọi truy vấn, và 0,973 khi dùng cổng 10 km. Nhận định này có thể mở rộng, như một giả thuyết chưa được kiểm chứng trong đề tài, cho các hệ thống định tuyến thương mại: khi một engine đã dùng CH (Contraction Hierarchies) hoặc MLD (Multi-Level Dijkstra), headroom giữa các biến thể của nó có thể rất nhỏ.
+Sự kết hợp giữa thí nghiệm ALT tĩnh ở v1 (Bảng 3.15) và thí nghiệm ALT lỗi thời dưới trọng số thời gian biến động ở v2 (Mục 3.10, Bảng 3.16) mang lại bức tranh hoàn chỉnh về mối quan hệ giữa tiền xử lý chỉ mục đồ thị và học máy chọn thuật toán. Dưới trọng số chiều dài tĩnh trên vùng `116.073` đỉnh, ALT dùng 16 landmark hai chiều nhanh gấp `5,1` lần A* và nén biên lợi ích của tập bốn thuật toán từ `19,3%` xuống `0,41%`, tới mức ngay cả bộ chọn lý tưởng `oracle` sau khi trừ `51` µs cũng lỗ ròng (`0,914` không cổng và `0,973` có cổng 10 km). Sang kịch bản trọng số thời gian động trên tập độc lập `hold2`, câu hỏi "ALT còn áp đảo hay không" có câu trả lời phân nhánh rõ ràng theo trạng thái cập nhật của bảng mốc: nếu hệ thống được phép tính lại bảng landmark khớp với trọng số hiện hành (`alt_fresh`), ALT tiếp tục áp đảo tuyệt đối ở cả `6/6` tổ hợp (nhanh gấp `5,33×`–`7,69×` A* và `1,97×`–`2,89×` Bidirectional), khiến bộ chọn học máy trên Portfolio 5 thuật toán không có bất kỳ tổ hợp nào đạt lãi ròng (`0/6` tổ hợp có $net > 1$, đạt `0,942`–`0,989` dưới cổng `G2`).
 
-### 4.4. Hạn chế
+Tuy nhiên, khi bảng landmark bị giữ cố định ở trạng thái đường thông thoáng (`alt_stale`) trong lúc giao thông biến động, ALT không còn luôn luôn áp đảo. Dưới sự cố cục bộ (`tinc`, chỉ `2,28%`–`11,74%` số cạnh bị nhân ba thời gian), độ chặt cận dưới `lb/d` giữ ở mức `0,795`–`0,853` nên `alt_stale` vẫn thắng áp đảo (`3,54×`–`5,55×` A* và nhanh hơn Bidirectional trên cả ba vùng) và không cần tính lại bảng mốc thường xuyên (ngưỡng hoà vốn tiền xử lý lên tới `7.890`–`30.207` truy vấn). Ngược lại, dưới ùn tắc giờ cao điểm toàn cục (`tpeak`), độ chặt `lb/d` của bảng mốc thông thoáng rơi xuống `0,500`–`0,540` làm `alt_stale` mở rộng quá nhiều đỉnh và thua ngược Bidirectional Dijkstra không chỉ mục từ `1,59×` đến `1,87×` trên cả ba vùng. Ngay cả trong tình huống `alt_stale` suy biến đó, lời giải kỹ thuật tối ưu vẫn không phải là gắn mô hình phân loại chọn từng truy vấn, mà là chạy lại 32 cây Dijkstra để cập nhật `alt_fresh`: chi phí tính lại chỉ mất `1,45`–`7,09` s và thu hồi vốn chỉ sau `1.759`–`3.563` truy vấn (tương đương vài giây lưu lượng của một máy chủ bản đồ). Kết quả này định vị trung thực rằng học máy chọn giữa các thuật toán cơ bản chỉ có đất dụng võ khi kiến trúc hệ thống không duy trì chỉ mục landmark theo từng hàm trọng số động.
 
-1. Mô hình không chuyển giao được giữa các thành phố: net speedup khi huấn luyện trên một đồ thị rồi chấm trên đồ thị khác nhỏ hơn 1,0 ở mọi hướng, nên mô hình phải được huấn luyện lại cho từng đồ thị.
-2. Portfolio chỉ gồm ba thuật toán cơ bản. Ở đồ thị 116k, ALT nhanh hơn A* 5,1 lần nhưng làm headroom giảm còn 0,4%, nên không thể vừa đưa ALT vào portfolio vừa giữ được giá trị của bài toán chọn. Các thuật toán công nghiệp như CH, MLD và CRP (Customizable Route Planning) nằm ngoài phạm vi đề tài.
-3. Phép đo chỉ thực hiện trên một máy, một luồng. Số đo tuyệt đối sẽ khác trên CPU khác, còn các kết luận định tính (chi phí quyết định gần như không đổi, lợi ích phụ thuộc headroom) nhiều khả năng giữ nguyên nhưng chưa được kiểm chứng trên máy khác.
-4. Trọng số của đồ thị chính là chiều dài đoạn đường. Thí nghiệm trọng số thời gian ở Phụ lục C cho thấy khi chuyển sang trọng số giờ cao điểm, tỉ lệ truy vấn mà A* thắng gần như biến mất, headroom giảm còn 1,7–3,4% và bộ chọn không còn lãi; tuy nhiên bảng tốc độ dùng trong thí nghiệm là giả định, chưa phải dữ liệu giao thông thật.
-5. Cơ cấu truy vấn do nhóm thiết kế theo tỉ lệ 30/40/30 giữa các tầng khoảng cách. Tỉ lệ này ảnh hưởng trực tiếp đến net speedup tổng, nên báo cáo tách kết quả theo tầng để người đọc có thể tự cân lại theo cơ cấu khác.
-6. Đề tài chưa có baseline thương mại. So sánh với OSRM hoặc GraphHopper trên cùng bộ truy vấn là việc nên làm, nhưng vượt phạm vi của một đồ án 2 tín chỉ.
+### 4.4. Vai trò thực chất và giới hạn biên của học máy
 
-### 4.5. Hướng phát triển
+Một đóng góp nhận thức luận cốt lõi của đề tài — được rút ra từ chính các kết quả dương lẫn kết quả âm trên bảy vùng đô thị — có thể tóm lược trong hai mệnh đề thực nghiệm: *học máy quyết định khi nào đáng gọi học máy*, và *giá trị ròng của bộ chọn học máy luôn bị chặn trên bởi biên lợi ích của tập thuật toán cùng cơ cấu độ đắt của luồng truy vấn*. Ở mệnh đề thứ nhất, việc đặt trực tiếp một mạng phân loại MLP `64–32` (`108,8347` µs) lên toàn bộ luồng yêu cầu (`G0`) gây lỗ nặng trên trung bình bảy vùng (`net = 0,9441`, độ trễ trung vị xấu đi `-12,81%`), và ngay cả quy tắc ngưỡng khoảng cách thủ công 10 km (`G1`) cũng vẫn để trung bình bảy vùng dưới mức hoà vốn (`0,9947` nội vùng và `0,9771` ở chế độ chuyển giao `F100`, Bảng 3.11). Chính tầng học máy thứ nhất — cổng hồi quy tuyến tính `G2` học từ phân tích hoà vốn với chi phí thực thi chỉ `3,095` µs — đã giải bài toán phân bổ ngân sách suy luận khi tự động đóng `91,8%`–`96,0%` truy vấn ở các vùng nhỏ để triệt tiêu tổn thất chi phí, đồng thời mở `36,1%`–`73,6%` truy vấn đủ đắt (kể cả dưới 10 km) ở các vùng lớn, nâng kết quả độc lập trên `hold2` thêm `+0,0142` điểm (CI 95% `[+0,0121; +0,0163]`) ở nội vùng và `+0,0258` điểm (`[+0,0225; +0,0289]`) ở chuyển giao `F100`. Kết hợp với đặc trưng vô hướng và ngữ cảnh đồ thị `V2` (23 cột), mô hình học máy gộp đã xoá bỏ rào cản không chuyển giao được của v1 (`0,820`–`0,962`), đạt `1,003` chỉ với `100` truy vấn chọn mặc định và đạt `1,008` khi gộp thêm `300` truy vấn đích (ngang mức `1,009` của `3.000` truy vấn nội vùng, Bảng 3.13), đồng thời cho phép bộ dự báo `P2` ước lượng trước hiệu năng từ `300` truy vấn mẫu thử với `MAE = 0,0200`.
 
-Có bốn hướng phát triển. Hướng thứ nhất là dùng trọng số theo thời gian với dữ liệu tốc độ thật (giờ cao điểm, loại đường) thay cho bảng giả định ở Phụ lục C. Hướng thứ hai là xây dựng bộ chọn theo chi phí dự đoán thay vì cổng khoảng cách, tức dự đoán thời gian của thuật toán cố định rồi chỉ gọi mô hình khi giá trị dự đoán vượt một ngưỡng tính bằng ms. Hướng thứ ba là dùng portfolio có ALT nhưng giới hạn phạm vi, chẳng hạn chỉ bật ALT cho truy vấn rất dài và giữ A*/Bidirectional cho phần còn lại; khi đó bài toán chọn có thể trở lại có ý nghĩa. Hướng thứ tư là phục vụ theo lô nhiều truy vấn, chẳng hạn bài toán $k$ nguồn × $m$ đích (điểm hẹn nhóm), nơi chi phí quyết định trên mỗi truy vấn giảm xuống 1–2 µs.
+Ở mệnh đề thứ hai, việc báo cáo trung thực `4/7` vùng quy mô nhỏ có $net \le 1$ và `6/6` tổ hợp ALT Portfolio 5 có $net < 1$ không phải là thất bại của quá trình huấn luyện, mà là sự xác nhận thực nghiệm đối với cận trên toán học của bài toán chọn thuật toán. Không một kiến trúc phân lớp nào có thể sinh lãi ròng khi biên lợi ích tối đa $h$ của tập ứng viên nhỏ hơn hoặc xấp xỉ tỉ lệ chi phí quyết định $\rho$ — dù sự co hẹp của $h$ đến từ một thuật toán có chỉ mục thống trị toàn cục như `alt_fresh` (Bảng 3.16), từ sự mất hiệu lực của heuristic A* dưới trọng số thời gian không chỉ mục (`h = 1,56%`–`4,74%`), hay từ quy mô đồ thị nhỏ khiến truy vấn kết thúc dưới 1 ms (Bảng 3.9). Tương tự, đường cong cơ cấu truy vấn ở Bảng 3.8 và phép đối chiếu tập tự nhiên `hold2u` chứng minh phân bố độ đắt của luồng truy vấn quyết định biên độ thu hồi thực tế: trên bốn vùng nhỏ, thay đổi tỉ lệ truy vấn xa từ `0%` lên `60%` vẫn không tạo ra điểm hoà vốn ($p^*$ không đạt), trong khi trên ba vùng lớn trên `80.000` đỉnh, cổng `G2` giữ $net > 1$ ngay từ $p = 0\%$ ($p^* = 0,0\%$) và nâng lợi ích ròng từ `1,028`–`1,041` ở cơ cấu phân tầng 30/40/30 lên `1,046`–`1,070` dưới phân phối lấy mẫu đều tự nhiên `hold2u` (nơi `67,9%`–`94,0%` truy vấn có cự ly trên 10 km). Việc xác định chính xác ranh giới nơi học máy có giá trị và nơi một thuật toán cố định hoặc một bước tính lại chỉ mục đơn giản thắng thế chính là câu trả lời khoa học đầy đủ nhất cho đề tài.
+
+### 4.5. Hạn chế
+
+1. Toàn bộ phép đo thời gian mới được thực hiện trên một máy tính duy nhất (`Intel Core i7-9850H`, chạy đơn luồng). Mặc dù các tỉ số tương đối và điều kiện phân tích hoà vốn $\varphi \cdot h > \rho$ gắn với cấu trúc thuật toán, các hằng số thời gian tuyệt đối (như ngưỡng $θ = 1,5779$ ms hay chi phí `108,8347` µs) sẽ thay đổi trên kiến trúc vi xử lý và hệ thống bộ nhớ đệm khác, chưa được kiểm chứng lặp lại trên máy thứ hai.
+2. Hiện tượng lệch phiên đo vật lý trên máy tính xách tay do giới hạn nhiệt và băng thông bộ nhớ đệm L3 là có thật và tác động bất đối xứng mạnh hơn lên Bidirectional Dijkstra so với A* (Bảng 3.2). Giao thức v2 đã kiểm soát hiện tượng này bằng khoá đo độc quyền, kiểm định canary $\le 10\%$, chia nhỏ cửa sổ đo kèm chèn 500 truy vấn `dev` xen kẽ và quy tắc lấy số thấp hơn giữa `B_dev` và `B_hold`, song tệp `dev` gốc của vùng `ha_noi_big` kế thừa từ v1 vẫn mang nhãn bị lệch phiên và độ trôi đồng hướng giữa các ngày đo khác nhau vẫn hiện diện ở mức `5,5%`–`33,6%`.
+3. Toàn bộ bài toán chính chỉ xét một họ trọng số là chiều dài đoạn đường tính bằng mét. Hai chế độ trọng số thời gian (`tpeak`, `tinc` ở Mục 3.10 và khảo sát ở Phụ lục C) dựa trên bảng vận tốc giả định theo cấp đường và mô hình nhiễu tổng hợp chứ chưa sử dụng dữ liệu tốc độ giao thông GPS thực tế hoặc khai thác đầy đủ nhãn `maxspeed` trên từng đoạn đường.
+4. Đề tài chưa đối chiếu tốc độ tuyệt đối trên cùng tập truy vấn với các động cơ định tuyến công nghiệp sử dụng tiền xử lý phân cấp nặng như OSRM (Contraction Hierarchies, Multi-Level Dijkstra) hoặc GraphHopper.
+5. Cơ cấu truy vấn 30/40/30 của các tập `dev`, `hold1` và `hold2` là phân phối phân tầng do nhóm thiết kế để cân bằng ba dải khoảng cách; hạn chế này đã được kiểm soát và bù đắp bằng tập kiểm tra lấy mẫu đều tự nhiên `hold2u` cùng phép phân tích gán lại trọng số liên tục trên dải `p ∈ [0%, 60%]` (Bảng 3.8).
+6. Mọi mạng đường trong báo cáo đều là vùng đô thị cắt theo hộp giới hạn kinh vĩ độ (bbox) chứ không cắt theo ranh giới hành chính tự nhiên, trong đó ba vùng phía Bắc (`ha_noi`, `ha_noi_big`, `vn_north`) có quan hệ lồng nhau về mặt địa lý. Ngoài ra, quy mô chín vùng khảo sát (với bảy vùng đạt chuẩn hoạt động) vẫn là một cỡ mẫu nhỏ đối với việc học quy luật tổng quát ở tầng bốn đặc trưng ngữ cảnh cấp đồ thị `g_*`.
+
+### 4.6. Hướng phát triển
+
+Bốn hướng phát triển trực tiếp được mở ra từ kết quả và hạn chế của đề tài. Hướng thứ nhất là mở rộng nền tảng benchmark sang các thuật toán tiền xử lý phân cấp công nghiệp gồm Contraction Hierarchies (CH) và Multi-Level Dijkstra (MLD), đồng thời đối chiếu trực tiếp thông lượng và chi phí cập nhật trọng số với OSRM và GraphHopper trên cùng dữ liệu mạng đường Việt Nam. Hướng thứ hai là tích hợp dữ liệu vận tốc giao thông thực tế theo khung giờ kết hợp khai thác thuộc tính `maxspeed` thực trên OpenStreetMap, qua đó thiết kế các hàm cận dưới A* chặt hơn cho trọng số thời gian (chẳng hạn vận tốc cực đại theo vùng hoặc lưới phân vùng) thay vì dùng một vận tốc tối đa toàn cục làm suy yếu A*. Hướng thứ ba là triển khai bộ chọn cho các tác vụ định tuyến theo lô nhiều nguồn–nhiều đích kích thước $k \times m$ như bài toán gợi ý điểm hẹn nhóm công bằng (Mục 1.6): theo số đo ở Bảng 3.17, khi gom lô 256 truy vấn và phân bổ chi phí khởi tạo bảng đặc trưng trên lô lớn, độ trễ suy luận ONNX giảm xuống chỉ còn `0,68`–`1,8` µs/dòng, mở rộng đáng kể vùng có lãi $\varphi \cdot h > \rho$ sang cả các đồ thị quy mô vừa. Hướng thứ tư là chuyển binary giải đường đi C++17 sang chế độ tiến trình dịch vụ giữ đồ thị thường trú trong bộ nhớ để loại bỏ thời gian nạp tệp `0,2`–`2,2` s ở tầng minh hoạ trực tuyến và kiểm chứng chéo toàn bộ ngưỡng hoà vốn trên các thế hệ máy chủ độc lập.
 
 ---
 
 ## KẾT LUẬN
 
+Đề tài đặt câu hỏi liệu một mô hình học máy gọn nhẹ có thể chọn thuật toán tìm đường ngắn nhất không chỉ mục (Dijkstra, A*, Bidirectional Dijkstra) theo từng truy vấn tốt hơn mọi lựa chọn cố định sau khi đã trừ đầy đủ chi phí trích đặc trưng và suy luận hay không, chính sách đó chuyển giao được tới đâu qua các vùng đô thị khác nhau, và giới hạn của cách tiếp cận này nằm ở đâu khi đối mặt với thuật toán dùng chỉ mục ALT dưới trọng số động. Dựa trên thực nghiệm có kiểm soát nhiễu trên chín vùng đô thị OpenStreetMap Việt Nam cắt theo bbox (`17.204`–`297.114` đỉnh, với bảy vùng đạt chuẩn hoạt động $\ge 25.000$ đỉnh), `65.000` lượt kiểm tra đường đi ngắn nhất 0 sai lệch và hai thế hệ tập kiểm tra độc lập đóng băng trước khi sinh dữ liệu (`hold1` ở `freeze-v1` và `hold2`, `hold2u` ở `freeze-v2`), câu trả lời là có lợi ích thực chất và chuyển giao được trên các vùng đô thị quy mô lớn, với ranh giới hoà vốn được xác định tường minh bằng số liệu.
 
-Đề tài đặt ra câu hỏi liệu một mô hình học máy nhẹ có chọn được thuật toán tìm đường nhanh nhất cho từng truy vấn hay không, và lợi ích đó có bền vững hay không. Dựa trên 20.000 truy vấn và bốn đồ thị có từ 24.576 đến 297.114 đỉnh, câu trả lời là có, nhưng chỉ trong những điều kiện nhất định.
+Sáu kết quả chính của đề tài được tổng kết như sau:
 
-Kết quả chính như sau.
+1. Nền tảng đo và kiểm chứng: Hệ thống benchmark C++17 trên cấu trúc CSR với khoá đo cách ly tiến trình, kiểm soát nguồn AC, kiểm định canary đầu–cuối cửa sổ ($\le 10\%$) và `21` bài kiểm thử tự động `pytest` đạt `0` sai lệch đường đi ngắn nhất trên toàn bộ `65.000` lượt kiểm tra truy vấn–chế độ và độ trùng nhãn chia đôi `92,30%`–`98,07%` trên cả 11 tập đo của các vùng hoạt động.
+2. Hiệu năng chọn thuật toán nội vùng (v1 và v2): Ở mốc đóng băng v1 (`hold1`, cổng 10 km, `51` µs), mô hình đạt `1,089` ở `116.073` đỉnh (hoặc `1,048` `[1,030; 1,068]` khi đối chiếu nghiêm ngặt với `B_hold1 = bidir`), `1,066` ở `297.114` đỉnh và không có lãi ở hai vùng nhỏ (`0,991` và `1,005`). Ở đánh giá xác nhận v2 (`hold2` phân tầng và `hold2u` tự nhiên, chi phí bảo thủ `108,8347` + `3,095` µs, lấy giá trị thấp hơn giữa `B_dev` và `B_hold`), toàn bộ `3/3` vùng trên `80.000` đỉnh đều đạt $net > 1$ với cận dưới khoảng tin cậy 95% $> 1$ trên cả hai phân phối (`ho_chi_minh` `1,041` / `1,046`; `ha_noi_big` `1,040` / `1,070`; `vn_north` `1,028` / `1,051`; ngưỡng tỉ lệ truy vấn xa $p^* = 0,0\%$), trong khi cả `4/4` vùng từ `50.909` đỉnh trở xuống đều có $net \le 1$ (`0,979`–`0,997`).
+3. Cổng chi phí tuyến tính học được: Thay cổng khoảng cách cố định 10 km (`G1`) bằng cổng hồi quy tuyến tính `G2` (`G2_pooled`, ngưỡng $θ = 1,5779$ ms, chi phí thuần NumPy `3,095` µs/truy vấn) nâng tốc độ tăng ròng trung bình trên `hold2` từ `0,9947` lên `1,0089` ở chế độ nội vùng (hiệu `+0,0142`, CI 95% `[+0,0121; +0,0163]`, vượt xa không cổng `G0` `0,9441`) và từ `0,9771` lên `1,0028` ở chế độ chuyển giao `F100` (`+0,0258`, CI 95% `[+0,0225; +0,0289]`).
+4. Huấn luyện gộp đa vùng và chuyển giao: Thay thế đặc trưng mang đơn vị mét tuyệt đối (`V0`, chuyển giao đơn nguồn v1 thất bại ở mức `0,820`–`0,962`) bằng 23 đặc trưng vô hướng kết hợp ngữ cảnh cấp đồ thị (`V2`) trong giao thức LOGO giúp mô hình chuyển giao hiệu quả sang vùng mới: chỉ cần `100` truy vấn đích để chọn thuật toán mặc định dưới cổng mà không huấn luyện lại MLP (`F100`) đã đạt trung bình `1,003` trên `hold2` (`1,012` trên `hold2u`, `3/3` vùng lớn có $net > 1$), và gộp thêm `300` truy vấn đích (`F+(300)`) đạt `1,008` trên `hold2` và `1,016` trên `hold2u` (ngang mô hình nội vùng `3.000` truy vấn `1,009` và `1,016`).
+5. Phân tích và dự báo hoà vốn từ mẫu thử: Phép phân rã $\varphi \cdot h > \rho$ giải thích nhất quán toàn bộ ranh giới lãi–lỗ qua các quy mô. Khi dự báo trước trên `hold2` từ mẫu thử `N = 300` truy vấn, bộ dự báo dùng mô hình gộp `P2` thắng cả hai đối chứng ngây thơ trên 7 vùng chiều dài (`MAE = 0,0200`, độ chính xác quyết định `92,9%`), trong khi bộ dự báo công thức không cần mô hình `P1` đạt độ chính xác quyết định nhị phân `100,0%` (`7/7` và `13/13` điểm Portfolio 3) nhưng sai số định lượng `MAE = 0,0320` chưa thắng đối chứng hằng số `1,00` (`0,0223`).
+6. Giới hạn trước thuật toán dùng chỉ mục ALT dưới trọng số động: Trên tập `hold2`, `alt_fresh` luôn nhanh gấp `5,33×`–`7,69×` A* ở cả `6/6` tổ hợp khiến bộ chọn học máy trên Portfolio 5 đạt `0/6` tổ hợp có lãi (`0,942`–`0,989`). Khi landmark bị lỗi thời, `alt_stale` vẫn thắng `3,54×`–`5,55×` A* dưới sự cố cục bộ (`tinc`), nhưng thua ngược Bidirectional `1,59×`–`1,87×` dưới giờ cao điểm toàn cục (`tpeak`), nơi việc tính lại landmark (`1,45`–`7,09` s) hoà vốn chỉ sau `1.759`–`3.563` truy vấn.
 
-1. Đề tài xây dựng bộ benchmark có thể tái lập cho ba thuật toán trên bốn đồ thị OSM Việt Nam, với 3.000 truy vấn huấn luyện và 2.000 truy vấn holdout (tập truy vấn kiểm tra tách riêng khỏi dữ liệu huấn luyện) cho mỗi đồ thị. Mỗi truy vấn được đo 11 lần, và khoảng cách do ba thuật toán trả về không có sai lệch nào trên 20.000 truy vấn.
-2. Mô hình chọn thuật toán (MLP 64–32, 38 đặc trưng) đạt net speedup (tỉ lệ giữa tổng thời gian của thuật toán cố định tốt nhất và tổng thời gian của bộ chọn, đã tính chi phí suy luận) 1,089× ở 116k và 1,066× ở 297k trên tập holdout độc lập. Tương ứng, tổng thời gian giảm 8,2% và 6,2%, p95 cải thiện 12,3% và 9,2%, và mô hình khai thác 42% và 54% headroom của oracle. Lợi ích này gắn với cơ cấu truy vấn 30/40/30 do nhóm thiết kế và tập trung ở tầng xa, nơi riêng tầng trên 10 km đạt 1,110× ở 116k.
-3. Ở quy mô nhỏ, bộ chọn không có lãi. Ở 24k, bộ chọn lỗ nhỏ 0,9%, với khoảng tin cậy 95% là [0,984; 0,999] không chứa 1,0, nên đây là lỗ thật chứ không phải hoà. Ở 51k, kết quả là hoà vì khoảng tin cậy [0,996; 1,014] chứa 1,0. Báo cáo ghi nhận thẳng kết quả này.
-4. Cổng quyết định 10 km là cơ chế then chốt: cổng này giữ median gần như không đổi, chỉ chậm đi 0,4% thay vì 9,5% khi gọi mô hình cho mọi truy vấn, mà vẫn giữ phần lớn lợi ích ở đuôi phân phối.
-5. Việc chuyển giao mô hình giữa các thành phố không thành công: net speedup chỉ đạt 0,82–0,96×, nên mô hình phải được huấn luyện lại cho từng đồ thị. Thứ có thể chuyển giao là quy trình, không phải trọng số mô hình.
-6. ALT nhanh hơn A* 5,1 lần nhưng làm headroom giảm từ 19,3% xuống 0,4%. Ngay cả oracle bốn thuật toán, nếu phải trả 51 µs mỗi lần gọi, cũng chỉ đạt 0,914 khi không dùng cổng và 0,973 khi dùng cổng. Vì vậy giá trị của algorithm selection (chọn thuật toán theo từng bài toán) bị chặn bởi headroom: khi một thuật toán thống trị, headroom giảm về 0,41% và lợi ích ròng âm.
+**Bảng 4.1.** Đối chiếu mục tiêu đề ra ở phần Mở đầu với kết quả thực tế (nguồn: `docs/results/V2_FINDINGS.md` và `docs/results/RESULTS_FINAL_V2.md`)
 
-**Bảng 4.1.** Đối chiếu mục tiêu ở phần Mở đầu với kết quả thực tế.
-
-| Mục tiêu | Kết quả | Mức đạt |
+| Mục tiêu nghiên cứu (Mở đầu, Mục 2) | Kết quả định lượng đạt được | Mức đạt |
 |---|---|---|
-| Bộ benchmark tái lập cho ba thuật toán trên bốn đồ thị | 20.000 truy vấn, 11 lần đo mỗi truy vấn, 0 sai lệch khoảng cách | Đạt |
-| Mô hình chọn thuật toán theo từng truy vấn | MLP, holdout 1,089× ở 116k và 1,066× ở 297k; 0,991× và 1,005× ở hai đồ thị nhỏ | Đạt một phần: chỉ có lãi ở hai đồ thị lớn |
-| Đánh giá chuyển giao giữa các thành phố | 0,962 / 0,820 / 0,937 / 0,883 ở bốn hướng | Không đạt, và đây là kết quả được báo cáo |
-| Cơ chế hạn chế rủi ro khi mô hình sai | Cổng 10 km giữ median −0,4% thay vì −9,5% | Đạt |
-| Demo, báo cáo và slide | API + web chạy offline, báo cáo 38 trang, 15 slide | Đạt |
+| Cài đặt CSR và kiểm chứng đúng đắn 3 thuật toán cơ bản + 2 chế độ ALT | Binary C++17 v1 & v2 tương đương $\le 0,89\%$; `65.000` lượt kiểm tra `verify` đạt `0` sai lệch khoảng cách | ĐẠT |
+| Dựng 9 vùng đô thị cắt theo bbox, 4 loại tập truy vấn và giao thức khoá đo + canary | 9 vùng đã dựng (7 vùng hoạt động `24.576`–`297.114` đỉnh, loại 2 vùng $< 25$k); 100% cửa sổ đo `valid = true` ($\le 10\%$), phát hiện và giải thích lệch phiên ở `116`k | ĐẠT |
+| Đặc trưng vô hướng + ngữ cảnh đồ thị (`V2`) và huấn luyện gộp chuyển giao LOGO | Khắc phục thất bại v1 (`0,820`–`0,962`): trên `hold2`, `F100` đạt TB `1,003` (`hold2u` `1,012`), `F+(300)` đạt `1,008` (`hold2u` `1,016`, sát `1,009` / `1,016` nội vùng) | ĐẠT |
+| Đánh giá đóng băng hai thế hệ (`freeze-v1`, `freeze-v2`) với hai mốc `B_dev` và `B_hold` | Tái hiện v1 lệch `0,00000`; trên `hold2`/`hold2u` bảo thủ, `3/3` vùng $> 80$k đỉnh đạt $net > 1$ với CI dưới $> 1$ (`1,028`–`1,041` / `1,046`–`1,070`, $p^* = 0,0\%$), `4/4` vùng $\le 51$k đỉnh có $net \le 1$ | ĐẠT |
+| Cổng chi phí tuyến tính học được so với cổng cố định 10 km | Cổng `G2_pooled` (`3,095` µs, $θ = 1,5779$ ms) thắng `G1` 10 km trên `hold2`: `+0,0142` `[+0,0121; +0,0163]` (nội vùng) và `+0,0258` `[+0,0225; +0,0289]` (`F100`) | ĐẠT |
+| Dự báo điều kiện hoà vốn từ mẫu thử nhỏ (`P1`, `P2` tại $N = 300$) | `P2` thắng cả 2 đối chứng trên 7 vùng chiều dài (`MAE = 0,0200`, Acc `92,9%`); `P1` đạt `100,0%` Acc quyết định trên `13/13` điểm P3 nhưng `MAE = 0,0320` chưa thắng hằng số `1,00` (`0,0223`) | MỘT PHẦN |
+| Đo ALT dưới landmark lỗi thời (`tpeak`, `tinc`) và làm rõ giới hạn chọn thuật toán | Chứng minh `alt_stale` thua Bidirectional `1,59×`–`1,87×` ở `tpeak` (tính lại hoà vốn sau `1.759`–`3.563` q), nhưng `alt_fresh` luôn thắng `5,33×`–`7,69×` A* nên bộ chọn P5 đạt `0/6` tổ hợp có lãi | MỘT PHẦN |
+| Kiểm thử tự động, FastAPI, bản đồ minh hoạ ngoại tuyến và hồ sơ báo cáo | `21` bài kiểm thử `pytest` xanh, FastAPI + Web phục vụ 7 vùng ngoại tuyến với hai nhánh cổng `G2`, báo cáo hoàn chỉnh [[SO_TRANG]] trang kèm slide bảo vệ | ĐẠT |
 
-Quá trình thực hiện đã sửa ba lỗi phương pháp, và cả ba đều đáng ghi lại. Lỗi thứ nhất là dùng trung bình tỉ số thời gian làm thước đo, vì đại lượng này không phản ánh chi phí của cả hệ thống; thước đo phù hợp hơn là tổng thời gian. Lỗi thứ hai là dùng cận dưới landmark một chiều trên đồ thị có hướng, nơi cận này không còn hợp lệ. Lỗi thứ ba là chọn baseline (thuật toán cố định dùng làm mốc so sánh) theo số truy vấn mà thuật toán thắng thay vì theo tổng thời gian, và hai cách chọn này dẫn tới hai kết luận khác nhau. Cả ba lỗi đều được phát hiện qua kiểm chứng độc lập chứ không dựa trên nhận định chủ quan.
+Xuyên suốt hai giai đoạn thực hiện, quá trình kiểm chứng độc lập đã phát hiện và sửa chữa bảy lỗi phương pháp luận thực nghiệm đáng ghi lại làm bài học kỹ thuật. Ba lỗi đầu tiên được khắc phục ngay từ giai đoạn v1 gồm: (1) dùng trung bình cộng các tỉ số tốc độ từng truy vấn thay vì tỉ số tổng thời gian làm sai lệch thông lượng phục vụ; (2) dùng công thức cận dưới landmark trị tuyệt đối một chiều vốn mất tính hợp lệ trên mạng đường có hướng; và (3) chọn baseline cố định theo số truy vấn về nhất thay vì tổng thời gian nhỏ nhất. Bốn lỗi tiếp theo được phát hiện và xử lý triệt để trong đợt kiểm toán và mở rộng v2 gồm: (4) chỉ báo cáo theo `B_dev` mà thiếu `B_hold`, che khuất việc Bidirectional có tổng thời gian nhỏ hơn A* trên các tập kiểm tra sạch của vùng `116.073` đỉnh (làm mức tăng tốc trên `hold1` thực chất là `1,048` thay vì `1,089`); (5) hiện tượng lệch phiên đo bất đối xứng do tích nhiệt và nghẽn bộ nhớ đệm giữa các đợt đo chưa có khoá cách ly và canary (`session_drift.md`); (6) kịch bản cắt bỏ nhóm đặc trưng bản v1 bỏ sót 16 cột `lm_1..lm_16` khiến phép ablation cũ chỉ chấm 22/38 cột; và (7) bảng thống kê thời gian chạy bản v1 ghép lẫn số liệu từ bản thử 1.000 truy vấn vào bảng 3.000 truy vấn kèm tỉ lệ thắng chép sai ở hai vùng lớn.
 
-Về giá trị thực tiễn, với một hệ thống định tuyến, kết quả cho một quy tắc ra quyết định. Trước hết cần đo thời gian truy vấn trung bình và headroom; nếu truy vấn dưới khoảng 1 ms thì không nên cài bộ chọn học máy, còn nếu trên khoảng 2 ms và headroom lớn thì bộ chọn có lãi và nên đặt cổng quyết định để bảo vệ median. Các ngưỡng này rút ra từ bốn đồ thị đã đo, nên cần được đo lại trên hệ thống cụ thể trước khi áp dụng.
+Về ý nghĩa ứng dụng thực tế cho người thiết kế dịch vụ định tuyến không duy trì chỉ mục tiền xử lý nặng theo hàm trọng số, kết quả đồ án cung cấp một quy trình ra quyết định định lượng rõ ràng: đo thử `300` truy vấn đại diện trong cửa sổ cách ly để xác định thuật toán mặc định và chạy kiểm tra hoà vốn (`P1`/`P2`); nếu thời gian mặc định trung bình dưới khoảng `1,5` ms hoặc vùng dưới `50.000` đỉnh thì dùng thẳng Bidirectional không cần học máy, còn nếu vượt ngưỡng trên với biên lợi ích dương thì triển khai mô hình gộp `V2` (hoặc hiệu chỉnh `F+(300)`) đứng sau cổng chi phí tuyến tính `G2` để vừa thu hồi tốc độ ở đuôi phân phối vừa bảo vệ độ trễ của các truy vấn ngắn.
 
 ---
-
-
-
-
-
-4 minutes ago
-
 
 ## TÀI LIỆU THAM KHẢO
 
@@ -668,6 +774,8 @@ Về giá trị thực tiễn, với một hệ thống định tuyến, kết q
 [14] OpenStreetMap contributors, OpenStreetMap data, ODbL license, https://www.openstreetmap.org.
 
 [15] P. E. Hart, N. J. Nilsson, B. Raphael, "A formal basis for the heuristic determination of minimum cost paths," *IEEE Transactions on Systems Science and Cybernetics*, vol. 4, no. 2, pp. 100–107, 1968.
+
+[16] K. A. Smith-Miles, L. Lopes, "Measuring instance difficulty for combinatorial optimization problems," *Computers & Operations Research*, vol. 39, no. 5, pp. 875–889, 2012.
 
 ---
 
@@ -743,30 +851,28 @@ cd web; npm run dev
 
 ## PHỤ LỤC C. TRỌNG SỐ THỜI GIAN: THÍ NGHIỆM BỔ SUNG
 
-Mục này được chạy sau khi báo cáo đã đóng băng, để kiểm tra một giả thuyết trước đó chỉ được lập luận: khi trọng số đổi theo giờ cao điểm, bộ chọn vẫn còn đất. Kết quả là giả thuyết đó không được ủng hộ trong thiết lập này.
+Phụ lục này ghi lại thí nghiệm thăm dò đầu tiên về trọng số thời gian được thực hiện ngay sau mốc đóng băng v1 (`freeze-v1`) trên tập phát triển `dev` 3.000 truy vấn nhằm kiểm tra sơ bộ giả thuyết liệu khi trọng số cạnh đổi sang thời gian đi giờ cao điểm thì bộ chọn ba thuật toán không chỉ mục có còn dư địa sinh lãi hay không. Trong đợt hoàn thiện v2, toàn bộ quy trình sinh đồ thị trọng số thời gian, kiểm tra tính đơn điệu trọng số, sinh bảng landmark hai chiều và chạy kiểm chứng `verify` đã được đóng gói thành kịch bản tái lập tự động đầu–cuối `scripts/time_weights_experiment.ps1` (xác nhận hai tệp `da_nang_time_edges.csv` và `ha_noi_time_edges.csv` của thí nghiệm thăm dò dưới đây trùng khớp từng byte 100% với bộ `*_tpeak_edges.csv` mới, nguồn `docs/results/time_weights_setup.md`), đồng thời được mở rộng chính thức sang tập kiểm tra độc lập `hold2` với cả hai chế độ biến động (`tpeak`, `tinc`) và hai biến thể ALT (`alt_stale`, `alt_fresh`) trình bày tại Mục 3.10.
 
-Thiết lập. Giữ nguyên topology của Đà Nẵng (24.576 đỉnh) và Hà Nội (50.909 đỉnh), chỉ đổi trọng số cạnh: lần lượt là chiều dài (như kết quả chính) và thời gian đi ước lượng ở giờ cao điểm, t = length / (v_class × 0,4–0,85), với tốc độ theo lớp đường từ 30 đến 90 km/h. Cùng 3.000 truy vấn dev và 11 lần đo, đánh giá bằng dự đoán ngoài fold — đây không phải tập holdout đã đóng băng. Bảng tốc độ và hệ số giờ cao điểm là giả định của nhóm, không phải dữ liệu giao thông thật.
+Thiết lập của thí nghiệm thăm dò sau đóng băng v1 trên tập `dev`. Giữ nguyên cấu trúc đỉnh và cạnh của hai vùng Đà Nẵng (`24.576` đỉnh) và Hà Nội (`50.909` đỉnh), thí nghiệm đối chiếu hai hàm trọng số cạnh trên cùng 3.000 truy vấn `dev` (11 lần đo mỗi truy vấn): trọng số chiều dài đoạn đường (mét) và trọng số thời gian đi ước lượng ở giờ cao điểm $t = length / (v_{class} \times k_{peak})$ với hệ số cao điểm $k_{peak} \in [0,40;\ 0,85]$ và vận tốc cơ sở theo cấp đường từ 30 đến 90 km/h (bảng tốc độ giả định theo loại đường OpenStreetMap, chưa phải dữ liệu giao thông thực tế). Khác với thí nghiệm ALT v2 ở Mục 3.10 chấm một lần trên tập kiểm tra độc lập `hold2` dưới cấu hình đóng băng `freeze-v2` (`V2` + `G2`, chi phí `108,8347` + `3,095` µs, Portfolio 5 thuật toán), Bảng C.1 dưới đây đánh giá Portfolio 3 thuật toán cơ bản bằng dự đoán kiểm chứng chéo 5-fold ngoài fold ngay trên tập `dev` dưới cấu hình v1 (`V0`, cổng 10 km, `51` µs). Vì trọng số chuyển sang đơn vị giây, hàm ước lượng khoảng cách chim bay của A* bắt buộc phải nhân với hệ số $1 / v_{\max}$ ứng với $v_{\max} = 76,5$ km/h (`0,047059` s/m) để giữ tính không vượt quá đường đi ngắn nhất; trong lượt chạy thử đầu tiên khi thiếu hệ số này, chế độ `verify` đã phát hiện ngay `2.822` trên `3.000` truy vấn trả về đường đi không tối ưu.
 
-Một lưu ý kỹ thuật: vì trọng số là giây, heuristic của A* phải nhân thêm 1/v_max với v_max = 76,5 km/h. Nếu không, A* mất tính admissible và trả về đường đi sai; lần chạy đầu đã mắc đúng lỗi này và verify bắt được 2.822 trên 3.000 truy vấn sai lệch.
+**Bảng C.1.** Thí nghiệm thăm dò sau đóng băng v1 trên tập `dev` (3.000 truy vấn, Portfolio 3 thuật toán không chỉ mục, 5-fold ngoài fold, cổng 10 km, 51 µs; nguồn: `docs/results/weight_regime.json`)
 
-**Bảng C.1.** Cùng topology, hai bộ trọng số (3.000 truy vấn dev, dự đoán ngoài fold, CI bootstrap 95%).
+| Vùng đô thị | Bộ trọng số | Cố định tốt nhất (`B_dev`) | Oracle | $h$ | $\rho$ | $\varphi$ | Net (`dev` OOF) | CI 95% |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| Đà Nẵng | Chiều dài (m) | Bidir | 1,095 | 8,7% | 2,22% | 0,07 | 0,984 | [0,977; 0,991] |
+| Đà Nẵng | Thời gian cao điểm (s) | Bidir | 1,035 | 3,4% | 2,70% | 0,15 | 0,979 | [0,972; 0,986] |
+| Hà Nội | Chiều dài (m) | Bidir | 1,108 | 9,7% | 1,38% | 0,24 | 1,009 | [1,001; 1,018] |
+| Hà Nội | Thời gian cao điểm (s) | Bidir | 1,017 | 1,7% | 1,94% | -0,01 | 0,981 | [0,977; 0,985] |
 
-| Đồ thị | Trọng số | Cố định tốt nhất | Oracle | h | ρ | φ | net | CI 95% |
-|---|---|---|---|---|---|---|---|---|
-| Đà Nẵng | chiều dài | Bidir | 1,095 | 8,7% | 2,22% | 0,07 | 0,984 | [0,977; 0,991] |
-| Đà Nẵng | thời gian | Bidir | 1,035 | 3,4% | 2,70% | 0,15 | 0,979 | [0,972; 0,986] |
-| Hà Nội | chiều dài | Bidir | 1,108 | 9,7% | 1,38% | 0,24 | 1,009 | [1,001; 1,018] |
-| Hà Nội | thời gian | Bidir | 1,017 | 1,7% | 1,94% | −0,01 | 0,981 | [0,977; 0,985] |
+Ba quan sát rút ra từ Bảng C.1 trên Portfolio 3 thuật toán không chỉ mục:
 
-Ba quan sát.
+1. A* suy yếu mạnh do độ lỏng của hàm heuristic chứ không phải do bản thân phép đổi đơn vị: dưới trọng số giây, cận dưới đường chim bay chia cho vận tốc tối đa toàn mạng $76,5$ km/h nhỏ hơn nhiều lần thời gian đi thực tế qua các tuyến phố nội đô có vận tốc hiệu dụng 12–20 km/h, khiến A* phải mở rộng vùng đỉnh gần rộng như Dijkstra nhưng chịu thêm chi phí tính toán nên tỉ lệ truy vấn A* về nhất tụt từ `31,7%`–`39,3%` xuống chỉ còn khoảng `1%`.
+2. Biên lợi ích `headroom` của tập ba thuật toán sụp xuống dưới ngưỡng chi phí: `oracle` chỉ còn `1,017`–`1,035` ($h = 1,7\%$–$3,4\%$), dẫn đến tốc độ tăng ròng đạt `0,979` ở Đà Nẵng và `0,981` ở Hà Nội với cận trên khoảng tin cậy 95% đều nhỏ hơn `1,00`.
+3. Chính sách huấn luyện trên trọng số chiều dài đem áp trực tiếp sang đồ thị trọng số thời gian bị lệch phân phối nhãn nghiêm trọng, chỉ đạt `net = 0,855` ở Đà Nẵng và `0,710` ở Hà Nội (chiều ngược lại đạt `0,983` và `0,987`), xác nhận không thể chuyển giao trực tiếp bộ chọn qua hai hàm trọng số có độ chặt heuristic khác hẳn nhau.
 
-1. A* yếu đi vì heuristic, không phải vì bản thân "trọng số động": với trọng số giây, cận dưới hav/v_max (v_max = 76,5 km/h) lỏng hơn nhiều so với tốc độ đô thị thực tế 12–20 km/h, nên A* mở rộng gần như Dijkstra và chỉ còn thắng 1% truy vấn (trước đó 32–39%). Nếu có heuristic tốt hơn cho trọng số thời gian, bức tranh có thể khác; báo cáo chỉ kết luận cho cấu hình đang dùng.
-2. Headroom sụp: oracle còn 1,017–1,035, tức h = 1,7–3,4%, nhỏ hơn ρ = 1,9–2,7%. Net 0,979–0,981 với CI không chứa 1, và φ ≈ 0 hoặc âm ở Hà Nội, nghĩa là mô hình không học được gì ở chế độ này.
-3. Chính sách học theo trọng số chiều dài chạy trên trọng số thời gian cho net 0,855 (Đà Nẵng) và 0,710 (Hà Nội); chiều ngược lại 0,983 và 0,987. Đây là dịch chuyển nhãn — mô hình vẫn chọn A* trong khi A* đã mất ưu thế — nên kết luận là không chuyển được qua hàm trọng số, không phải "học lại thì luôn cứu được".
+Đối chiếu với kết quả mở rộng sang ALT dưới trọng số thời gian trên tập `hold2` tại Mục 3.10 (Bảng 3.16). Khảo sát trên `dev` ở Bảng C.1 từng để ngỏ câu hỏi điều gì xảy ra khi đưa thuật toán ALT vào các chế độ trọng số thời gian này; thí nghiệm chính thức của đợt v2 trên 3 vùng (`da_nang`, `ha_noi`, `ha_noi_big`) × 2 chế độ (`tpeak`, `tinc`) ở Mục 3.10 đã đo trực tiếp và hoàn tất câu trả lời. Cụ thể, trên tập độc lập `hold2`, ALT với bảng landmark tính mới (`alt_fresh`) khắc phục hoàn toàn điểm yếu cận dưới lỏng của A* hình học (độ chặt `lb/d` đạt `0,763`–`0,862`), chạy nhanh gấp `5,33×`–`7,69×` A* và làm bộ chọn học máy trên Portfolio 5 đạt `0/6` tổ hợp có $net > 1$ (`0,942`–`0,989` dưới cổng `G2`). Khi bảng landmark thông thoáng không được cập nhật (`alt_stale`), thuật toán vẫn giữ ưu thế `3,54×`–`5,55×` A* dưới sự cố cục bộ `tinc`, nhưng rơi xuống chậm hơn Bidirectional `1,59×`–`1,87×` dưới giờ cao điểm toàn cục `tpeak` (nơi việc tính lại landmark tốn `1,45`–`7,09` s và hoà vốn sau `1.759`–`3.563` truy vấn; xem chi tiết tại Mục 3.10).
 
-Kết luận. Trong thiết lập này, đổi hàm trọng số làm headroom co xuống dưới chi phí quyết định, nên bộ chọn không có lãi. Đây là một phản ví dụ cho giả thuyết "trọng số động cứu bộ chọn", không phải bằng chứng rằng mọi trọng số động đều như vậy. Bài học: phải đo headroom cho từng chế độ trọng số. ALT cũng cần bảng landmark tính cho đúng bộ trọng số (nếu trọng số chỉ tăng thì landmark free-flow vẫn là cận dưới hợp lệ, nhưng độ chặt giảm); ALT dưới trọng số thời gian chưa được đo trong báo cáo này và là hướng phát triển.
-
-Hạn chế. Một bảng tốc độ giả định, hai đồ thị, một hàm trọng số tĩnh, đánh giá trên tập dev 3.000 truy vấn. Phép gộp chuỗi bậc 2 chỉ giữ lại một lớp đường cho mỗi cạnh gộp, nên thời gian là xấp xỉ. Đây là thí nghiệm phụ lục, không dùng để thay đổi kết quả chính.
+Hạn chế chung của chuỗi thí nghiệm trọng số thời gian. Cả Bảng C.1 trên tập `dev` lẫn Bảng 3.16 trên tập `hold2` đều dựa trên quy tắc gán tốc độ theo lớp đường OpenStreetMap kết hợp hệ số suy giảm tổng hợp, và phép gộp chuỗi đỉnh bậc hai khi dựng đồ thị chỉ giữ lại một lớp đường đại diện cho mỗi cung gộp nên thời gian hành trình là xấp xỉ mô phỏng, không thay thế cho dữ liệu vận tốc giao thông đo đạc thực tế.
 
 ## PHỤ LỤC B. DANH SÁCH ĐẶC TRƯNG
 

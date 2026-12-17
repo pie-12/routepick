@@ -1,0 +1,98 @@
+[
+  {
+    "id": "alt_stale_vs_bidir_slowdown_min_tpeak",
+    "value": 1.59,
+    "text": "1,59×",
+    "source": "docs/results/V2_FINDINGS.md:section_2"
+  },
+  {
+    "id": "alt_stale_vs_bidir_slowdown_max_tpeak",
+    "value": 1.87,
+    "text": "1,87×",
+    "source": "docs/results/V2_FINDINGS.md:section_2"
+  },
+  {
+    "id": "alt_stale_astar_da_nang_tinc",
+    "value": 3.54,
+    "text": "3,54×",
+    "source": "docs/results/V2_FINDINGS.md:section_2"
+  },
+  {
+    "id": "alt_recompute_time_min_tpeak_s",
+    "value": 1.45,
+    "text": "1,45",
+    "source": "docs/results/V2_FINDINGS.md:section_2"
+  },
+  {
+    "id": "alt_recompute_time_max_tpeak_s",
+    "value": 7.09,
+    "text": "7,09",
+    "source": "docs/results/V2_FINDINGS.md:section_2"
+  },
+  {
+    "id": "alt_recompute_breakeven_da_nang_tinc_q",
+    "value": 7890,
+    "text": "7.890",
+    "source": "docs/results/V2_FINDINGS.md:section_2"
+  },
+  {
+    "id": "breakeven_naive_mean_mae_len7_pooled",
+    "value": 0.0322,
+    "text": "0,0322",
+    "source": "docs/results/V2_FINDINGS.md:section_3"
+  },
+  {
+    "id": "breakeven_naive_one_mae_p3_13",
+    "value": 0.0182,
+    "text": "0,0182",
+    "source": "docs/results/V2_FINDINGS.md:section_3"
+  },
+  {
+    "id": "gate_within_g2_minus_g1_ci_low",
+    "value": 0.0121,
+    "text": "+0,0121",
+    "source": "docs/results/V2_FINDINGS.md:section_5"
+  },
+  {
+    "id": "gate_within_g2_minus_g1_ci_high",
+    "value": 0.0163,
+    "text": "+0,0163",
+    "source": "docs/results/V2_FINDINGS.md:section_5"
+  },
+  {
+    "id": "gate_logo_f100_g2_minus_g1_ci_low",
+    "value": 0.0225,
+    "text": "+0,0225",
+    "source": "docs/results/V2_FINDINGS.md:section_5"
+  },
+  {
+    "id": "gate_logo_f100_g2_minus_g1_ci_high",
+    "value": 0.0289,
+    "text": "+0,0289",
+    "source": "docs/results/V2_FINDINGS.md:section_5"
+  },
+  {
+    "id": "pytest_total_passed",
+    "value": 21,
+    "text": "21",
+    "source": "docs/sessions/reports/S12_REPORT.md:section_2"
+  },
+  {
+    "id": "app_c_da_nang_time_oof_net",
+    "value": 0.979,
+    "text": "0,979",
+    "source": "docs/results/weight_regime.json"
+  },
+  {
+    "id": "app_c_ha_noi_time_oof_net",
+    "value": 0.981,
+    "text": "0,981",
+    "source": "docs/results/weight_regime.json"
+  },
+  {
+    "id": "app_c_unscaled_heuristic_mismatches",
+    "value": 2822,
+    "text": "2.822",
+    "source": "docs/results/weight_regime.json"
+  }
+]
