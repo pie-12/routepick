@@ -115,7 +115,7 @@ Mục đích: tập trả lời miệng, không đọc lại báo cáo. Mỗi c�
 
 ### 22. "Chín đồ thị có đủ để kết luận đặc trưng cấp đồ thị không?"
 
-> **Chưa đủ** để rút ra quy luật hồi quy phức tạp theo đặc trưng cấp đồ thị — thực tế sau bước sàng lọc `< 25k` đỉnh (loại Cần Thơ `17,2k` và Nha Trang `18,5k`), chỉ còn **7 vùng hoạt động**. Nhóm báo cáo thẳng đây là hạn chế và dùng 7 đồ thị ở mức mô tả ranh giới thực nghiệm (`≤ 51k` vs `> 80k`) cùng kiểm chứng LOGO (6 nguồn → 1 đích), tuyệt đối không suy diễn thành định luật phổ quát theo quy mô đỉnh.
+> **Chưa đủ** để rút ra quy luật hồi quy phức tạp theo đặc trưng cấp đồ thị — thực tế sau khi áp dụng ngưỡng `≥ 25k` đỉnh cho 5 vùng mới (loại Cần Thơ `17,2k` và Nha Trang `18,5k`), chỉ còn **7 vùng hoạt động**. Nhóm báo cáo thẳng đây là hạn chế và dùng 7 đồ thị ở mức mô tả ranh giới thực nghiệm (`≤ 51k` vs `> 80k`) cùng kiểm chứng LOGO (6 nguồn → 1 đích), tuyệt đối không suy diễn thành quy luật phổ quát theo quy mô đỉnh.
 
 ### 23. "Lệch phiên đo có làm sai kết quả không? (và máy khác thì sao?)"
 
@@ -129,8 +129,8 @@ Mục đích: tập trả lời miệng, không đọc lại báo cáo. Mỗi c�
 - **Không nói:** *"Mô hình của nhóm nhanh hơn ALT"* → **Sai.** `alt_fresh` nhanh gấp `5,33×–7,69×` A\*, và ML trên Portfolio 5 đạt `0/6` tổ hợp `net > 1`. Chỉ nói: *ALT thắng tuyệt đối khi có landmark tươi; `alt_stale` thua Bidirectional dưới `tpeak`; bộ chọn ML có giá trị trong chế độ không chỉ mục (Portfolio 3).*
 - **Không nói:** *"Bộ chọn luôn có lợi trên mọi mạng đường"* → **Sai.** 4/7 đồ thị hoạt động (`≤ 51k` đỉnh) có `net ≤ 1` (`0,979–0,997`).
 - **Không nói:** *"Mô hình chuyển giao zero-shot hoàn hảo"* → **Sai.** `Z0` đạt trung bình `0,994` trên `hold2` (chọn sai baseline trên `4/7` đồ thị). Cần nói chính xác: *`F100` (100 truy vấn chọn baseline) đạt `1,003` và `F+(300)` đạt `1,008`.*
-- **Không nói:** *"Nhóm phát hiện định luật hoà vốn"* → **Quá mức.** `net > 1 ⇔ φh > ρ` là đồng nhất thức phân rã; còn bộ dự báo `P1` chỉ đạt `MỘT PHẦN` (độ chính xác quyết định `100%` nhưng MAE `0,0320` chưa thắng hằng `1,00`).
-- **Không nói:** *"Đồ thị cả thành phố Hà Nội / TP.HCM"* → **Không chính xác.** Gọi đúng là *"vùng đô thị cắt theo khung toạ độ (bbox) từ OSM"*.
+- **Không nói:** *"Nhóm phát hiện quy luật bất biến về hoà vốn"* → **Quá mức.** `net > 1 ⇔ φh > ρ` là đồng nhất thức phân rã; còn bộ dự báo `P1` chỉ đạt `MỘT PHẦN` (độ chính xác quyết định `100%` nhưng MAE `0,0320` chưa thắng hằng `1,00`).
+- **Không nói:** *"Mạng đường trọn vẹn toàn địa giới Hà Nội / TP.HCM"* → **Không chính xác.** Gọi đúng là *"vùng đô thị cắt theo khung toạ độ (bbox) từ OSM"*.
 - **Không nói:** *"Baseline của Hà Nội mở rộng là A\* và tăng tốc 8,9%"* mà bỏ qua `B_hold` → **Dễ bị bắt bẻ.** Luôn nêu song song: *v1 `hold1` là `1,089` theo `B_dev (A*)` và `1,048` theo `B_hold1 (Bidirectional)`; v2 `hold2` bảo thủ là `1,040` theo `Bidirectional` (`1,117` theo `A*`).*
 
 ---
@@ -150,7 +150,7 @@ Mục đích: tập trả lời miệng, không đọc lại báo cáo. Mỗi c�
 | **`vn_north`** | **297.114** | 1,066 | `astar` / `astar` | **1,028** | [1,012; 1,045] | **1,051** | 1,104 |
 | *TB 7 vùng* | — | — | — | **1,009** | — | **1,016** | — |
 
-*(Loại ở S02 do `< 25k` đỉnh: `can_tho` 17.204, `nha_trang` 18.505.)*
+*(Hai vùng mới bị loại ở S02 do có `< 25k` đỉnh là `can_tho` 17.204, `nha_trang` 18.505.)*
 
 ### Bảng 2 — Các mốc v2 phải nhớ nhanh
 

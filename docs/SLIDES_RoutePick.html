@@ -259,7 +259,7 @@ li { margin-bottom:9px; }
         </section><section class='slide'><h2>Protocol &amp; scope: two frozen evaluations (v1 &rarr; v2)</h2>
         <table class="tbl small">
           <tr><th>Component</th><th>v1 (<code>freeze-v1</code>)</th><th>v2 (<code>freeze-v2</code>)</th></tr>
-          <tr><td>Graphs</td><td>4 regions (24k &rarr; 297k nodes)</td><td>9 surveyed, <b>7 active</b> (&ge;25k nodes; Can Tho 17.2k &amp; Nha Trang 18.5k excluded pre-freeze)</td></tr>
+          <tr><td>Graphs</td><td>4 regions (24k &rarr; 297k nodes)</td><td>9 surveyed, <b>7 active</b> (4 original + 3 new). The 25k minimum applies only to new regions.</td></tr>
           <tr><td>Evaluation sets</td><td><code>hold1</code> (2k stratified, seed 2027)</td><td><code>hold2</code> (2k stratified 30/40/30, seed 3031) + <code>hold2u</code> (1k uniform, seed 3032)</td></tr>
           <tr><td>Correctness (<code>verify</code>)</td><td>0 mismatches on 20,000 length queries</td><td>+ 0 mismatches on 6,000 dynamic time-weight queries (5 algos, tol 1e-6)</td></tr>
           <tr><td>Decision cost (measured)</td><td>51.0 &micro;s (3 &micro;s feat + 48.1 &micro;s ONNX)</td><td><b>108.8 &micro;s</b>/call (66.1 &micro;s feat + 42.8 &micro;s ONNX) + <b>3.1 &micro;s</b>/q G2 gate</td></tr>
@@ -317,7 +317,7 @@ li { margin-bottom:9px; }
           <tr><td><b>Ha Noi ext.</b></td><td><b>116,073</b></td><td>astar / bidir</td><td class="good"><b>1.040</b></td><td>[1.025; 1.056]</td><td class="good"><b>1.070</b></td><td>1.142</td></tr>
           <tr><td><b>Northern VN</b></td><td><b>297,114</b></td><td>astar / astar</td><td class="good"><b>1.028</b></td><td>[1.012; 1.045]</td><td class="good"><b>1.051</b></td><td>1.104</td></tr>
         </table>
-        <p class="muted">Conservative headline (108.8 &micro;s + 3.1 &micro;s G2). Excluded pre-freeze (&lt;25k): Can Tho (17.2k), Nha Trang (18.5k).
+        <p class="muted">Conservative headline (108.8 &micro;s + 3.1 &micro;s G2). New regions excluded pre-freeze (&lt;25k): Can Tho (17.2k), Nha Trang (18.5k).
         On <code>ha_noi_big</code>, net vs <code>B_dev=astar</code> is 1.117; vs <code>B_hold2=bidir</code> is <b>1.040</b>. All 3 graphs &gt;80k have CI lower &gt; 1 on both <code>hold2</code> and natural <code>hold2u</code>.</p>
         </section><section class='slide'><h2>Learned cost gate G2 beats 10 km gate &amp; holds across query mixes</h2>
         <div class="two">
