@@ -154,4 +154,4 @@ IBM Plex Mono với `tabular-nums`. Font được **tự host** trong `web/publi
 - [`docs/results/RESULTS_FINAL_V2.md`](docs/results/RESULTS_FINAL_V2.md) & [`docs/results/V2_FINDINGS.md`](docs/results/V2_FINDINGS.md) — toàn bộ bảng kết quả đánh giá cuối v2 và bản tổng kết 5 điểm yếu.
 - [`docs/results/RESULTS_FINAL.md`](docs/results/RESULTS_FINAL.md) — kết quả đóng băng thế hệ v1 (`freeze-v1`).
 - [`docs/PIPELINE_FREEZE.md`](docs/PIPELINE_FREEZE.md) & [`docs/PIPELINE_FREEZE_V2.md`](docs/PIPELINE_FREEZE_V2.md) — hồ sơ đóng băng cấu hình trước khi sinh `hold1` và `hold2`.
-- [`docs/results/audit_report.md`](docs/results/audit_report.md) & [`docs/results/MANIFEST.md`](docs/results/MANIFEST.md) — báo cáo kiểm toán số liệu tự động và biên bản mã băm toàn vẹn bản nộp `final-v2`.
+- [`docs/results/audit_report.md`](docs/results/audit_report.md) & [`docs/results/MANIFEST.md`](docs/results/MANIFEST.md) — báo cáo kiểm toán số liệu tự động và biên bản mã băm toàn vẹn bản nộp `final-v2`
