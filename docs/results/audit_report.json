@@ -1,0 +1,4353 @@
+{
+  "timestamp_utc": "2026-12-17T04:56:10Z",
+  "git_commit": "901e5e2c93adf7de5e3bbf96e76072284ce3cbe4",
+  "command": "python scripts/audit_numbers.py --expected-vku-pages 87 --expected-std-pages 85 --expected-slides 16",
+  "parameters": {
+    "expected_vku_pages": 87,
+    "expected_std_pages": 85,
+    "expected_slides": 16
+  },
+  "claims": {
+    "total_claims": 224,
+    "missing_in_target_four_count": 0,
+    "missing_in_primary_count": 0,
+    "missing_in_target_four": [],
+    "missing_in_primary": [],
+    "records": [
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_v1_da_nang_hold1",
+        "value": 0.991,
+        "text": "0,991",
+        "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[0].reproduced_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_v1_ha_noi_hold1",
+        "value": 1.005,
+        "text": "1,005",
+        "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[1].reproduced_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_v1_ha_noi_big_hold1",
+        "value": 1.089,
+        "text": "1,089",
+        "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[2].reproduced_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_v1_vn_north_hold1",
+        "value": 1.066,
+        "text": "1,066",
+        "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[3].reproduced_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_v1_ha_noi_big_vs_bhold1",
+        "value": 1.048,
+        "text": "1,048",
+        "source": "RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[2].gated_vs_B_hold1.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "overhead_v2_model_features_us",
+        "value": 108.8347,
+        "text": "108,8347",
+        "source": "RESULTS_FINAL_V2.json:frozen_config_summary.model_and_features_us",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "overhead_v2_gate_g2_us",
+        "value": 3.095,
+        "text": "3,095",
+        "source": "RESULTS_FINAL_V2.json:frozen_config_summary.gate_cost_us",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_g2_theta_ms",
+        "value": 1.5779,
+        "text": "1,5779",
+        "source": "RESULTS_FINAL_V2.json:frozen_config_summary.theta_ms",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_da_nang_hold2",
+        "value": 0.997,
+        "text": "0,997",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[0].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_ha_noi_hold2",
+        "value": 0.994,
+        "text": "0,994",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[1].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_ha_noi_big_hold2",
+        "value": 1.04,
+        "text": "1,040",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[2].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_ha_noi_big_hold2_bdev",
+        "value": 1.117,
+        "text": "1,117",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[2].vs_B_dev.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_vn_north_hold2",
+        "value": 1.028,
+        "text": "1,028",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[3].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_hai_phong_hold2",
+        "value": 0.979,
+        "text": "0,979",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[4].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_hue_hold2",
+        "value": 0.983,
+        "text": "0,983",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[5].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_ho_chi_minh_hold2",
+        "value": 1.041,
+        "text": "1,041",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2[6].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_within_hold2",
+        "value": 1.009,
+        "text": "1,009",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.summary_hold2.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_within_bdev_hold2",
+        "value": 1.02,
+        "text": "1,020",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.summary_hold2.mean_b_dev_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_da_nang_hold2u",
+        "value": 0.994,
+        "text": "0,994",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[0].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_ha_noi_hold2u",
+        "value": 0.99,
+        "text": "0,990",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[1].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_ha_noi_big_hold2u",
+        "value": 1.07,
+        "text": "1,070",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[2].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_vn_north_hold2u",
+        "value": 1.051,
+        "text": "1,051",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[3].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_hai_phong_hold2u",
+        "value": 0.982,
+        "text": "0,982",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[4].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_hue_hold2u",
+        "value": 0.982,
+        "text": "0,982",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[5].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_ho_chi_minh_hold2u",
+        "value": 1.046,
+        "text": "1,046",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.hold2u[6].headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_within_hold2u",
+        "value": 1.016,
+        "text": "1,016",
+        "source": "RESULTS_FINAL_V2.json:section2_within_graph.summary_hold2u.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_logo_z0_hold2",
+        "value": 0.994,
+        "text": "0,994",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Z0.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_logo_f100_hold2",
+        "value": 1.003,
+        "text": "1,003",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.F100.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "diff_logo_f100_vs_within_hold2",
+        "value": -0.006,
+        "text": "-0,006",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.F100.mean_diff_vs_within_headline",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_logo_fplus300_hold2",
+        "value": 1.008,
+        "text": "1,008",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Fplus_300.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "diff_logo_fplus300_vs_within_hold2",
+        "value": -0.001,
+        "text": "-0,001",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Fplus_300.mean_diff_vs_within_headline",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_logo_fplus1000_hold2",
+        "value": 1.006,
+        "text": "1,006",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Fplus_1000.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_logo_fplus3000_hold2",
+        "value": 1.008,
+        "text": "1,008",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2.Fplus_3000.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_logo_f100_hold2u",
+        "value": 1.012,
+        "text": "1,012",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2u.F100.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "mean_net_logo_fplus300_hold2u",
+        "value": 1.016,
+        "text": "1,016",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.summary.hold2u.Fplus_300.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_f100_ha_noi_big_hold2",
+        "value": 1.054,
+        "text": "1,054",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.hold2[2].modes.F100.headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_f100_vn_north_hold2",
+        "value": 1.013,
+        "text": "1,013",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.hold2[3].modes.F100.headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "net_f100_ho_chi_minh_hold2",
+        "value": 1.031,
+        "text": "1,031",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.hold2[6].modes.F100.headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "v1_single_source_transfer_min",
+        "value": 0.82,
+        "text": "0,820",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.v1_single_source_reference.min_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "v1_single_source_transfer_max",
+        "value": 0.962,
+        "text": "0,962",
+        "source": "RESULTS_FINAL_V2.json:section3_transfer_logo.v1_single_source_reference.max_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "p_star_ha_noi_big_pct",
+        "value": 0.0,
+        "text": "0,0%",
+        "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[2].reweight_headline.p_star_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "p_star_vn_north_pct",
+        "value": 0.0,
+        "text": "0,0%",
+        "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[3].reweight_headline.p_star_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "p_star_ho_chi_minh_pct",
+        "value": 0.0,
+        "text": "0,0%",
+        "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[6].reweight_headline.p_star_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "far_share_hold2u_da_nang_pct",
+        "value": 43.3,
+        "text": "43,3%",
+        "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[0].hold2u_natural.far_share_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "far_share_hold2u_ha_noi_big_pct",
+        "value": 84.3,
+        "text": "84,3%",
+        "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[2].hold2u_natural.far_share_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "far_share_hold2u_vn_north_pct",
+        "value": 94.0,
+        "text": "94,0%",
+        "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[3].hold2u_natural.far_share_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "far_share_hold2u_ho_chi_minh_pct",
+        "value": 67.9,
+        "text": "67,9%",
+        "source": "RESULTS_FINAL_V2.json:section4_mix_reweight.rows[6].hold2u_natural.far_share_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_within_g0_mean_net_hold2",
+        "value": 0.9441,
+        "text": "0,9441",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G0.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_within_g1_mean_net_hold2",
+        "value": 0.9947,
+        "text": "0,9947",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G1.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_within_g2_mean_net_hold2",
+        "value": 1.0089,
+        "text": "1,0089",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G2.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_within_g2_minus_g1_hold2",
+        "value": 0.0142,
+        "text": "+0,0142",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G2_vs_G1.macro_headline_diff",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_within_g2_mean_coverage_pct",
+        "value": 26.8,
+        "text": "26,8%",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G2.mean_coverage_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_within_g2_mean_cost_us",
+        "value": 32.24,
+        "text": "32,24",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.within_graph_hold2.summary.G2.mean_subtracted_cost_us",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_logo_f100_g1_mean_net_hold2",
+        "value": 0.9771,
+        "text": "0,9771",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.logo_f100_hold2.summary.G1.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_logo_f100_g2_mean_net_hold2",
+        "value": 1.0028,
+        "text": "1,0028",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.logo_f100_hold2.summary.G2.mean_headline_net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "gate_logo_f100_g2_minus_g1_hold2",
+        "value": 0.0258,
+        "text": "+0,0258",
+        "source": "RESULTS_FINAL_V2.json:section5_gates.logo_f100_hold2.summary.G2_vs_G1.macro_headline_diff",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "breakeven_p1_mae_n300_len7",
+        "value": 0.032,
+        "text": "0,0320",
+        "source": "RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.P1_vs_within_hold2.mae",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "breakeven_p2_mae_n300_len7",
+        "value": 0.02,
+        "text": "0,0200",
+        "source": "RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.P2_vs_pooled_hold2.mae",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "breakeven_p1_mae_n300_p3_13",
+        "value": 0.0295,
+        "text": "0,0295",
+        "source": "RESULTS_FINAL_V2.json:section6_breakeven.portfolio_3_combined_13.aggregate_all.300.P1_vs_within_hold2.mae",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "breakeven_p2_mae_n300_p3_13",
+        "value": 0.0208,
+        "text": "0,0208",
+        "source": "RESULTS_FINAL_V2.json:section6_breakeven.portfolio_3_combined_13.aggregate_all.300.P2_vs_pooled_hold2.mae",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_stale_astar_da_nang_tpeak",
+        "value": 1.95,
+        "text": "1,95",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[0].alt_speedup_ratios.stale_over_astar_speedup_total",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_fresh_astar_da_nang_tpeak",
+        "value": 5.33,
+        "text": "5,33",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[0].alt_speedup_ratios.fresh_over_astar_speedup_total",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_stale_astar_ha_noi_tpeak",
+        "value": 1.78,
+        "text": "1,78",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[2].alt_speedup_ratios.stale_over_astar_speedup_total",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_fresh_astar_ha_noi_tpeak",
+        "value": 7.69,
+        "text": "7,69",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[2].alt_speedup_ratios.fresh_over_astar_speedup_total",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_stale_astar_ha_noi_tinc",
+        "value": 5.55,
+        "text": "5,55",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[3].alt_speedup_ratios.stale_over_astar_speedup_total",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_stale_astar_ha_noi_big_tpeak",
+        "value": 1.51,
+        "text": "1,51",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[4].alt_speedup_ratios.stale_over_astar_speedup_total",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_fresh_astar_ha_noi_big_tpeak",
+        "value": 6.4,
+        "text": "6,40",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[4].alt_speedup_ratios.fresh_over_astar_speedup_total",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_stale_astar_ha_noi_big_tinc",
+        "value": 4.36,
+        "text": "4,36",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[5].alt_speedup_ratios.stale_over_astar_speedup_total",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_p5_net_g2_da_nang_tpeak",
+        "value": 0.989,
+        "text": "0,989",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[0].portfolio_5.selector_G2_frozen.headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_p5_net_g2_ha_noi_big_tinc",
+        "value": 0.942,
+        "text": "0,942",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.combinations[5].portfolio_5.selector_G2_frozen.headline.net",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "alt_p5_n_gt_1_hold2",
+        "value": 0,
+        "text": "0",
+        "source": "RESULTS_FINAL_V2.json:section7_alt_hold2.n_p5_selector_G2_net_gt_1",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "drift_ha_noi_big_bidir_pct",
+        "value": -31.4,
+        "text": "-31,4%",
+        "source": "RESULTS_FINAL_V2.json:section8_session_drift.drift_rows[2].algorithms.bidir.drift_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "drift_ha_noi_big_label_flip_pct",
+        "value": 30.8,
+        "text": "30,8%",
+        "source": "RESULTS_FINAL_V2.json:section8_session_drift.drift_rows[2].label_flip_pct_on_500",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "breakeven_p1_acc_n300_len7_pct",
+        "value": 100.0,
+        "text": "100,0%",
+        "source": "RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.P1_vs_within_hold2.decision_accuracy",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "breakeven_p2_acc_n300_len7_pct",
+        "value": 92.9,
+        "text": "92,9%",
+        "source": "RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.P2_vs_pooled_hold2.decision_accuracy",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims.json",
+        "id": "breakeven_p2_acc_n300_p3_13_pct",
+        "value": 94.9,
+        "text": "94,9%",
+        "source": "RESULTS_FINAL_V2.json:section6_breakeven.portfolio_3_combined_13.aggregate_all.300.P2_vs_pooled_hold2.decision_accuracy",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "n_graphs_surveyed",
+        "value": 9,
+        "text": "9",
+        "source": "ml/graphs.py:GRAPHS",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "n_graphs_active_all",
+        "value": 7,
+        "text": "7",
+        "source": "ml/freeze_v2.json:graphs",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "n_graphs_excluded_small",
+        "value": 2,
+        "text": "2",
+        "source": "docs/results/new_graphs_summary.md:section_1",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "min_nodes_screening_rule",
+        "value": 25000,
+        "text": "25.000",
+        "source": "docs/PIPELINE_FREEZE_V2.md:section_1.1",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "can_tho_nodes",
+        "value": 17204,
+        "text": "17.204",
+        "source": "data/processed/can_tho_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "can_tho_edges",
+        "value": 42870,
+        "text": "42.870",
+        "source": "data/processed/can_tho_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "can_tho_avg_out_degree",
+        "value": 2.492,
+        "text": "2,492",
+        "source": "data/processed/can_tho_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "nha_trang_nodes",
+        "value": 18505,
+        "text": "18.505",
+        "source": "data/processed/nha_trang_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "nha_trang_edges",
+        "value": 44103,
+        "text": "44.103",
+        "source": "data/processed/nha_trang_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "nha_trang_avg_out_degree",
+        "value": 2.383,
+        "text": "2,383",
+        "source": "data/processed/nha_trang_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "da_nang_nodes",
+        "value": 24576,
+        "text": "24.576",
+        "source": "data/processed/da_nang_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "da_nang_edges",
+        "value": 64210,
+        "text": "64.210",
+        "source": "data/processed/da_nang_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "da_nang_avg_out_degree",
+        "value": 2.613,
+        "text": "2,613",
+        "source": "data/processed/da_nang_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "hue_nodes",
+        "value": 26075,
+        "text": "26.075",
+        "source": "data/processed/hue_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "hue_edges",
+        "value": 65495,
+        "text": "65.495",
+        "source": "data/processed/hue_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "hue_avg_out_degree",
+        "value": 2.512,
+        "text": "2,512",
+        "source": "data/processed/hue_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "hai_phong_nodes",
+        "value": 30513,
+        "text": "30.513",
+        "source": "data/processed/hai_phong_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "hai_phong_edges",
+        "value": 70777,
+        "text": "70.777",
+        "source": "data/processed/hai_phong_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "hai_phong_avg_out_degree",
+        "value": 2.32,
+        "text": "2,320",
+        "source": "data/processed/hai_phong_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ha_noi_nodes",
+        "value": 50909,
+        "text": "50.909",
+        "source": "data/processed/ha_noi_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ha_noi_edges",
+        "value": 124787,
+        "text": "124.787",
+        "source": "data/processed/ha_noi_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ha_noi_avg_out_degree",
+        "value": 2.451,
+        "text": "2,451",
+        "source": "data/processed/ha_noi_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ho_chi_minh_nodes",
+        "value": 82451,
+        "text": "82.451",
+        "source": "data/processed/ho_chi_minh_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ho_chi_minh_edges",
+        "value": 189995,
+        "text": "189.995",
+        "source": "data/processed/ho_chi_minh_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ho_chi_minh_avg_out_degree",
+        "value": 2.304,
+        "text": "2,304",
+        "source": "data/processed/ho_chi_minh_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ha_noi_big_nodes",
+        "value": 116073,
+        "text": "116.073",
+        "source": "data/processed/ha_noi_big_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ha_noi_big_edges",
+        "value": 288443,
+        "text": "288.443",
+        "source": "data/processed/ha_noi_big_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "ha_noi_big_avg_out_degree",
+        "value": 2.485,
+        "text": "2,485",
+        "source": "data/processed/ha_noi_big_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "vn_north_nodes",
+        "value": 297114,
+        "text": "297.114",
+        "source": "data/processed/vn_north_graph.json:nodes",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "vn_north_edges",
+        "value": 733879,
+        "text": "733.879",
+        "source": "data/processed/vn_north_graph.json:edges_directed",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "vn_north_avg_out_degree",
+        "value": 2.47,
+        "text": "2,470",
+        "source": "data/processed/vn_north_graph.json:avg_out_degree",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "queries_dev_size",
+        "value": 3000,
+        "text": "3.000",
+        "source": "docs/PIPELINE_FREEZE_V2.md:section_1.2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "queries_hold1_size",
+        "value": 2000,
+        "text": "2.000",
+        "source": "docs/PIPELINE_FREEZE_V2.md:section_1.2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "queries_hold2_size",
+        "value": 2000,
+        "text": "2.000",
+        "source": "docs/PIPELINE_FREEZE_V2.md:section_1.2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "queries_hold2u_size",
+        "value": 1000,
+        "text": "1.000",
+        "source": "docs/PIPELINE_FREEZE_V2.md:section_1.2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "seed_dev",
+        "value": 42,
+        "text": "42",
+        "source": "ml/freeze_v2.json:seeds.dev",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "seed_hold1",
+        "value": 2027,
+        "text": "2027",
+        "source": "ml/freeze_v2.json:seeds.hold1",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "seed_hold2",
+        "value": 3031,
+        "text": "3031",
+        "source": "ml/freeze_v2.json:seeds.hold2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "seed_hold2u",
+        "value": 3032,
+        "text": "3032",
+        "source": "ml/freeze_v2.json:seeds.hold2u",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "canary_query_count",
+        "value": 200,
+        "text": "200",
+        "source": "scripts/bench_canary.py:ensure_canary_queries",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "canary_intra_drift_limit_pct",
+        "value": 10.0,
+        "text": "10%",
+        "source": "scripts/bench_canary.py:INTRA_DRIFT_LIMIT",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "canary_baseline_warn_limit_pct",
+        "value": 15.0,
+        "text": "15%",
+        "source": "scripts/bench_canary.py:BASELINE_WARN_LIMIT",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "variant_v0_dim",
+        "value": 38,
+        "text": "38",
+        "source": "pipeline/features_v2.py:V0_COLUMNS",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "variant_v1_dim",
+        "value": 18,
+        "text": "18",
+        "source": "pipeline/features_v2.py:V1_COLUMNS",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "variant_v1a_dim",
+        "value": 19,
+        "text": "19",
+        "source": "pipeline/features_v2.py:V1A_COLUMNS",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "variant_v2_dim",
+        "value": 23,
+        "text": "23",
+        "source": "ml/freeze_v2.json:columns",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "gate_g2_dim",
+        "value": 7,
+        "text": "7",
+        "source": "ml/freeze_v2.json:gate.columns",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "gate_g2_theta_ms",
+        "value": 1.577884,
+        "text": "1,5779",
+        "source": "ml/freeze_v2.json:gate.theta_rule.pooled_theta_ms",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "overhead_v1_us",
+        "value": 51.0,
+        "text": "51",
+        "source": "docs/PIPELINE_FREEZE.md:Chi_phi_quyet_dinh",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "overhead_v2_onnx_single_row_us",
+        "value": 42.7827,
+        "text": "42,7827",
+        "source": "docs/results/overhead_v2.json:onnx.single_row_median_us",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "overhead_v2_features_300_us",
+        "value": 66.052,
+        "text": "66,0520",
+        "source": "docs/results/overhead_v2.json:features.total_features_median_us_per_query",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "overhead_v2_model_and_features_us",
+        "value": 108.8347,
+        "text": "108,8347",
+        "source": "ml/freeze_v2.json:overhead_us.model_and_features",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "overhead_v2_gate_g2_us",
+        "value": 3.095,
+        "text": "3,095",
+        "source": "ml/freeze_v2.json:overhead_us.gate",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "overhead_s07_gate_g3_us",
+        "value": 2.288,
+        "text": "2,288",
+        "source": "docs/results/decision_gate.md:Chi_phi_cong",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "pytest_test_files_count",
+        "value": 8,
+        "text": "8",
+        "source": "tests/",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "alt_tpeak_vmax_kmh",
+        "value": 76.5,
+        "text": "76,5",
+        "source": "docs/results/time_weights_setup.md:section_1",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "alt_tinc_vmax_kmh",
+        "value": 90.0,
+        "text": "90,0",
+        "source": "docs/results/time_weights_setup.md:section_1",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "alt_tinc_radius_m",
+        "value": 1500,
+        "text": "1.500",
+        "source": "docs/results/time_weights_setup.md:header",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_a.json",
+        "id": "alt_tinc_zones_count",
+        "value": 5,
+        "text": "5",
+        "source": "docs/results/time_weights_setup.md:header",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "total_verified_query_regime_checks",
+        "value": 65000,
+        "text": "65.000",
+        "source": "docs/results/hold2_integrity.md + docs/results/new_graphs_summary.md + docs/results/time_weights_setup.md + docs/results/RESULTS_FINAL.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "exe_v2_equiv_astar_median_pct",
+        "value": 0.17,
+        "text": "+0,17%",
+        "source": "docs/results/exe_equivalence.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "exe_v2_equiv_dijkstra_median_pct",
+        "value": 0.89,
+        "text": "+0,89%",
+        "source": "docs/results/exe_equivalence.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "split_half_min_vn_north_dev_pct",
+        "value": 92.3,
+        "text": "92,30%",
+        "source": "docs/results/label_quality.json:results[6].split_half_agreement_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "split_half_max_hai_phong_dev_pct",
+        "value": 98.07,
+        "text": "98,07%",
+        "source": "docs/results/label_quality.json:results[8].split_half_agreement_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "split_half_new_graphs_mean_pct",
+        "value": 97.01,
+        "text": "97,01%",
+        "source": "docs/results/label_quality.md:section_3",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "split_half_old_graphs_mean_pct",
+        "value": 94.53,
+        "text": "94,53%",
+        "source": "docs/results/label_quality.md:section_3",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "s01_drift_ha_noi_big_dev_bidir_ratio",
+        "value": 0.644,
+        "text": "0,644",
+        "source": "docs/results/session_drift.md:section_2.1",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "s01_drift_ha_noi_big_dev_flip_pct",
+        "value": 27.33,
+        "text": "27,33%",
+        "source": "docs/results/session_drift.md:section_2.2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "dev_da_nang_median_dijkstra_ms",
+        "value": 0.746,
+        "text": "0,746",
+        "source": "docs/results/label_quality.json:results[0].median_ms.dijkstra",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "dev_da_nang_median_astar_ms",
+        "value": 0.464,
+        "text": "0,464",
+        "source": "docs/results/label_quality.json:results[0].median_ms.astar",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "dev_da_nang_median_bidir_ms",
+        "value": 0.491,
+        "text": "0,491",
+        "source": "docs/results/label_quality.json:results[0].median_ms.bidir",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "dev_ha_noi_median_bidir_ms",
+        "value": 0.556,
+        "text": "0,556",
+        "source": "docs/results/label_quality.json:results[2].median_ms.bidir",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "dev_ha_noi_big_win_astar_pct",
+        "value": 82.5,
+        "text": "82,5",
+        "source": "docs/results/label_quality.json:results[4].label_mix_pct.astar",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "dev_vn_north_win_astar_pct",
+        "value": 82.1,
+        "text": "82,1",
+        "source": "docs/results/label_quality.json:results[6].label_mix_pct.astar",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "dev_ho_chi_minh_headroom_pct",
+        "value": 17.83,
+        "text": "17,83%",
+        "source": "docs/results/label_quality.json:results[10].headroom_pct",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "hold2_ho_chi_minh_oracle",
+        "value": 1.223,
+        "text": "1,223",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[6].headline.oracle",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "hold2_ha_noi_big_oracle",
+        "value": 1.142,
+        "text": "1,142",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[2].headline.oracle",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "hold2_vn_north_oracle",
+        "value": 1.104,
+        "text": "1,104",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[3].headline.oracle",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "hold2_ho_chi_minh_headroom_pct",
+        "value": 18.26,
+        "text": "18,26%",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[6].headline.decomposition.h",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "hold2_ha_noi_big_phi",
+        "value": 0.462,
+        "text": "0,462",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[2].headline.decomposition.phi",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "hold2_vn_north_phi",
+        "value": 0.424,
+        "text": "0,424",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[3].headline.decomposition.phi",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "breakeven_naive_one_mae_len7",
+        "value": 0.0223,
+        "text": "0,0223",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.naive_one_vs_within_hold2.mae",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "breakeven_naive_one_mae_len7_pooled",
+        "value": 0.0246,
+        "text": "0,0246",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section6_breakeven.length_7_standalone.aggregate_all.300.naive_one_vs_pooled_hold2.mae",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "gate_dev_g2_minus_g1_pooled",
+        "value": 0.0069,
+        "text": "+0,0069",
+        "source": "docs/results/decision_gate.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "gate_dev_g3_minus_g1_pooled",
+        "value": -0.0044,
+        "text": "-0,0044",
+        "source": "docs/results/decision_gate.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "logo_dev_v0_mlp_mean_net",
+        "value": 0.9219,
+        "text": "0,9219",
+        "source": "docs/results/decision_variant.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "logo_dev_v1_mlp_mean_net",
+        "value": 0.976,
+        "text": "0,9760",
+        "source": "docs/results/decision_variant.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "logo_dev_v1a_mlp_mean_net",
+        "value": 0.982,
+        "text": "0,9820",
+        "source": "docs/results/decision_variant.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "logo_dev_v2_mlp_mean_net",
+        "value": 0.9987,
+        "text": "0,9987",
+        "source": "docs/results/decision_variant.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "ablation_v2_ha_noi_big_landmark22_net",
+        "value": 1.103,
+        "text": "1,103",
+        "source": "docs/results/ablation_v2.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "ablation_v2_ho_chi_minh_geom_lm_net",
+        "value": 1.081,
+        "text": "1,081",
+        "source": "docs/results/ablation_v2.md",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "alt_recompute_breakeven_ha_noi_tpeak_q",
+        "value": 1759,
+        "text": "1.759",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section_7.2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "alt_recompute_breakeven_ha_noi_big_tpeak_q",
+        "value": 3563,
+        "text": "3.563",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section_7.2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "alt_recompute_breakeven_ha_noi_tinc_q",
+        "value": 30207,
+        "text": "30.207",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section_7.2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "overhead_v2_onnx_single_row_us",
+        "value": 42.78,
+        "text": "42,78",
+        "source": "docs/results/overhead_v2.json:onnx.single_row_median_us",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "overhead_v2_onnx_batch256_us",
+        "value": 0.68,
+        "text": "0,68",
+        "source": "docs/results/overhead_v2.json:onnx.batch256_median_us_per_row",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "overhead_v2_features_300_us",
+        "value": 66.05,
+        "text": "66,05",
+        "source": "docs/results/overhead_v2.json:features.total_features_median_us_per_query",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "s12_api_total_cost_open_gate_us",
+        "value": 111.93,
+        "text": "111,93",
+        "source": "docs/sessions/reports/S12_REPORT.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_b.json",
+        "id": "s12_warm_query_vn_north_s",
+        "value": 2.22,
+        "text": "2,22",
+        "source": "docs/sessions/reports/S12_REPORT.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "alt_stale_vs_bidir_slowdown_min_tpeak",
+        "value": 1.59,
+        "text": "1,59×",
+        "source": "docs/results/V2_FINDINGS.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "alt_stale_vs_bidir_slowdown_max_tpeak",
+        "value": 1.87,
+        "text": "1,87×",
+        "source": "docs/results/V2_FINDINGS.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "alt_stale_astar_da_nang_tinc",
+        "value": 3.54,
+        "text": "3,54×",
+        "source": "docs/results/V2_FINDINGS.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "alt_recompute_time_min_tpeak_s",
+        "value": 1.45,
+        "text": "1,45",
+        "source": "docs/results/V2_FINDINGS.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "alt_recompute_time_max_tpeak_s",
+        "value": 7.09,
+        "text": "7,09",
+        "source": "docs/results/V2_FINDINGS.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "alt_recompute_breakeven_da_nang_tinc_q",
+        "value": 7890,
+        "text": "7.890",
+        "source": "docs/results/V2_FINDINGS.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "breakeven_naive_mean_mae_len7_pooled",
+        "value": 0.0322,
+        "text": "0,0322",
+        "source": "docs/results/V2_FINDINGS.md:section_3",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "breakeven_naive_one_mae_p3_13",
+        "value": 0.0182,
+        "text": "0,0182",
+        "source": "docs/results/V2_FINDINGS.md:section_3",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "gate_within_g2_minus_g1_ci_low",
+        "value": 0.0121,
+        "text": "+0,0121",
+        "source": "docs/results/V2_FINDINGS.md:section_5",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "gate_within_g2_minus_g1_ci_high",
+        "value": 0.0163,
+        "text": "+0,0163",
+        "source": "docs/results/V2_FINDINGS.md:section_5",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "gate_logo_f100_g2_minus_g1_ci_low",
+        "value": 0.0225,
+        "text": "+0,0225",
+        "source": "docs/results/V2_FINDINGS.md:section_5",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "gate_logo_f100_g2_minus_g1_ci_high",
+        "value": 0.0289,
+        "text": "+0,0289",
+        "source": "docs/results/V2_FINDINGS.md:section_5",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "pytest_total_passed",
+        "value": 21,
+        "text": "21",
+        "source": "docs/sessions/reports/S12_REPORT.md:section_2",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "app_c_da_nang_time_oof_net",
+        "value": 0.979,
+        "text": "0,979",
+        "source": "docs/results/weight_regime.json",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "app_c_ha_noi_time_oof_net",
+        "value": 0.981,
+        "text": "0,981",
+        "source": "docs/results/weight_regime.json",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_report_c.json",
+        "id": "app_c_unscaled_heuristic_mismatches",
+        "value": 2822,
+        "text": "2.822",
+        "source": "docs/results/weight_regime.json",
+        "primary_expected": "docs/BAO_CAO_RoutePick.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide2_hnbig_dev_dijkstra_win_pct",
+        "value": 1.83,
+        "text": "1.8%",
+        "source": "docs/results/label_quality.json:results[4].label_mix_pct.dijkstra",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide2_hnbig_dev_astar_win_pct",
+        "value": 82.5,
+        "text": "82.5%",
+        "source": "docs/results/label_quality.json:results[4].label_mix_pct.astar",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide2_hnbig_dev_bidir_win_pct",
+        "value": 15.67,
+        "text": "15.7%",
+        "source": "docs/results/label_quality.json:results[4].label_mix_pct.bidir",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide2_hnbig_dev_astar_total_s",
+        "value": 8.011,
+        "text": "8.01 s",
+        "source": "docs/results/label_quality.json:results[4].total_ms.astar",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/SLIDES_RoutePick.html"
+        ],
+        "found_in_all": [
+          "docs/SLIDES_RoutePick.html"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide2_hnbig_dev_bidir_total_s",
+        "value": 8.554,
+        "text": "8.55 s",
+        "source": "docs/results/label_quality.json:results[4].total_ms.bidir",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/SLIDES_RoutePick.html"
+        ],
+        "found_in_all": [
+          "docs/SLIDES_RoutePick.html"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide5_onnx_v2_single_row_us",
+        "value": 42.7827,
+        "text": "42.8 µs",
+        "source": "docs/results/overhead_v2.json:onnx_single_row_us",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md"
+        ],
+        "found_in_all": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide5_feat_v2_300q_us",
+        "value": 66.052,
+        "text": "66.1 µs",
+        "source": "docs/results/overhead_v2.json:features_300q_us",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md"
+        ],
+        "found_in_all": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide5_model_and_feat_v2_us",
+        "value": 108.8347,
+        "text": "108.8 µs",
+        "source": "docs/results/RESULTS_FINAL_V2.json:frozen_config_summary.model_and_features_us",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md"
+        ],
+        "found_in_all": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide5_gate_g2_cost_us",
+        "value": 3.095,
+        "text": "3.1 µs",
+        "source": "docs/results/RESULTS_FINAL_V2.json:frozen_config_summary.gate_cost_us",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide7_gate_g2_theta_ms",
+        "value": 1.5779,
+        "text": "1.578 ms",
+        "source": "docs/results/RESULTS_FINAL_V2.json:frozen_config_summary.theta_ms",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide8_v1_hnbig_vs_bdev",
+        "value": 1.089,
+        "text": "1.089",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[2].reproduced_net",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide8_v1_hnbig_vs_bhold1",
+        "value": 1.048,
+        "text": "1.048",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section1_v1_reproduction.rows[2].gated_vs_B_hold1.net",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide9_hcm_hold2_headline",
+        "value": 1.041,
+        "text": "1.041",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[6].headline.net",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide9_hnbig_hold2_headline",
+        "value": 1.04,
+        "text": "1.040",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[2].headline.net",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide9_vnnorth_hold2_headline",
+        "value": 1.028,
+        "text": "1.028",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2[3].headline.net",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide9_hnbig_hold2u_headline",
+        "value": 1.07,
+        "text": "1.070",
+        "source": "docs/results/RESULTS_FINAL_V2.json:section2_within_graph.hold2u[2].headline.net",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide10_g2_minus_g1_within",
+        "value": 0.0142,
+        "text": "+0.0142",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section5.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide10_g2_minus_g1_f100",
+        "value": 0.0258,
+        "text": "+0.0258",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section5.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide11_logo_z0_hold2_mean",
+        "value": 0.994,
+        "text": "0.994",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section3.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide11_logo_f100_hold2_mean",
+        "value": 1.003,
+        "text": "1.003",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section3.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide11_logo_fplus300_hold2_mean",
+        "value": 1.008,
+        "text": "1.008",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section3.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide12_p2_n300_mae_7len",
+        "value": 0.02,
+        "text": "0.0200",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section6.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide12_p2_n300_acc_7len",
+        "value": 92.9,
+        "text": "92.9%",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section6.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide12_p1_n300_mae_7len",
+        "value": 0.032,
+        "text": "0.0320",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section6.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide12_p1_n300_acc_7len",
+        "value": 100.0,
+        "text": "100.0%",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section6.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide13_alt_fresh_min_vs_astar",
+        "value": 5.33,
+        "text": "5.33x",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section7.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide13_alt_fresh_max_vs_astar",
+        "value": 7.69,
+        "text": "7.69x",
+        "source": "docs/results/RESULTS_FINAL_V2.md:section7.1",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide13_alt_stale_tpeak_slower_min",
+        "value": 1.59,
+        "text": "1.59x",
+        "source": "docs/results/V2_FINDINGS.md:section2",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "slide13_alt_stale_tpeak_slower_max",
+        "value": 1.87,
+        "text": "1.87x",
+        "source": "docs/results/V2_FINDINGS.md:section2",
+        "primary_expected": "docs/SLIDES_RoutePick.html",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ],
+        "found_in_all": [
+          "docs/BAO_CAO_RoutePick.md",
+          "docs/SLIDES_RoutePick.html",
+          "docs/QA_BAO_VE.md",
+          "README.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "video_demo_hnbig_q10_t_hat_ms",
+        "value": 0.674,
+        "text": "0.674 ms",
+        "source": "api/main.py:/query (city=ha_noi_big, q=10, repeat=3)",
+        "primary_expected": "docs/VIDEO_KICHBAN.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "README.md"
+        ],
+        "found_in_all": [
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "video_demo_hnbig_q5_t_hat_ms",
+        "value": 6.072,
+        "text": "6.072 ms",
+        "source": "api/main.py:/query (city=ha_noi_big, q=5, repeat=3)",
+        "primary_expected": "docs/VIDEO_KICHBAN.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "README.md"
+        ],
+        "found_in_all": [
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "video_demo_hcm_q10_t_hat_ms",
+        "value": 0.558,
+        "text": "0.558 ms",
+        "source": "api/main.py:/query (city=ho_chi_minh, q=10, repeat=3)",
+        "primary_expected": "docs/VIDEO_KICHBAN.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "README.md"
+        ],
+        "found_in_all": [
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      },
+      {
+        "claim_file": "docs/results/claims_slides.json",
+        "id": "video_demo_hcm_q8_t_hat_ms",
+        "value": 7.359,
+        "text": "7.359 ms",
+        "source": "api/main.py:/query (city=ho_chi_minh, q=8, repeat=3)",
+        "primary_expected": "docs/VIDEO_KICHBAN.md",
+        "primary_ok": true,
+        "found_in_target_four": [
+          "README.md"
+        ],
+        "found_in_all": [
+          "README.md",
+          "docs/VIDEO_KICHBAN.md"
+        ]
+      }
+    ]
+  },
+  "contextual_conflicts": [],
+  "forbidden_violations": [],
+  "structure": {
+    "images_checked": 13,
+    "defined_tables": [
+      "1.1",
+      "2.1",
+      "2.2",
+      "2.3",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "3.5",
+      "3.6",
+      "3.7",
+      "3.8",
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13",
+      "3.14",
+      "3.15",
+      "3.16",
+      "3.17",
+      "4.1",
+      "B.1",
+      "B.2",
+      "C.1"
+    ],
+    "defined_figures": [
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "3.5",
+      "3.6",
+      "3.7",
+      "3.8",
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12"
+    ],
+    "issues_count": 0,
+    "issues": []
+  },
+  "fixed_history": [
+    {
+      "location": "docs/BAO_CAO_RoutePick.md:115 (Ch1 Mục 1.3)",
+      "issue": "Còn thẻ giữ chỗ `[CẦN TRÍCH DẪN]` và mục tài liệu tham khảo `[16]` (Smith-Miles & Lopes, 2012) chưa được trích dẫn trong nội dung.",
+      "fix": "Thay `[2][5][11] [CẦN TRÍCH DẪN]` thành `[2][5][11][16]`; xác nhận đủ 16/16 tài liệu tham khảo đều được trích dẫn."
+    },
+    {
+      "location": "docs/BAO_CAO_RoutePick.md:295 (Ch2 Mục 2.8)",
+      "issue": "Biểu thức `$θ = +\\infty$` dùng lệnh `\\infty` không có trong bảng ánh xạ `LATEX` của `build_vku_report.py` và `build_report_docx.py` nên bị xoá trắng khi xuất DOCX/PDF.",
+      "fix": "Đổi `\\infty` thành ký tự Unicode `∞` (`$θ = +∞$`) để hiển thị chính xác trong cả Markdown lẫn DOCX/PDF."
+    },
+    {
+      "location": "docs/BAO_CAO_RoutePick.md (cuối tệp)",
+      "issue": "Thứ tự phụ lục là `PHỤ LỤC A → PHỤ LỤC C → PHỤ LỤC B`, làm Danh mục bảng xếp ngược `C.1` trước `B.1, B.2`.",
+      "fix": "Chuyển toàn bộ khối `## PHỤ LỤC B. DANH SÁCH ĐẶC TRƯNG` lên ngay trước `## PHỤ LỤC C. TRỌNG SỐ THỜI GIAN: THÍ NGHIỆM BỔ SUNG`."
+    },
+    {
+      "location": "docs/BAO_CAO_RoutePick.md (Mục 3.3, Kết luận, Phụ lục B)",
+      "issue": "`Hình 3.1`, `Hình 3.2`, `Bảng 4.1`, `Bảng B.1` và `Bảng B.2` có chú thích nhưng chưa có câu dẫn nêu rõ số hiệu trong lời văn.",
+      "fix": "Bổ sung câu dẫn học thuật ngắn nêu tường minh `Hình 3.1`, `Hình 3.2`, `Bảng 4.1`, `Bảng B.1` và `Bảng B.2` ngay trước mỗi hình/bảng."
+    },
+    {
+      "location": "docs/BAO_CAO_RoutePick.md (Bảng 4.1)",
+      "issue": "Còn thẻ giữ chỗ số trang `[[SO_TRANG]]` chờ bản dựng PDF cuối.",
+      "fix": "Đếm số trang thật bằng `pypdf` (`BAO_CAO_RoutePick_VKU.pdf`: 87 trang, `BAO_CAO_RoutePick.pdf`: 85 trang), thay `[[SO_TRANG]]` bằng `87` và dựng lại cả hai bộ DOCX/PDF."
+    },
+    {
+      "location": "docs/QA_BAO_VE.md:118,132,133",
+      "issue": "Còn chuỗi cấm `\"định luật\"` (trong câu phủ định/cảnh báo) và cụm `\"Đồ thị cả thành phố\"` trong mục câu không nên nói.",
+      "fix": "Diễn đạt lại sang `\"quy luật phổ quát\"`, `\"quy luật bất biến về hoà vốn\"` và `\"Mạng đường trọn vẹn toàn địa giới Hà Nội / TP.HCM\"` giữ nguyên ý cảnh báo phản biện và đạt 0 chuỗi cấm."
+    },
+    {
+      "location": "README.md:32,125,126 và toàn văn",
+      "issue": "Ghi sai `trọng số haversine` (trọng số cạnh thực là `length` từ `pyrosm`), số trang cũ `31 trang`, số slide cũ `15 slide`, thiếu bảng kết quả v2, thiếu danh sách 9 vùng, thiếu `tests/` và lệnh chạy v2.",
+      "fix": "Cập nhật trọng số cạnh, bảng v1 đóng băng và v2 bảo thủ cho 7 vùng hoạt động trong 9 vùng khảo sát, `87`/`85` trang, `16 slide`, `tests/`, lệnh chạy v2 (Phụ lục A) và 4 URL demo."
+    },
+    {
+      "location": "README.md:149 và scripts/audit_numbers.py",
+      "issue": "Bộ kiểm toán so sánh 68 trang nội dung chính với tổng số trang của cả tệp PDF.",
+      "fix": "Giữ nguyên README. Đối chiếu riêng dãy số trang Ả Rập bằng pypdf. Mở đầu đến hết Kết luận chiếm trang PDF 9–76, đánh số 1–68 trong bản VKU 87 trang."
+    },
+    {
+      "location": "Báo cáo, Bảng 3.3, 3.6, 3.9 và phần thảo luận",
+      "issue": "Một số câu dẫn và chú thích gán phép đo thời gian hoặc kết quả hold2 cho cả chín vùng khảo sát.",
+      "fix": "Phân biệt 9 đồ thị đã dựng (Bảng 2.1 và 3.1), 4 vùng có hold1 và 7 vùng đo thời gian, chấm hold2 và hold2u. Giữ các dòng ghi lý do loại Cần Thơ và Nha Trang. Đối chiếu với new_graphs_summary.md và RESULTS_FINAL_V2.json."
+    },
+    {
+      "location": "Tóm tắt, Kết luận, Bảng 4.1, README, QA và slide",
+      "issue": "Mô tả ngưỡng 25.000 đỉnh cho cả bảy vùng hoạt động mâu thuẫn với Đà Nẵng (24.576 đỉnh).",
+      "fix": "Nêu rõ ngưỡng chỉ áp dụng cho năm vùng mới. Bốn vùng cũ và ba vùng mới được giữ lại theo ml.graphs.ALL. Dựng lại slide từ scripts/build_slides.py."
+    },
+    {
+      "location": "Báo cáo, câu dẫn Bảng 3.10 và Hình 3.5",
+      "issue": "Câu dẫn kết thúc bằng số hiệu hình khiến danh mục VKU trỏ đến trang 42 thay vì chú thích ở trang 43.",
+      "fix": "Tách câu dẫn Hình 3.5 trên dev khỏi Bảng 3.10 trên hold2, dựng lại và đối chiếu số trang của từng chú thích với danh mục."
+    }
+  ]
+}
