@@ -34,12 +34,12 @@
 
 ### 5. Đóng gói
 - [x] `docs/results/MANIFEST.md`: commit hash, SHA256 của exe v1/v2, của PBF, của `ml/freeze_v2.json`, tag `freeze-v1`, `freeze-v2`, `final-v2`; phiên bản Python/thư viện; danh sách file nộp và kích thước.
-- [ ] Commit đường dẫn cụ thể; `git tag final-v2`.
-- [ ] Sao lưu: tạo `D:\Work\Uni\backup_routepick_<yyyymmdd>.zip` gồm: file được git theo dõi (`git archive HEAD`), `docs/BAO_CAO_RoutePick_VKU.pdf/.docx`, `docs/BAO_CAO_RoutePick.pdf/.docx`, `docs/SLIDES_RoutePick.html`, `ml/models/**/*.onnx` của các đồ thị được triển khai, `docs/results/**`. **Loại** `data/raw`, `data/processed`, `data/benchmarks`, `web/node_modules`. Ghi kích thước.
+- [x] Commit đường dẫn cụ thể; `git tag final-v2`.
+- [x] Sao lưu: tạo `D:\Work\Uni\backup_routepick_<yyyymmdd>.zip` gồm: file được git theo dõi (`git archive HEAD`), `docs/BAO_CAO_RoutePick_VKU.pdf/.docx`, `docs/BAO_CAO_RoutePick.pdf/.docx`, `docs/SLIDES_RoutePick.html`, `ml/models/**/*.onnx` của các đồ thị được triển khai, `docs/results/**`. **Loại** `data/raw`, `data/processed`, `data/benchmarks`, `web/node_modules`. Ghi kích thước.
 
 ## Tiêu chí hoàn thành
 
 - [x] `audit_report.md`: 0 chỗ lệch số liệu chưa giải quyết; 0 chuỗi cấm còn sót.
 - [x] Hai bộ DOCX/PDF mới, số trang thật đã điền, PDF không còn dòng rác.
-- [ ] `pytest` xanh; tag `final-v2`; file sao lưu tồn tại.
-- [ ] `S15_REPORT.md` liệt kê file nộp (đường dẫn + số trang) và những việc người dùng còn phải làm (quay video, in ấn, nộp).
+- [x] `pytest` xanh; tag `final-v2`; file sao lưu tồn tại.
+- [x] `S15_REPORT.md` liệt kê file nộp (đường dẫn + số trang) và những việc người dùng còn phải làm (quay video, in ấn, nộp).
